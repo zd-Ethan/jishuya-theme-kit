@@ -8,7 +8,7 @@ const naiveOverrides = ref<GlobalThemeOverrides>({});
 const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
 
 export const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/themes',
+  assetBaseUrl: '/generated-themes',
   storageKey: 'project-theme-preference',
   onNaiveThemeChange(overrides, nextAppearance) {
     naiveOverrides.value = overrides as GlobalThemeOverrides;
@@ -22,8 +22,7 @@ export async function applyProjectTheme(themeId: string): Promise<void> {
   try {
     await themeRuntime.apply(themeId);
   } catch (error) {
-    themeRuntime.reset();
-    // 在这里调用目标项目原有的主题回退函数。
-    console.warn('主题资源加载失败，已保留旧主题。', error);
+    // apply 失败不会提交半套资源，当前已生效主题会保持不变。
+    console.warn('主题资源加载失败，已保留上一个生效主题。', error);
   }
 }

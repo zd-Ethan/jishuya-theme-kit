@@ -3,7 +3,21 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Reusable theme recipes and adapters for Arco, Naive UI and VXETable.",
-  "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zd-Ethan/jishuya-theme-kit.git"
+  },
+  "homepage": "https://github.com/zd-Ethan/jishuya-theme-kit#readme",
+  "bugs": {
+    "url": "https://github.com/zd-Ethan/jishuya-theme-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["bin", "dist", "themes", "README.md"],
+  "bin": {
+    "jishuya-theme-kit": "./bin/jishuya-theme-kit.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -24,11 +38,19 @@
     "./runtime": {
       "types": "./dist/runtime.d.ts",
       "import": "./dist/runtime.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js"
     }
   },
   "scripts": {
     "build": "vite build",
+    "prepack": "npm run prepare:theme-package --prefix ../..",
     "type-check": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "tsx": "4.20.3"
   },
   "peerDependencies": {
     "@arco-design/web-vue": "^2.58.0",
@@ -42,5 +64,8 @@
     "naive-ui": { "optional": true },
     "vxe-pc-ui": { "optional": true },
     "vxe-table": { "optional": true }
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

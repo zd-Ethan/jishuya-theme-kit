@@ -39,6 +39,8 @@ flowchart LR
 | `packages/theme-kit/src/factory.ts` | 母版、颜色补丁与统一对比度修正 |
 | `packages/theme-kit/src/adapters/` | Arco、Naive、VXE 和语义变量生成 |
 | `packages/theme-kit/src/runtime/` | 主题预加载、原子提交、重置和失败保留旧主题 |
+| `packages/theme-kit/src/config.ts` | 业务项目主题白名单、输出目录和公开地址配置 |
+| `packages/theme-kit/src/sync.ts` | 包内资源校验与按需同步实现 |
 | `scripts/` | 源数据导入、变量目录提取、生成、报告和校验 |
 | `generated/catalogs/` | 固定依赖版本的官方变量目录 |
 | `generated/theme-*-report.json` | 体积、Recipe 差异与母版影响报告 |
@@ -51,6 +53,7 @@ flowchart LR
 - `@jishuya/theme-kit/naive`：Naive `GlobalThemeOverrides` 和审计报告。
 - `@jishuya/theme-kit/vxe`：VXE 颜色变量和白名单。
 - `@jishuya/theme-kit/runtime`：浏览器主题切换运行时。
+- `@jishuya/theme-kit/config`：`theme-kit.config.ts` 的类型与定义函数。
 
 `allThemes` 与 `themeCatalog` 是当前正式集合；`phaseOneThemes` 等旧导出暂时保留为兼容别名。三个组件库和 Vue 都是 peer dependencies，业务项目没有使用 Naive UI 时不导入 `naive` 入口，也不加载 Naive 产物。
 
@@ -73,6 +76,8 @@ flowchart LR
 
 产物 manifest 从第二版开始记录 Theme Kit 包版本、资源版本和每个文件的 SHA-256。`npm run export:themes` 会把稳定开发资源导出到 `generated/release/themes/`，将七类资源改名为内容哈希文件名，并同步更新 manifest；`npm run validate:release` 会逐个校验发布清单、文件路径和内容哈希。
 
+发包前 `prepare:theme-package` 将全部 82 套已校验 release 资源暂存到 npm 包的 `themes/{theme-id}`。业务项目安装包后通过 `theme-kit.config.ts` 选择主题，`jishuya-theme-kit sync` 校验包内哈希并只复制白名单资源。包安装包含全部主题，但业务构建目录和浏览器网络请求都保持按需。
+
 ## 6. 对比度与变量边界
 
 主题工厂统一检查主要、次要、弱化和按钮文字。文字与实际背景未达到 4.5:1 时，构建器沿当前色相向黑或白调整，选择满足阈值且变化更小的结果。校验脚本会再次检查最终 Recipe 和生成产物。
@@ -83,7 +88,7 @@ VXE 产物必须通过颜色变量白名单。任何尺寸、圆角、间距、�
 
 `ThemeRuntime` 先读取 manifest，再按 manifest 中的资源文件名创建三个 `media="not all"` 的 stylesheet link 并加载 Naive overrides。全部成功后才更新 Arco、VXE、项目主题属性并启用新 stylesheet，下一帧再移除旧资源；旧版稳定文件名仍通过默认回退兼容。
 
-任何资源失败时，新 link 会被删除，已提交主题保持不变。快速连续切换时只有最后一次请求可以提交。`reset()` 用于业务项目退出新运行时：卸载生成资源、清理 Theme Kit 属性并通知宿主清空 Naive overrides，随后宿主可以安全执行旧主题逻辑。
+任何资源失败时，新 link 会被删除，已提交主题保持不变。快速连续切换时只有最后一次请求可以提交。`reset()` 用于业务项目退出新运行时：卸载生成资源并清理 Theme Kit 属性；宿主随后清空 Naive overrides，再安全执行旧主题逻辑。
 
 ## 8. Studio 与业务项目边界
 

@@ -15,7 +15,9 @@
 - 新增 82 套主题在 1440px、1024px、390px 三视口的浏览器门禁。
 - 新增 246 张全页截图与 SHA-256 清单的按需基线生成命令。
 - 修正 Arco 与 Naive UI 实色状态按钮的文字色，并验证默认、悬停和按下状态对比度。
-- `@jishuya/theme-kit` 已移除 `private` 限制，具备内部包发布准备条件；没有执行真实 registry 发布。
+- 新增携带全部 82 套主题的 npm 包布局、TypeScript 配置 API 和 `jishuya-theme-kit sync` 按需同步 CLI。
+- 同步 CLI 校验主题 ID、输出路径、manifest 和资源 SHA-256，只复制业务项目配置的主题。
+- `@jishuya/theme-kit` 已移除 `private` 限制并配置公开访问，具备 npm 发布准备条件；没有执行真实 registry 发布。
 
 ## 2. 新增命令
 
@@ -37,6 +39,12 @@ npm run check:visual
 
 # 按需生成 246 张全页截图与哈希清单。
 npm run capture:visual-baselines
+
+# 构建、导出并暂存 npm 包的 82 套主题资源。
+npm run prepare:theme-package
+
+# 验证 TypeScript 配置和按需同步。
+npm run validate:theme-package
 ```
 
 可通过 `THEMES` 导出白名单，例如：
@@ -61,15 +69,16 @@ themes/inspired-linear/vxe-colors.8e8abdf99ff0.css
 
 每套主题的 `manifest.json` 会同步记录实际文件名和完整哈希。`ThemeRuntime` 先读取 manifest，再加载其中的 Arco、semantic、VXE 和 Naive JSON；对旧 manifest 没有 `naive-overrides.json` 的情况，仍保留 `.mjs` 动态导入回退。
 
-## 4. 模板与复制边界
+## 4. npm 包与消费边界
 
 模板位于 `templates/theme-consumer/`，包括：
 
-- 静态资源复制和版本配对说明。
+- `theme-kit.config.ts` 主题白名单和静态输出目录示例。
+- 显式 `jishuya-theme-kit sync` 同步步骤。
 - `ThemeRuntime`、Naive overrides 和失败回退示例。
 - 没有任何 Clip 或 XianYuAssistant 的路径、业务组件或自动修改脚本。
 
-模板只提供复制参考，不会写入业务项目。未来要接入任何项目，必须由用户单独发起接入任务并明确资源部署和回滚策略。
+npm 安装包包含全部 82 套主题，当前试包约 4.60MB，解压后约 41.14MB。业务项目的构建目录只包含配置选择的主题，浏览器也只加载当前主题。模板不会自动写入业务项目；未来接入仍需由用户单独发起任务并明确功能开关和回滚策略。
 
 ## 5. 自动与浏览器验收
 

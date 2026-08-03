@@ -17,7 +17,7 @@
 
 ## 核心能力
 
-- 82 套主题使用稳定 ID，可按白名单生成和导出。
+- npm 包携带 82 套主题，业务项目可通过配置同步全部或指定白名单。
 - Arco、Naive UI、VXETable 与项目语义变量来自同一份主题定义。
 - Theme Studio 使用隔离 iframe，极端主题不会污染工作台外壳。
 - 支持搜索、来源/明暗/母版筛选、单主题预览和双主题 A/B 对比。
@@ -81,19 +81,33 @@ flowchart LR
 | `vxe-colors.css` | VXETable 与 VXE PC UI 颜色变量 |
 | `semantic.css` | 项目自有组件使用的语义变量 |
 
-### 只生成需要的主题
+### 业务项目按需同步
 
-业务项目不应默认打包全部 82 套主题。通过 `THEMES` 指定主题白名单：
+安装包包含全部 82 套主题，但业务项目构建目录只需要同步实际启用的主题：
 
 ```powershell
-$env:THEMES='light,dark,inspired-linear'
-npm run generate:themes
-npm run export:themes
+npm install @jishuya/theme-kit
 ```
 
-- `generate:themes` 生成稳定文件名资源，供 Studio 和本地联调使用。
-- `export:themes` 导出到 `generated/release/themes/`，资源文件名包含内容哈希，适合发布和跨项目复制。
-- 发布目录必须整体复制，并以每套主题的 `manifest.json` 为准，不要手动重命名资源文件。
+在业务项目根目录创建 `theme-kit.config.ts`：
+
+```ts
+import { defineThemeKitConfig } from '@jishuya/theme-kit/config';
+
+export default defineThemeKitConfig({
+  themes: ['light', 'dark', 'inspired-linear'],
+  outputDir: 'public/generated-themes',
+  publicBaseUrl: '/generated-themes',
+});
+```
+
+然后显式同步资源：
+
+```powershell
+npx jishuya-theme-kit sync
+```
+
+同步命令会校验资源哈希，只复制配置中的主题，并生成对应的 `catalog.json`。`themes` 设置为 `'all'` 时同步全部主题。当前 npm 试包约 4.60MB，解压后约 41.14MB；这些是开发依赖和静态源资源，不会被一次性加载到浏览器。
 
 ## 项目接入
 
@@ -105,6 +119,7 @@ npm run export:themes
 @jishuya/theme-kit/naive
 @jishuya/theme-kit/vxe
 @jishuya/theme-kit/runtime
+@jishuya/theme-kit/config
 ```
 
 Vue 和三个组件库由宿主项目提供。Naive UI、VXETable 与 Arco 入口均为可选 peer dependency，项目只导入实际使用的适配器。
@@ -115,7 +130,7 @@ Vue 和三个组件库由宿主项目提供。Naive UI、VXETable 与 Arco 入�
 import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
 
 const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/themes',
+  assetBaseUrl: '/generated-themes',
   storageKey: 'my-project-theme',
   onNaiveThemeChange(overrides, appearance) {
     // 在宿主项目中同步 NConfigProvider overrides 和明暗主题。
@@ -125,7 +140,7 @@ const themeRuntime = new ThemeRuntime({
 await themeRuntime.apply('inspired-linear');
 ```
 
-推荐先保留业务项目原有主题实现，通过默认关闭的功能开关试用新运行时。资源加载失败时调用 `reset()`，再恢复旧主题路径。完整 Provider 示例、固定单主题方式和上线顺序见 [单主题复制与项目接入](docs/USING-THEMES.md)。
+推荐先保留业务项目原有主题实现，通过默认关闭的功能开关试用新运行时。`apply()` 加载失败时不要调用 `reset()`，运行时会保留上一个已生效主题；只有明确退出 Theme Kit、切回旧主题实现时才重置，并由宿主同步清空 Naive overrides。完整 Provider 示例、固定单主题方式和上线顺序见 [npm 包按需主题接入](docs/USING-THEMES.md)。
 
 ## Theme Studio 与质量门禁
 
@@ -144,6 +159,8 @@ Studio 预览真实生成产物，不维护另一套仅用于演示的主题映�
 | `npm run check:visual` | 82 套主题在三个视口中的浏览器门禁 |
 | `npm run capture:visual-baselines` | 生成 246 张全页截图和 SHA-256 清单 |
 | `npm run validate:release` | 校验发布 manifest、路径与资源哈希 |
+| `npm run prepare:theme-package` | 构建并暂存包含 82 套主题的 npm 包内容 |
+| `npm run validate:theme-package` | 验证包元数据、TypeScript 配置与按需同步 |
 | `npm run check:phase-three` | 构建、发布导出、哈希校验和浏览器门禁的完整验收 |
 
 截图基线生成到 `artifacts/theme-baselines/`，属于构建产物，默认不提交 Git。
@@ -165,7 +182,7 @@ Studio 预览真实生成产物，不维护另一套仅用于演示的主题映�
 ```text
 jishuya-theme-kit/
 ├─ apps/studio/                    # 固定中性外壳与 iframe 主题预览
-├─ packages/theme-kit/             # Recipe、适配器、构建器和运行时
+├─ packages/theme-kit/             # Recipe、适配器、运行时、配置 API 和同步 CLI
 ├─ sources/                        # 仓库内可复现的归一化主题源数据
 ├─ generated/catalogs/             # 官方变量目录与版本信息
 ├─ public/generated-themes/        # 开发和 Studio 使用的主题资源
@@ -180,13 +197,13 @@ jishuya-theme-kit/
 - 仓库内 82 套主题、Theme Studio、发布导出和自动验收已经完成。
 - Clip 在第二阶段完成了**默认关闭、失败可回退**的试点接入，旧主题实现仍然保留。
 - XianYuAssistant 和其他业务项目尚未接入；本仓库不会自动修改任何业务项目。
-- `@jishuya/theme-kit` 已具备包构建和导出入口，但尚未发布到正式 npm registry。
+- `@jishuya/theme-kit` 已通过 82 套包内资源与按需同步验收，但尚未发布到正式 npm registry。
 - Inspired 主题只迁移可复用的视觉意图，不复制第三方 Logo、插画、商标素材或无授权字体文件。
 
 ## 文档
 
 - [架构与产物边界](docs/ARCHITECTURE.md)
-- [单主题复制与项目接入](docs/USING-THEMES.md)
+- [npm 包按需主题接入](docs/USING-THEMES.md)
 - [Clip 兼容与试点接入](docs/CLIP-COMPATIBILITY.md)
 - [三阶段路线图](docs/ROADMAP.md)
 - [第一阶段报告](docs/PHASE-ONE-REPORT.md)

@@ -1,31 +1,55 @@
-# 单主题复制与项目接入
+# npm 包按需主题接入
 
 ## 1. 推荐分发方式
 
-业务项目只部署实际启用主题的生成目录，不复制 82 套主题源码、官方变量目录或 Studio。主题需要调整时，在本仓库修改 Recipe、重新生成，再同步静态产物。
+`@jishuya/theme-kit` npm 包携带运行时、类型、轻量目录和全部 82 套预构建主题。业务项目安装同一个包，但通过配置只把实际启用主题同步到自己的静态目录；浏览器切换时仍只加载当前主题。
 
-例如只生成三套主题：
+安装包：
 
 ```powershell
-$env:THEMES='light,dark,inspired-linear'
-npm run generate:themes
-npm run export:themes
+npm install @jishuya/theme-kit
 ```
 
-开发联调可以从 `public/generated-themes/` 同步；发布或跨项目复制建议先执行 `npm run export:themes`，再从 `generated/release/themes/` 同步到目标项目的静态资源目录，例如 `public/themes/`。发布资源中的文件名带内容哈希，运行时以 manifest 为准：
+在业务项目根目录创建 `theme-kit.config.ts`：
+
+```ts
+import { defineThemeKitConfig } from '@jishuya/theme-kit/config';
+
+export default defineThemeKitConfig({
+  themes: ['light', 'dark', 'inspired-linear'],
+  outputDir: 'public/generated-themes',
+  publicBaseUrl: '/generated-themes',
+});
+```
+
+执行同步：
+
+```powershell
+npx jishuya-theme-kit sync
+```
+
+`themes` 也可以设置为 `'all'`。同步命令会验证包内 manifest 和 SHA-256，删除上次由 Theme Kit 管理但本次不再启用的主题，再生成所选目录和 `catalog.json`：
 
 ```text
-/themes/light/manifest.json
-/themes/light/arco.css
-/themes/light/semantic.css
-/themes/light/naive-overrides.mjs
-/themes/light/naive-overrides.json
-/themes/light/vxe-colors.css
+/generated-themes/catalog.json
+/generated-themes/light/manifest.json
+/generated-themes/light/arco.[hash].css
+/generated-themes/light/semantic.[hash].css
+/generated-themes/light/naive-overrides.[hash].json
+/generated-themes/light/vxe-colors.[hash].css
 ```
 
-发布目录中的 `arco.css`、`semantic.css` 等示例名会被替换为带哈希的实际文件名，不能在目标项目中手动改名或只复制其中一部分。
+推荐在业务项目中增加显式脚本，并通过 `predev:*`、`prebuild:*` 或 CI 调用：
 
-主题包和静态资源可以分别发布，但两者必须来自同一构建版本。不要让新 Recipe 目录配旧 CSS 产物。完整发布验收命令为 `npm run check:phase-three`。
+```json
+{
+  "scripts": {
+    "theme:sync": "jishuya-theme-kit sync"
+  }
+}
+```
+
+不要在 `postinstall` 中自动修改业务项目。同步应是显式构建步骤，便于审查输出和排查 CI 问题。不要手动改写 manifest 与哈希文件名。
 
 ## 2. 动态切换
 
@@ -42,7 +66,7 @@ const naiveOverrides = ref<GlobalThemeOverrides>({});
 const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
 
 const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/themes',
+  assetBaseUrl: '/generated-themes',
   storageKey: 'my-project-theme',
   onNaiveThemeChange(overrides, nextAppearance) {
     naiveOverrides.value = overrides as GlobalThemeOverrides;
@@ -71,32 +95,20 @@ await themeRuntime.apply('light');
 try {
   await themeRuntime.apply(themeId);
 } catch (error) {
-  themeRuntime.reset();
-  applyLegacyTheme(themeId);
-  console.warn('新主题资源加载失败，已回退旧实现。', error);
+  console.warn('新主题资源加载失败，已保留上一个生效主题。', error);
 }
 ```
 
-`reset()` 会卸载 Theme Kit 创建的 stylesheet、清理主题属性并通知宿主清空 Naive overrides。旧实现随后负责恢复自身的 CSS 变量、Arco 明暗属性、VXE 明暗和桌面窗口主题。
+`apply()` 加载失败时不会提交半套资源，也不需要调用 `reset()`。如果产品策略要求明确退出 Theme Kit 并切回旧实现，再调用 `reset()`，由宿主清空 Naive overrides，然后让旧实现恢复自身的 CSS 变量、Arco 明暗属性、VXE 明暗和桌面窗口主题。
 
 灰度期至少验证：启动恢复、URL 与本地存储优先级、浅深切换、连续快速切换、资源 404、Naive Provider、Arco 弹层和 VXE 表格状态。
 
 ## 4. 固定单主题
 
-完全不需要切换时，可以直接加载 `semantic.css`、`arco.css` 和 `vxe-colors.css`。Naive UI 仍通过动态导入读取 overrides：
+完全不需要切换时，将配置中的 `themes` 设为单元素数组，并在应用启动时固定调用一次运行时。这样仍保留 manifest、哈希校验边界和 Naive Provider 回调：
 
 ```ts
-const themeModule = await import(/* @vite-ignore */ '/themes/light/naive-overrides.mjs');
-const naiveOverrides = themeModule.default;
-```
-
-深色固定主题还要设置与运行时相同的属性：
-
-```ts
-document.documentElement.dataset.jishuyaTheme = 'dark';
-document.documentElement.dataset.vxeUiTheme = 'dark';
-document.documentElement.style.colorScheme = 'dark';
-document.body.setAttribute('arco-theme', 'dark');
+await themeRuntime.apply('light');
 ```
 
 ## 5. 项目组件约定
@@ -112,7 +124,7 @@ VXETable 只消费 `vxe-colors.css` 中的颜色变量。业务项目不要从�
 3. 本地存储和 URL 保存稳定主题 ID，不保存资源路径或版本化文件名。
 4. 监控资源加载失败，并确保失败后页面仍有完整旧主题。
 5. 组件库升级后先提取变量目录、审查 diff，再运行 `npm run check:phase-two`。
-6. 正式发布只导出项目白名单，不把 82 套完整 Arco CSS 默认塞入业务包。
+6. 正式发布前执行 `theme:sync`，只让配置白名单进入业务项目构建目录。
 
 Clip 的具体边界见 [CLIP-COMPATIBILITY.md](CLIP-COMPATIBILITY.md)。
 

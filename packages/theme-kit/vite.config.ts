@@ -22,12 +22,23 @@ export default defineConfig({
         naive: fileURLToPath(new URL('./src/naive.ts', import.meta.url)),
         vxe: fileURLToPath(new URL('./src/vxe.ts', import.meta.url)),
         runtime: fileURLToPath(new URL('./src/runtime.ts', import.meta.url)),
+        config: fileURLToPath(new URL('./src/config.ts', import.meta.url)),
+        cli: fileURLToPath(new URL('./src/cli.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
-      external: ['@arco-design/web-vue', 'naive-ui', 'vue', 'vxe-pc-ui', 'vxe-table'],
+      external: (id) =>
+        id.startsWith('node:') ||
+        [
+          '@arco-design/web-vue',
+          'naive-ui',
+          'tsx/esm/api',
+          'vue',
+          'vxe-pc-ui',
+          'vxe-table',
+        ].includes(id),
     },
   },
 });

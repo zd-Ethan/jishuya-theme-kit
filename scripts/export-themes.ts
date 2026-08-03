@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { allThemes } from '../packages/theme-kit/src/presets';
@@ -60,6 +60,7 @@ async function exportTheme(theme: ThemeCatalogItem, outputRoot: string): Promise
     await readFile(path.join(sourceDirectory, 'manifest.json'), 'utf8'),
   ) as ThemeAssetManifest;
   assert(sourceManifest.schemaVersion === 2, `${theme.id}: 源产物不是第二版清单。`);
+  await rm(outputDirectory, { recursive: true, force: true });
   await mkdir(outputDirectory, { recursive: true });
 
   const exportedAssets = { ...sourceManifest.assets };
