@@ -86,13 +86,13 @@ flowchart LR
 安装包包含全部 82 套主题，但业务项目构建目录只需要同步实际启用的主题：
 
 ```powershell
-npm install @jishuya/theme-kit
+npm install @jishuya-ui/theme-kit
 ```
 
 在业务项目根目录创建 `theme-kit.config.ts`：
 
 ```ts
-import { defineThemeKitConfig } from '@jishuya/theme-kit/config';
+import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
 
 export default defineThemeKitConfig({
   themes: ['light', 'dark', 'inspired-linear'],
@@ -114,12 +114,12 @@ npx jishuya-theme-kit sync
 主题包提供以下入口：
 
 ```text
-@jishuya/theme-kit
-@jishuya/theme-kit/arco
-@jishuya/theme-kit/naive
-@jishuya/theme-kit/vxe
-@jishuya/theme-kit/runtime
-@jishuya/theme-kit/config
+@jishuya-ui/theme-kit
+@jishuya-ui/theme-kit/arco
+@jishuya-ui/theme-kit/naive
+@jishuya-ui/theme-kit/vxe
+@jishuya-ui/theme-kit/runtime
+@jishuya-ui/theme-kit/config
 ```
 
 Vue 和三个组件库由宿主项目提供。Naive UI、VXETable 与 Arco 入口均为可选 peer dependency，项目只导入实际使用的适配器。
@@ -127,7 +127,7 @@ Vue 和三个组件库由宿主项目提供。Naive UI、VXETable 与 Arco 入�
 动态切换的最小运行时示例：
 
 ```ts
-import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
 const themeRuntime = new ThemeRuntime({
   assetBaseUrl: '/generated-themes',
@@ -197,7 +197,7 @@ jishuya-theme-kit/
 - 仓库内 82 套主题、Theme Studio、发布导出和自动验收已经完成。
 - Clip 在第二阶段完成了**默认关闭、失败可回退**的试点接入，旧主题实现仍然保留。
 - XianYuAssistant 和其他业务项目尚未接入；本仓库不会自动修改任何业务项目。
-- `@jishuya/theme-kit` 已通过 82 套包内资源与按需同步验收，但尚未发布到正式 npm registry。
+- `@jishuya-ui/theme-kit` 已通过 82 套包内资源与按需同步验收，但尚未发布到正式 npm registry。
 - Inspired 主题只迁移可复用的视觉意图，不复制第三方 Logo、插画、商标素材或无授权字体文件。
 
 ## 文档

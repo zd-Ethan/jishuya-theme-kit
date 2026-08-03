@@ -36,7 +36,7 @@ interface PackagedThemeCatalogEntry extends ThemeCatalogItem {
 
 interface PackagedThemeCatalog {
   schemaVersion: 1;
-  packageName: '@jishuya/theme-kit';
+  packageName: '@jishuya-ui/theme-kit';
   packageVersion: string;
   generatedAt: string;
   themes: PackagedThemeCatalogEntry[];
@@ -146,7 +146,7 @@ async function readPackagedCatalog(): Promise<PackagedThemeCatalog> {
   ) as Partial<PackagedThemeCatalog>;
   if (
     catalog.schemaVersion !== 1 ||
-    catalog.packageName !== '@jishuya/theme-kit' ||
+    catalog.packageName !== '@jishuya-ui/theme-kit' ||
     typeof catalog.packageVersion !== 'string' ||
     !Array.isArray(catalog.themes)
   ) {
@@ -239,7 +239,7 @@ async function readPreviousThemeIds(outputRoot: string): Promise<string[]> {
     const catalog = JSON.parse(
       await readFile(path.join(outputRoot, 'catalog.json'), 'utf8'),
     ) as Partial<SyncedThemeCatalog>;
-    if (catalog.packageName !== '@jishuya/theme-kit' || !Array.isArray(catalog.themes)) return [];
+    if (catalog.packageName !== '@jishuya-ui/theme-kit' || !Array.isArray(catalog.themes)) return [];
     return catalog.themes.map((theme) => theme.id).filter((themeId): themeId is string => !!themeId);
   } catch {
     return [];

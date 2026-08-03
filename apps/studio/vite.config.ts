@@ -13,11 +13,11 @@ export default defineConfig({
         replacement: fileURLToPath(new URL('./src', import.meta.url)),
       },
       {
-        find: /^@jishuya\/theme-kit\/(.+)$/,
+        find: /^@jishuya-ui\/theme-kit\/(.+)$/,
         replacement: fileURLToPath(new URL('../../packages/theme-kit/src/$1.ts', import.meta.url)),
       },
       {
-        find: '@jishuya/theme-kit',
+        find: '@jishuya-ui/theme-kit',
         replacement: fileURLToPath(new URL('../../packages/theme-kit/src/index.ts', import.meta.url)),
       },
     ],

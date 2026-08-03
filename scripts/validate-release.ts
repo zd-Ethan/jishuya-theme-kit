@@ -46,7 +46,7 @@ async function main(): Promise<void> {
   ) as { version: string };
 
   assert.equal(releaseManifest.schemaVersion, 1, '发布清单版本必须为 1。');
-  assert.equal(releaseManifest.packageName, '@jishuya/theme-kit', '发布包名不一致。');
+  assert.equal(releaseManifest.packageName, '@jishuya-ui/theme-kit', '发布包名不一致。');
   assert.equal(releaseManifest.packageVersion, packageJson.version, '发布版本与包版本不一致。');
   assert.equal(releaseManifest.assetRoot, 'themes', '发布资源根目录不一致。');
   assert.equal(releaseManifest.themes.length, allThemes.length, '默认发布必须包含全部 82 套主题。');

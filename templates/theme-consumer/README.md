@@ -2,7 +2,7 @@
 
 这个目录是一份 npm 包消费模板，不会自动写入任何业务项目。使用时在目标项目中完成以下步骤：
 
-1. 安装 `@jishuya/theme-kit`。
+1. 安装 `@jishuya-ui/theme-kit`。
 2. 将 `theme-kit.config.ts` 放到目标项目根目录并选择需要的主题。
 3. 执行 `npx jishuya-theme-kit sync`，生成业务项目静态主题目录。
 4. 按 `theme-runtime.example.ts.txt` 创建项目自己的运行时封装。

@@ -16,7 +16,7 @@ import {
   type ThemeArchetypeId,
   type ThemeCatalogItem,
   type ThemeRecipe,
-} from '@jishuya/theme-kit';
+} from '@jishuya-ui/theme-kit';
 
 import ThemePreviewFrame from './components/ThemePreviewFrame.vue';
 

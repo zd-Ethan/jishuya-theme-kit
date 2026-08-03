@@ -34,7 +34,7 @@
     "check:phase-one": "run-s check validate:clip",
     "check:phase-two": "run-s build validate:theme-artifacts validate:clip",
     "check:phase-three": "run-s build export:themes validate:release stage:theme-package validate:theme-package check:visual",
-    "build:packages": "npm run build --workspace @jishuya/theme-kit",
+    "build:packages": "npm run build --workspace @jishuya-ui/theme-kit",
     "build:studio": "npm run build --workspace @jishuya/theme-studio",
     "build": "run-s check generate:themes build:packages build:studio",
     "preview": "npm run preview --workspace @jishuya/theme-studio"

@@ -2,18 +2,18 @@
 
 ## 1. 推荐分发方式
 
-`@jishuya/theme-kit` npm 包携带运行时、类型、轻量目录和全部 82 套预构建主题。业务项目安装同一个包，但通过配置只把实际启用主题同步到自己的静态目录；浏览器切换时仍只加载当前主题。
+`@jishuya-ui/theme-kit` npm 包携带运行时、类型、轻量目录和全部 82 套预构建主题。业务项目安装同一个包，但通过配置只把实际启用主题同步到自己的静态目录；浏览器切换时仍只加载当前主题。
 
 安装包：
 
 ```powershell
-npm install @jishuya/theme-kit
+npm install @jishuya-ui/theme-kit
 ```
 
 在业务项目根目录创建 `theme-kit.config.ts`：
 
 ```ts
-import { defineThemeKitConfig } from '@jishuya/theme-kit/config';
+import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
 
 export default defineThemeKitConfig({
   themes: ['light', 'dark', 'inspired-linear'],
@@ -59,7 +59,7 @@ npx jishuya-theme-kit sync
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
 import { computed, ref } from 'vue';
 
-import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
 const appearance = ref<'light' | 'dark'>('light');
 const naiveOverrides = ref<GlobalThemeOverrides>({});

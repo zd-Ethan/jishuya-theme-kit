@@ -2,8 +2,8 @@
 import { NConfigProvider, darkTheme, type GlobalThemeOverrides } from 'naive-ui';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
-import { getThemeRecipe } from '@jishuya/theme-kit';
-import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
+import { getThemeRecipe } from '@jishuya-ui/theme-kit';
+import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
 import ArcoPreviewSection from './components/preview/ArcoPreviewSection.vue';
 import NaivePreviewSection from './components/preview/NaivePreviewSection.vue';

@@ -17,7 +17,7 @@
 - 修正 Arco 与 Naive UI 实色状态按钮的文字色，并验证默认、悬停和按下状态对比度。
 - 新增携带全部 82 套主题的 npm 包布局、TypeScript 配置 API 和 `jishuya-theme-kit sync` 按需同步 CLI。
 - 同步 CLI 校验主题 ID、输出路径、manifest 和资源 SHA-256，只复制业务项目配置的主题。
-- `@jishuya/theme-kit` 已移除 `private` 限制并配置公开访问，具备 npm 发布准备条件；没有执行真实 registry 发布。
+- `@jishuya-ui/theme-kit` 已移除 `private` 限制并配置公开访问，具备 npm 发布准备条件；没有执行真实 registry 发布。
 
 ## 2. 新增命令
 

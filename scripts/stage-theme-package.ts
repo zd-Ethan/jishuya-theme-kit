@@ -16,7 +16,7 @@ interface ReleaseThemeEntry extends ThemeCatalogItem {
 
 interface ReleaseManifest {
   schemaVersion: 1;
-  packageName: '@jishuya/theme-kit';
+  packageName: '@jishuya-ui/theme-kit';
   packageVersion: string;
   generatedAt: string;
   assetRoot: 'themes';

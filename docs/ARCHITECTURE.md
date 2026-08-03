@@ -48,12 +48,12 @@ flowchart LR
 
 ## 4. 包入口
 
-- `@jishuya/theme-kit`：82 套主题目录、Recipe 查询和基础类型。
-- `@jishuya/theme-kit/arco`：Arco Less 变量生成。
-- `@jishuya/theme-kit/naive`：Naive `GlobalThemeOverrides` 和审计报告。
-- `@jishuya/theme-kit/vxe`：VXE 颜色变量和白名单。
-- `@jishuya/theme-kit/runtime`：浏览器主题切换运行时。
-- `@jishuya/theme-kit/config`：`theme-kit.config.ts` 的类型与定义函数。
+- `@jishuya-ui/theme-kit`：82 套主题目录、Recipe 查询和基础类型。
+- `@jishuya-ui/theme-kit/arco`：Arco Less 变量生成。
+- `@jishuya-ui/theme-kit/naive`：Naive `GlobalThemeOverrides` 和审计报告。
+- `@jishuya-ui/theme-kit/vxe`：VXE 颜色变量和白名单。
+- `@jishuya-ui/theme-kit/runtime`：浏览器主题切换运行时。
+- `@jishuya-ui/theme-kit/config`：`theme-kit.config.ts` 的类型与定义函数。
 
 `allThemes` 与 `themeCatalog` 是当前正式集合；`phaseOneThemes` 等旧导出暂时保留为兼容别名。三个组件库和 Vue 都是 peer dependencies，业务项目没有使用 Naive UI 时不导入 `naive` 入口，也不加载 Naive 产物。
 

@@ -44,11 +44,11 @@ jishuya-theme-kit/
 包提供独立子路径入口：
 
 ```text
-@jishuya/theme-kit
-@jishuya/theme-kit/arco
-@jishuya/theme-kit/naive
-@jishuya/theme-kit/vxe
-@jishuya/theme-kit/runtime
+@jishuya-ui/theme-kit
+@jishuya-ui/theme-kit/arco
+@jishuya-ui/theme-kit/naive
+@jishuya-ui/theme-kit/vxe
+@jishuya-ui/theme-kit/runtime
 ```
 
 Vue 和三个组件库由宿主项目提供，主题包使用 peer dependencies。Naive、VXE 适配器是可选入口，不要求未使用对应组件库的项目安装额外依赖。Studio workspace 自己安装全部组件库用于验证。
@@ -260,7 +260,7 @@ Studio 是内部开发工具，不作为最终用户设置页。
 
 ### 9.1 包和主题资源发布
 
-- 发布公开 npm 包 `@jishuya/theme-kit`，采用语义化版本。
+- 发布公开 npm 包 `@jishuya-ui/theme-kit`，采用语义化版本。
 - 运行时包、主题目录元数据和完整主题资源分开发布。
 - 主题资源支持按 ID 和启用白名单导出。
 - Release 包含变量目录 diff、视觉快照摘要、体积报告和迁移说明。

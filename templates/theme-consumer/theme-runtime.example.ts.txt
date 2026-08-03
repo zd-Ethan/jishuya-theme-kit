@@ -1,7 +1,7 @@
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
 import { computed, ref } from 'vue';
 
-import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
 const appearance = ref<'light' | 'dark'>('light');
 const naiveOverrides = ref<GlobalThemeOverrides>({});

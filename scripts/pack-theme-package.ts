@@ -17,7 +17,7 @@ async function main(): Promise<void> {
       npmCliPath,
       'pack',
       '--workspace',
-      '@jishuya/theme-kit',
+      '@jishuya-ui/theme-kit',
       '--pack-destination',
       PACKAGE_ARTIFACT_ROOT,
     ],

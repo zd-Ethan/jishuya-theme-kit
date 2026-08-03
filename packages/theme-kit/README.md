@@ -1,11 +1,11 @@
-# @jishuya/theme-kit
+# @jishuya-ui/theme-kit
 
 Jishuya Theme Kit 的运行时、类型、主题目录与 82 套预构建主题资源。
 
 ## 安装
 
 ```powershell
-npm install @jishuya/theme-kit
+npm install @jishuya-ui/theme-kit
 ```
 
 ## 配置
@@ -13,7 +13,7 @@ npm install @jishuya/theme-kit
 在业务项目根目录创建 `theme-kit.config.ts`：
 
 ```ts
-import { defineThemeKitConfig } from '@jishuya/theme-kit/config';
+import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
 
 export default defineThemeKitConfig({
   themes: ['light', 'dark', 'inspired-linear'],
@@ -33,7 +33,7 @@ npx jishuya-theme-kit sync
 同步结果包含所选主题目录和 `catalog.json`。应用使用 `ThemeRuntime` 按主题 ID 加载资源，不会一次加载全部 CSS。
 
 ```ts
-import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
 const themeRuntime = new ThemeRuntime({
   assetBaseUrl: '/generated-themes',

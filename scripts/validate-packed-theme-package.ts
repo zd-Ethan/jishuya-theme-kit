@@ -50,7 +50,7 @@ async function main(): Promise<void> {
   );
   await writeFile(
     path.join(SMOKE_ROOT, 'theme-kit.config.ts'),
-    `import { defineThemeKitConfig } from '@jishuya/theme-kit/config';
+    `import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
 
 export default defineThemeKitConfig({
   themes: ['light', 'dark', 'inspired-linear'],
@@ -69,7 +69,7 @@ export default defineThemeKitConfig({
     );
     const binPath = path.join(
       SMOKE_ROOT,
-      'node_modules/@jishuya/theme-kit/bin/jishuya-theme-kit.mjs',
+      'node_modules/@jishuya-ui/theme-kit/bin/jishuya-theme-kit.mjs',
     );
     await runCommand(process.execPath, [binPath, 'sync'], SMOKE_ROOT);
 
