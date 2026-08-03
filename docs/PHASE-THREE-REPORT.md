@@ -17,7 +17,7 @@
 - 修正 Arco 与 Naive UI 实色状态按钮的文字色，并验证默认、悬停和按下状态对比度。
 - 新增携带全部 82 套主题的 npm 包布局、TypeScript 配置 API 和 `jishuya-theme-kit sync` 按需同步 CLI。
 - 同步 CLI 校验主题 ID、输出路径、manifest 和资源 SHA-256，只复制业务项目配置的主题。
-- `@jishuya-ui/theme-kit` 已移除 `private` 限制并配置公开访问，具备 npm 发布准备条件；没有执行真实 registry 发布。
+- `@jishuya-ui/theme-kit@0.1.0` 已发布到公开 npm registry，并通过独立安装、公开入口导入、三主题按需同步和生产依赖审计。
 
 ## 2. 新增命令
 
@@ -105,7 +105,6 @@ manifest v2 首次生成会使 82 套旧缓存全部失效；随后再次执行 
 
 ## 6. 未执行事项
 
-- 没有执行 npm registry 发布，内部 registry 地址和访问权限尚未指定。
 - 没有修改 Clip 的默认开关、旧 CSS、设置页或依赖声明。
 - 没有接入 XianYuAssistant。
 - Clip 安装时报告的 16 个既有依赖审计问题没有做强制升级。

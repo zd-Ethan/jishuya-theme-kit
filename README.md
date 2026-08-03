@@ -197,7 +197,7 @@ jishuya-theme-kit/
 - 仓库内 82 套主题、Theme Studio、发布导出和自动验收已经完成。
 - Clip 在第二阶段完成了**默认关闭、失败可回退**的试点接入，旧主题实现仍然保留。
 - XianYuAssistant 和其他业务项目尚未接入；本仓库不会自动修改任何业务项目。
-- `@jishuya-ui/theme-kit` 已通过 82 套包内资源与按需同步验收，但尚未发布到正式 npm registry。
+- [`@jishuya-ui/theme-kit@0.1.0`](https://www.npmjs.com/package/@jishuya-ui/theme-kit) 已发布到公开 npm registry，并通过 82 套包内资源、独立安装和按需同步验收。
 - Inspired 主题只迁移可复用的视觉意图，不复制第三方 Logo、插画、商标素材或无授权字体文件。
 
 ## 文档
