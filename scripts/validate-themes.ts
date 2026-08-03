@@ -1,6 +1,7 @@
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { createArcoLessVariables } from '../packages/theme-kit/src/adapters/arco';
 import { contrastRatio } from '../packages/theme-kit/src/color';
 import { createNaiveThemeOverrides } from '../packages/theme-kit/src/adapters/naive';
 import {
@@ -85,6 +86,38 @@ async function validateSources(): Promise<void> {
 }
 
 function validateAdapters(theme: ThemeRecipe): void {
+  const arco = createArcoLessVariables(theme);
+  for (const [label, textVariable, backgroundVariable] of [
+    ['默认', '@btn-primary-color-text', '@btn-primary-color-bg'],
+    ['悬停', '@btn-primary-color-text_hover', '@btn-primary-color-bg_hover'],
+    ['按下', '@btn-primary-color-text_active', '@btn-primary-color-bg_active'],
+  ] as const) {
+    validateColorPair(
+      theme.id,
+      `Arco 主按钮${label}文字`,
+      arco[textVariable]!,
+      arco[backgroundVariable]!,
+    );
+  }
+  for (const [label, status, scaleName] of [
+    ['成功', 'success', 'success'],
+    ['警告', 'warning', 'warning'],
+    ['危险', 'danger', 'danger'],
+  ] as const) {
+    for (const [stateLabel, suffix, scale] of [
+      ['默认', '', '6'],
+      ['悬停', '_hover', '5'],
+      ['按下', '_active', '7'],
+    ] as const) {
+      validateColorPair(
+        theme.id,
+        `Arco ${label}按钮${stateLabel}文字`,
+        arco[`@btn-primary-color-text_${status}${suffix}`]!,
+        arco[`@${scaleName}-${scale}`]!,
+      );
+    }
+  }
+
   const naive = createNaiveThemeOverrides(theme);
   assert(Object.keys(naive.common ?? {}).length >= 50, `${theme.id}: Naive 公共变量覆盖不足。`);
   assert(Object.keys(naive).length >= 6, `${theme.id}: Naive 组件覆盖不足。`);
@@ -108,6 +141,18 @@ function validateAdapters(theme: ThemeRecipe): void {
     segmentActiveTextColor,
     segmentActiveBackground,
   );
+  for (const [label, textColor, background] of [
+    ['主按钮', naive.Button?.textColorPrimary, theme.colors.primary],
+    ['主按钮悬停', naive.Button?.textColorHoverPrimary, theme.colors.primaryHover],
+    ['主按钮按下', naive.Button?.textColorPressedPrimary, theme.colors.primaryPressed],
+    ['信息按钮', naive.Button?.textColorInfo, theme.colors.info],
+    ['成功按钮', naive.Button?.textColorSuccess, theme.colors.success],
+    ['警告按钮', naive.Button?.textColorWarning, theme.colors.warning],
+    ['错误按钮', naive.Button?.textColorError, theme.colors.error],
+  ] as const) {
+    assert(textColor, `${theme.id}: Naive ${label}缺少文字色。`);
+    validateColorPair(theme.id, `Naive ${label}文字`, textColor, background);
+  }
 
   const vxe = createVxeColorVariables(theme);
   for (const variableName of Object.keys(vxe)) {

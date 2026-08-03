@@ -114,9 +114,43 @@ export function createNaiveThemeOverrides(theme: ThemeRecipe): GlobalThemeOverri
       colorPressedPrimary: colors.primaryPressed,
       colorFocusPrimary: colors.primaryHover,
       textColorPrimary: colors.onPrimary,
-      textColorHoverPrimary: colors.onPrimary,
-      textColorPressedPrimary: colors.onPrimary,
-      textColorFocusPrimary: colors.onPrimary,
+      textColorHoverPrimary: chooseReadableColor(colors.primaryHover, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorPressedPrimary: chooseReadableColor(colors.primaryPressed, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorFocusPrimary: chooseReadableColor(colors.primaryHover, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorInfo: chooseReadableColor(colors.info, colors.onPrimary, [colors.textPrimary]),
+      textColorHoverInfo: chooseReadableColor(colors.info, colors.onPrimary, [colors.textPrimary]),
+      textColorPressedInfo: chooseReadableColor(colors.info, colors.onPrimary, [colors.textPrimary]),
+      textColorFocusInfo: chooseReadableColor(colors.info, colors.onPrimary, [colors.textPrimary]),
+      textColorSuccess: chooseReadableColor(colors.success, colors.onPrimary, [colors.textPrimary]),
+      textColorHoverSuccess: chooseReadableColor(colors.success, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorPressedSuccess: chooseReadableColor(colors.success, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorFocusSuccess: chooseReadableColor(colors.success, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorWarning: chooseReadableColor(colors.warning, colors.onPrimary, [colors.textPrimary]),
+      textColorHoverWarning: chooseReadableColor(colors.warning, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorPressedWarning: chooseReadableColor(colors.warning, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorFocusWarning: chooseReadableColor(colors.warning, colors.onPrimary, [
+        colors.textPrimary,
+      ]),
+      textColorError: chooseReadableColor(colors.error, colors.onPrimary, [colors.textPrimary]),
+      textColorHoverError: chooseReadableColor(colors.error, colors.onPrimary, [colors.textPrimary]),
+      textColorPressedError: chooseReadableColor(colors.error, colors.onPrimary, [colors.textPrimary]),
+      textColorFocusError: chooseReadableColor(colors.error, colors.onPrimary, [colors.textPrimary]),
       fontWeight: `${typography.strongWeight}`,
       fontWeightStrong: `${typography.strongWeight}`,
     },

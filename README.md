@@ -4,9 +4,11 @@
 
 ## 当前状态
 
-第二阶段已落地 82 套主题：74 套 Inspired 主题与 Clip 现有 8 套主题。所有主题都由 `ThemeRecipe` 生成完整 Arco、Naive UI、项目语义变量和仅含颜色的 VXETable 产物，并可在双 iframe Studio 中搜索、筛选和 A/B 对比。
+仓库内三阶段已经落地 82 套主题：74 套 Inspired 主题与 Clip 现有 8 套主题。所有主题都由 `ThemeRecipe` 生成完整 Arco、Naive UI、项目语义变量和仅含颜色的 VXETable 产物，并可在双 iframe Studio 中搜索、筛选和 A/B 对比。
 
-Clip 已完成默认关闭的试点接入。显式开启功能开关后使用 `ThemeRuntime`，资源加载失败会卸载新主题并回退旧实现；原有 8 个 ID、用户偏好、URL 参数、旧 CSS、Naive overrides 和桌面窗口映射均保留。第三阶段仍只维护本主题仓库，不自动修改 Clip、XianYuAssistant 或其他业务项目。
+Studio 已覆盖三组件库的操作、表单、选择、导航、反馈、浮层、加载、空态和表格状态。发布前浏览器门禁会在 1440px、1024px 和 390px 三个视口切换全部 82 套主题，检查组件区、横向溢出、实际表单与按钮对比度、资源失败和脚本错误。
+
+Clip 已完成默认关闭的试点接入。显式开启功能开关后使用 `ThemeRuntime`，资源加载失败会卸载新主题并回退旧实现；原有 8 个 ID、用户偏好、URL 参数、旧 CSS、Naive overrides 和桌面窗口映射均保留。仓库内第三阶段不会自动修改 Clip、XianYuAssistant 或其他业务项目。
 
 ## 技术栈
 
@@ -27,7 +29,12 @@ npm run export:themes
 npm run validate:release
 npm run validate:theme-artifacts
 npm run check:phase-two
+npm run check:visual
+npm run capture:visual-baselines
+npm run check:phase-three
 ```
+
+浏览器检查默认使用本机 Chrome。`check:visual` 执行可重复的 82 套主题三视口门禁；`capture:visual-baselines` 额外生成 246 张全页截图和 SHA-256 清单到忽略目录 `artifacts/theme-baselines/`。
 
 使用 `THEMES` 环境变量只生成业务项目需要的主题：
 

@@ -6,5 +6,6 @@ generated/release/
 *.tsbuildinfo
 .codegraph/
 .impeccable/
+artifacts/
 *.log
 .DS_Store

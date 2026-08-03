@@ -11,6 +11,10 @@
 - 新增按主题 ID 的内容哈希导出流程。
 - 新增消费模板，说明静态资源复制、Naive Provider 回调和旧主题回退边界。
 - 新增发布清单、内容哈希资源校验和第三阶段聚合命令。
+- 扩充 Studio 三组件库预览矩阵，覆盖操作、表单、选择、导航、反馈、浮层、加载、空态、表格状态和分页。
+- 新增 82 套主题在 1440px、1024px、390px 三视口的浏览器门禁。
+- 新增 246 张全页截图与 SHA-256 清单的按需基线生成命令。
+- 修正 Arco 与 Naive UI 实色状态按钮的文字色，并验证默认、悬停和按下状态对比度。
 - `@jishuya/theme-kit` 已移除 `private` 限制，具备内部包发布准备条件；没有执行真实 registry 发布。
 
 ## 2. 新增命令
@@ -27,6 +31,12 @@ npm run validate:release
 
 # 全量第三阶段验收。
 npm run check:phase-three
+
+# 单独执行 82 套主题三视口浏览器门禁。
+npm run check:visual
+
+# 按需生成 246 张全页截图与哈希清单。
+npm run capture:visual-baselines
 ```
 
 可通过 `THEMES` 导出白名单，例如：
@@ -69,15 +79,20 @@ themes/inspired-linear/vxe-colors.8e8abdf99ff0.css
 - Theme Kit 与 Studio 类型检查、Lint 和生产构建。
 - 82 套内容哈希发布资源导出与 SHA-256 校验。
 - 发布清单版本、包版本、主题 ID、路径安全和明暗来源一致性校验。
+- 82 套主题在桌面、平板和手机共 246 组运行时切换检查。
+- Arco 与 Naive UI 的实色按钮、输入和选择表面实际计算颜色对比度检查。
+- Studio 页面级横向溢出、组件区存在性、资源失败、脚本错误、浮层和表格交互检查。
 
-manifest v2 首次生成会使 82 套旧缓存全部失效；随后再次执行 `npm run generate:themes` 用时约 2.8 秒并达到 82/82 缓存命中。新增 Naive JSON 后，单主题 gzip 为 60,068 至 61,004 B，平均 60,627 B，仍低于 150KB 门槛。
+manifest v2 首次生成会使 82 套旧缓存全部失效；随后再次执行 `npm run generate:themes` 用时约 2.8 秒并达到 82/82 缓存命中。新增 Naive JSON 后，单主题 gzip 为 60,374 至 61,337 B，平均 60,959 B，仍低于 150KB 门槛。
 
-浏览器回归覆盖两条资源路径：
+浏览器回归覆盖两条资源路径与完整组件矩阵：
 
 - Studio 直接使用 `public/generated-themes/`：浅色 `light` 加载成功，切换 `inspired-linear` 成功，页面无主题资源 4xx。
 - 将同一请求映射到 `generated/release/themes/`：`inspired-linear` 成功加载哈希 CSS 文件名并切换，页面无 4xx。
+- Studio 开发资源路径：全部 82 套主题在 1440px、1024px、390px 三个视口通过组件矩阵门禁，单次全量运行约 2.9 分钟。
+- 深色输入等透明表面先与祖先背景合成，再计算最终文字对比度；主题 ID 更新后等待组件样式稳定，避免审计切换过渡的中间帧。
 
-当前运行时入口约 1.56KB gzip，主题包根入口约 28.24KB gzip。Studio 预览入口仍有约 668KB gzip 的 Vite 大块提示，这是内部三组件库演示代码，不进入业务主题运行时。
+当前运行时入口约 1.56KB gzip，主题包根入口约 28.24KB gzip。Studio 预览入口仍有约 744.37KB gzip 的 Vite 大块提示，这是内部三组件库演示代码，不进入业务主题运行时。
 
 ## 6. 未执行事项
 

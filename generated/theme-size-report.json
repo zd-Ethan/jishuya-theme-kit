@@ -1,579 +1,579 @@
 {
-  "generatedAt": "2026-08-03T10:22:21.458Z",
+  "generatedAt": "2026-08-03T11:34:11.713Z",
   "entries": [
     {
       "themeId": "light",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497201,
-      "gzipBytes": 60944
+      "rawBytes": 499578,
+      "gzipBytes": 61222
     },
     {
       "themeId": "slate-light",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497236,
-      "gzipBytes": 61013
+      "rawBytes": 499613,
+      "gzipBytes": 61318
     },
     {
       "themeId": "naive-light",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497144,
-      "gzipBytes": 60800
+      "rawBytes": 499521,
+      "gzipBytes": 61076
     },
     {
       "themeId": "jade-light",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497168,
-      "gzipBytes": 60829
+      "rawBytes": 499545,
+      "gzipBytes": 61108
     },
     {
       "themeId": "mint-light",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497189,
-      "gzipBytes": 60964
+      "rawBytes": 499566,
+      "gzipBytes": 61243
     },
     {
       "themeId": "dark",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497209,
-      "gzipBytes": 60880
+      "rawBytes": 499586,
+      "gzipBytes": 61138
     },
     {
       "themeId": "graphite",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497390,
-      "gzipBytes": 61056
+      "rawBytes": 499767,
+      "gzipBytes": 61337
     },
     {
       "themeId": "forest-dark",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497207,
-      "gzipBytes": 60896
+      "rawBytes": 499584,
+      "gzipBytes": 61160
     },
     {
       "themeId": "inspired-airbnb",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497077,
-      "gzipBytes": 60666
+      "rawBytes": 499454,
+      "gzipBytes": 60942
     },
     {
       "themeId": "inspired-linear",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497092,
-      "gzipBytes": 60910
+      "rawBytes": 499469,
+      "gzipBytes": 61193
     },
     {
       "themeId": "inspired-ibm",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 495904,
-      "gzipBytes": 60233
+      "rawBytes": 498281,
+      "gzipBytes": 60523
     },
     {
       "themeId": "inspired-bmw",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496053,
-      "gzipBytes": 60480
+      "rawBytes": 498430,
+      "gzipBytes": 60787
     },
     {
       "themeId": "inspired-spotify",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497184,
-      "gzipBytes": 60656
+      "rawBytes": 499561,
+      "gzipBytes": 60922
     },
     {
       "themeId": "inspired-dell-1996",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496325,
-      "gzipBytes": 60206
+      "rawBytes": 498702,
+      "gzipBytes": 60501
     },
     {
       "themeId": "inspired-stripe",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496892,
-      "gzipBytes": 60841
+      "rawBytes": 499269,
+      "gzipBytes": 61150
     },
     {
       "themeId": "inspired-warp",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496983,
-      "gzipBytes": 60686
+      "rawBytes": 499360,
+      "gzipBytes": 60938
     },
     {
       "themeId": "inspired-nintendo-2001",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496663,
-      "gzipBytes": 60467
+      "rawBytes": 499040,
+      "gzipBytes": 60779
     },
     {
       "themeId": "inspired-apple",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496314,
-      "gzipBytes": 60695
+      "rawBytes": 498691,
+      "gzipBytes": 60988
     },
     {
       "themeId": "inspired-airtable",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496791,
-      "gzipBytes": 60557
+      "rawBytes": 499168,
+      "gzipBytes": 60843
     },
     {
       "themeId": "inspired-binance",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497021,
-      "gzipBytes": 60651
+      "rawBytes": 499398,
+      "gzipBytes": 60907
     },
     {
       "themeId": "inspired-bmw-m",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 495929,
-      "gzipBytes": 60347
+      "rawBytes": 498306,
+      "gzipBytes": 60630
     },
     {
       "themeId": "inspired-bugatti",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496099,
-      "gzipBytes": 60124
+      "rawBytes": 498476,
+      "gzipBytes": 60374
     },
     {
       "themeId": "inspired-cal",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496875,
-      "gzipBytes": 60483
+      "rawBytes": 499252,
+      "gzipBytes": 60762
     },
     {
       "themeId": "inspired-claude",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496875,
-      "gzipBytes": 60696
+      "rawBytes": 499252,
+      "gzipBytes": 60978
     },
     {
       "themeId": "inspired-clay",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496749,
-      "gzipBytes": 60449
+      "rawBytes": 499126,
+      "gzipBytes": 60726
     },
     {
       "themeId": "inspired-clickhouse",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496915,
-      "gzipBytes": 60497
+      "rawBytes": 499292,
+      "gzipBytes": 60763
     },
     {
       "themeId": "inspired-cohere",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497075,
-      "gzipBytes": 60832
+      "rawBytes": 499452,
+      "gzipBytes": 61138
     },
     {
       "themeId": "inspired-coinbase",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496874,
-      "gzipBytes": 60476
+      "rawBytes": 499251,
+      "gzipBytes": 60760
     },
     {
       "themeId": "inspired-composio",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496945,
-      "gzipBytes": 60490
+      "rawBytes": 499322,
+      "gzipBytes": 60779
     },
     {
       "themeId": "inspired-cursor",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497051,
-      "gzipBytes": 60823
+      "rawBytes": 499428,
+      "gzipBytes": 61117
     },
     {
       "themeId": "inspired-elevenlabs",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496834,
-      "gzipBytes": 60620
+      "rawBytes": 499211,
+      "gzipBytes": 60908
     },
     {
       "themeId": "inspired-expo",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496837,
-      "gzipBytes": 60497
+      "rawBytes": 499214,
+      "gzipBytes": 60782
     },
     {
       "themeId": "inspired-ferrari",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496102,
-      "gzipBytes": 60357
+      "rawBytes": 498479,
+      "gzipBytes": 60640
     },
     {
       "themeId": "inspired-figma",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496978,
-      "gzipBytes": 60601
+      "rawBytes": 499355,
+      "gzipBytes": 60875
     },
     {
       "themeId": "inspired-framer",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497287,
-      "gzipBytes": 60791
+      "rawBytes": 499664,
+      "gzipBytes": 61051
     },
     {
       "themeId": "inspired-hashicorp",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496438,
-      "gzipBytes": 60718
+      "rawBytes": 498815,
+      "gzipBytes": 61002
     },
     {
       "themeId": "inspired-hp",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496224,
-      "gzipBytes": 60686
+      "rawBytes": 498601,
+      "gzipBytes": 61004
     },
     {
       "themeId": "inspired-intercom",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497095,
-      "gzipBytes": 60789
+      "rawBytes": 499472,
+      "gzipBytes": 61071
     },
     {
       "themeId": "inspired-kraken",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497329,
-      "gzipBytes": 61020
+      "rawBytes": 499706,
+      "gzipBytes": 61332
     },
     {
       "themeId": "inspired-lamborghini",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496494,
-      "gzipBytes": 60705
+      "rawBytes": 498871,
+      "gzipBytes": 60972
     },
     {
       "themeId": "inspired-lovable",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497446,
-      "gzipBytes": 60986
+      "rawBytes": 499823,
+      "gzipBytes": 61247
     },
     {
       "themeId": "inspired-mastercard",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497266,
-      "gzipBytes": 61034
+      "rawBytes": 499643,
+      "gzipBytes": 61327
     },
     {
       "themeId": "inspired-meta",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497242,
-      "gzipBytes": 60881
+      "rawBytes": 499619,
+      "gzipBytes": 61182
     },
     {
       "themeId": "inspired-minimax",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497202,
-      "gzipBytes": 60823
+      "rawBytes": 499579,
+      "gzipBytes": 61118
     },
     {
       "themeId": "inspired-mintlify",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497183,
-      "gzipBytes": 60873
+      "rawBytes": 499560,
+      "gzipBytes": 61145
     },
     {
       "themeId": "inspired-miro",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497141,
-      "gzipBytes": 60927
+      "rawBytes": 499518,
+      "gzipBytes": 61230
     },
     {
       "themeId": "inspired-mistral-ai",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497086,
-      "gzipBytes": 60751
+      "rawBytes": 499463,
+      "gzipBytes": 61041
     },
     {
       "themeId": "inspired-mongodb",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496221,
-      "gzipBytes": 60786
+      "rawBytes": 498598,
+      "gzipBytes": 61076
     },
     {
       "themeId": "inspired-nike",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497220,
-      "gzipBytes": 60706
+      "rawBytes": 499597,
+      "gzipBytes": 60985
     },
     {
       "themeId": "inspired-notion",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497149,
-      "gzipBytes": 60893
+      "rawBytes": 499526,
+      "gzipBytes": 61201
     },
     {
       "themeId": "inspired-nvidia",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496119,
-      "gzipBytes": 60532
+      "rawBytes": 498496,
+      "gzipBytes": 60816
     },
     {
       "themeId": "inspired-ollama",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496539,
-      "gzipBytes": 60116
+      "rawBytes": 498916,
+      "gzipBytes": 60388
     },
     {
       "themeId": "inspired-opencode-ai",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497072,
-      "gzipBytes": 60729
+      "rawBytes": 499449,
+      "gzipBytes": 61025
     },
     {
       "themeId": "inspired-pinterest",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496976,
-      "gzipBytes": 60849
+      "rawBytes": 499353,
+      "gzipBytes": 61132
     },
     {
       "themeId": "inspired-playstation",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497419,
-      "gzipBytes": 60857
+      "rawBytes": 499796,
+      "gzipBytes": 61137
     },
     {
       "themeId": "inspired-posthog",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497109,
-      "gzipBytes": 60886
+      "rawBytes": 499486,
+      "gzipBytes": 61166
     },
     {
       "themeId": "inspired-raycast",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497358,
-      "gzipBytes": 60841
+      "rawBytes": 499735,
+      "gzipBytes": 61099
     },
     {
       "themeId": "inspired-renault",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496139,
-      "gzipBytes": 60474
+      "rawBytes": 498516,
+      "gzipBytes": 60750
     },
     {
       "themeId": "inspired-replicate",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497243,
-      "gzipBytes": 60916
+      "rawBytes": 499620,
+      "gzipBytes": 61196
     },
     {
       "themeId": "inspired-resend",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497448,
-      "gzipBytes": 60941
+      "rawBytes": 499825,
+      "gzipBytes": 61201
     },
     {
       "themeId": "inspired-revolut",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497214,
-      "gzipBytes": 60875
+      "rawBytes": 499591,
+      "gzipBytes": 61155
     },
     {
       "themeId": "inspired-runwayml",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497360,
-      "gzipBytes": 60753
+      "rawBytes": 499737,
+      "gzipBytes": 61002
     },
     {
       "themeId": "inspired-sanity",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497420,
-      "gzipBytes": 60925
+      "rawBytes": 499797,
+      "gzipBytes": 61200
     },
     {
       "themeId": "inspired-sentry",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496903,
-      "gzipBytes": 60735
+      "rawBytes": 499280,
+      "gzipBytes": 61041
     },
     {
       "themeId": "inspired-shopify",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497235,
-      "gzipBytes": 60546
+      "rawBytes": 499612,
+      "gzipBytes": 60805
     },
     {
       "themeId": "inspired-slack",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497055,
-      "gzipBytes": 60767
+      "rawBytes": 499432,
+      "gzipBytes": 61073
     },
     {
       "themeId": "inspired-spacex",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496250,
-      "gzipBytes": 60337
+      "rawBytes": 498627,
+      "gzipBytes": 60582
     },
     {
       "themeId": "inspired-starbucks",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497240,
-      "gzipBytes": 61024
+      "rawBytes": 499617,
+      "gzipBytes": 61331
     },
     {
       "themeId": "inspired-supabase",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497109,
-      "gzipBytes": 60512
+      "rawBytes": 499486,
+      "gzipBytes": 60786
     },
     {
       "themeId": "inspired-superhuman",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497057,
-      "gzipBytes": 60782
+      "rawBytes": 499434,
+      "gzipBytes": 61087
     },
     {
       "themeId": "inspired-tesla",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496381,
-      "gzipBytes": 60837
+      "rawBytes": 498758,
+      "gzipBytes": 61143
     },
     {
       "themeId": "inspired-theverge",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496972,
-      "gzipBytes": 60643
+      "rawBytes": 499349,
+      "gzipBytes": 60905
     },
     {
       "themeId": "inspired-together-ai",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497058,
-      "gzipBytes": 60486
+      "rawBytes": 499435,
+      "gzipBytes": 60755
     },
     {
       "themeId": "inspired-uber",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 495932,
-      "gzipBytes": 60190
+      "rawBytes": 498309,
+      "gzipBytes": 60462
     },
     {
       "themeId": "inspired-vercel",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497048,
-      "gzipBytes": 60317
+      "rawBytes": 499425,
+      "gzipBytes": 60599
     },
     {
       "themeId": "inspired-vodafone",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496039,
-      "gzipBytes": 60436
+      "rawBytes": 498416,
+      "gzipBytes": 60746
     },
     {
       "themeId": "inspired-voltagent",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497053,
-      "gzipBytes": 60657
+      "rawBytes": 499430,
+      "gzipBytes": 60921
     },
     {
       "themeId": "inspired-webflow",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497057,
-      "gzipBytes": 60552
+      "rawBytes": 499434,
+      "gzipBytes": 60841
     },
     {
       "themeId": "inspired-wired",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496640,
-      "gzipBytes": 60197
+      "rawBytes": 499017,
+      "gzipBytes": 60469
     },
     {
       "themeId": "inspired-wise",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496986,
-      "gzipBytes": 60670
+      "rawBytes": 499363,
+      "gzipBytes": 60956
     },
     {
       "themeId": "inspired-x-ai",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 497253,
-      "gzipBytes": 60482
+      "rawBytes": 499630,
+      "gzipBytes": 60730
     },
     {
       "themeId": "inspired-zapier",
       "cacheHit": true,
       "compileMs": 0,
-      "rawBytes": 496869,
-      "gzipBytes": 60576
+      "rawBytes": 499246,
+      "gzipBytes": 60860
     }
   ]
 }

@@ -115,3 +115,23 @@ VXETable 只消费 `vxe-colors.css` 中的颜色变量。业务项目不要从�
 6. 正式发布只导出项目白名单，不把 82 套完整 Arco CSS 默认塞入业务包。
 
 Clip 的具体边界见 [CLIP-COMPATIBILITY.md](CLIP-COMPATIBILITY.md)。
+
+## 7. 维护者视觉验收
+
+日常修改先执行源码、类型和产物检查。发布前执行完整浏览器门禁：
+
+```powershell
+# 生成主题，并在三个视口切换全部 82 套主题。
+npm run check:visual
+
+# 构建、发布导出、哈希校验和浏览器门禁的完整聚合命令。
+npm run check:phase-three
+```
+
+需要形成可归档截图时再执行：
+
+```powershell
+npm run capture:visual-baselines
+```
+
+该命令生成桌面、平板和手机共 246 张全页 PNG，并在 `artifacts/theme-baselines/manifest.json` 记录文件路径和 SHA-256。`artifacts/` 默认不提交 Git；发布流水线应将它作为独立构建产物保存。浏览器检查默认使用本机 Chrome。

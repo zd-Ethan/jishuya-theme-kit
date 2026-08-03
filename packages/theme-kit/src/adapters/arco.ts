@@ -1,4 +1,4 @@
-import { createColorScale, withAlpha } from '../color';
+import { chooseReadableColor, createColorScale, withAlpha } from '../color';
 import type { ThemeRecipe } from '../types';
 
 export type ArcoLessVariables = Record<string, string>;
@@ -13,6 +13,29 @@ function addScale(
     variables[`@${name}-${index + 1}`] = value;
     variables[`@dark-${name}-${index + 1}`] = value;
   });
+}
+
+/** 为 Arco 实色状态按钮分别选择可读文字色。 */
+function addStatusButtonTextVariables(
+  variables: ArcoLessVariables,
+  status: 'success' | 'warning' | 'danger',
+  color: string,
+  theme: ThemeRecipe,
+): void {
+  const scale = createColorScale(color, theme.appearance);
+  const states = [
+    ['', scale[5]!],
+    ['_hover', scale[4]!],
+    ['_active', scale[6]!],
+  ] as const;
+
+  for (const [suffix, background] of states) {
+    variables[`@btn-primary-color-text_${status}${suffix}`] = chooseReadableColor(
+      background,
+      theme.colors.onPrimary,
+      [theme.colors.textPrimary],
+    );
+  }
 }
 
 /** 将 Theme Recipe 映射为 Arco 官方 Less 变量。 */
@@ -84,9 +107,20 @@ export function createArcoLessVariables(theme: ThemeRecipe): ArcoLessVariables {
     '@btn-size-small-height': `${density.controlHeightSmall}px`,
     '@btn-size-default-height': `${density.controlHeightMedium}px`,
     '@btn-size-large-height': `${density.controlHeightLarge}px`,
+    '@btn-primary-color-bg': colors.primary,
+    '@btn-primary-color-bg_hover': colors.primaryHover,
+    '@btn-primary-color-bg_active': colors.primaryPressed,
     '@btn-primary-color-text': colors.onPrimary,
-    '@btn-primary-color-text_hover': colors.onPrimary,
-    '@btn-primary-color-text_active': colors.onPrimary,
+    '@btn-primary-color-text_hover': chooseReadableColor(
+      colors.primaryHover,
+      colors.onPrimary,
+      [colors.textPrimary],
+    ),
+    '@btn-primary-color-text_active': chooseReadableColor(
+      colors.primaryPressed,
+      colors.onPrimary,
+      [colors.textPrimary],
+    ),
     '@input-border-radius': `${components.inputRadius}px`,
     '@input-size-mini-height': `${density.controlHeightMini}px`,
     '@input-size-small-height': `${density.controlHeightSmall}px`,
@@ -111,6 +145,9 @@ export function createArcoLessVariables(theme: ThemeRecipe): ArcoLessVariables {
   addScale(variables, 'success', colors.success, theme.appearance);
   addScale(variables, 'warning', colors.warning, theme.appearance);
   addScale(variables, 'danger', colors.error, theme.appearance);
+  addStatusButtonTextVariables(variables, 'success', colors.success, theme);
+  addStatusButtonTextVariables(variables, 'warning', colors.warning, theme);
+  addStatusButtonTextVariables(variables, 'danger', colors.error, theme);
   return variables;
 }
 
