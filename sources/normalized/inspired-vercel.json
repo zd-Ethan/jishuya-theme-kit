@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-vercel",
+  "source": "inspired",
+  "sourceKey": "vercel",
+  "sourcePath": "design-md/vercel/DESIGN.md",
+  "sourceHash": "90490a5f921964e18175cdad895b355ee55b0346806182e4ef44e31ac9eb9f14",
+  "importedAt": "2026-08-03T07:19:48.600Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "vercel",
+    "description": "Vercel is a developer-platform brand — the page is a deployment dashboard's marketing surface, written for engineers who already know the syntax. It earns that posture with one of the cleanest stark systems on the web: near-white `{colors.canvas-soft}` body background, ink-near-black `{colors.ink}` text, a 200-step gra",
+    "colors": {
+      "primary": "#171717",
+      "on-primary": "#ffffff",
+      "ink": "#171717",
+      "body": "#4d4d4d",
+      "mute": "#888888",
+      "hairline": "#ebebeb",
+      "hairline-strong": "#a1a1a1",
+      "canvas": "#ffffff",
+      "canvas-soft": "#fafafa",
+      "canvas-soft-2": "#f5f5f5",
+      "link": "#0070f3",
+      "link-deep": "#0761d1",
+      "link-bg-soft": "#d3e5ff",
+      "success": "#0070f3",
+      "error": "#ee0000",
+      "error-soft": "#f7d4d6",
+      "error-deep": "#c50000",
+      "warning": "#f5a623",
+      "warning-soft": "#ffefcf",
+      "warning-deep": "#ab570a",
+      "violet": "#7928ca",
+      "violet-soft": "#d8ccf1",
+      "violet-deep": "#4c2889",
+      "cyan": "#50e3c2",
+      "cyan-soft": "#aaffec",
+      "cyan-deep": "#29bc9b",
+      "highlight-pink": "#ff0080",
+      "highlight-magenta": "#eb367f",
+      "gradient-develop-start": "#007cf0",
+      "gradient-develop-end": "#00dfd8",
+      "gradient-preview-start": "#7928ca",
+      "gradient-preview-end": "#ff0080",
+      "gradient-ship-start": "#ff4d4d",
+      "gradient-ship-end": "#f9cb28",
+      "selection-bg": "#171717",
+      "selection-fg": "#f2f2f2"
+    },
+    "fontFamilies": [
+      "Geist, Inter, system-ui, -apple-system, sans-serif",
+      "Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      24,
+      32,
+      48
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      48
+    ],
+    "radii": [
+      0,
+      4,
+      6,
+      8,
+      12,
+      16,
+      64,
+      100,
+      9999
+    ],
+    "shadows": [
+      "Surfaces use a four-step ladder: `{colors.canvas}` (pure white for cards), `{colors.canvas-soft}` 98% (the page body), `{colors.canvas-soft-2}` 95% (occasional inset region), `{colors.primary}` (the deep ink-near-black used as the polarity-"
+    ]
+  }
+}

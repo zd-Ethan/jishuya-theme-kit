@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-minimax",
+  "source": "inspired",
+  "sourceKey": "minimax",
+  "sourcePath": "design-md/minimax/DESIGN.md",
+  "sourceHash": "510f797e730a8dc439820bcc2a6080f32e887c8d7ce4d6cc1bb09951aad9457e",
+  "importedAt": "2026-08-03T07:19:48.413Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "minimax",
+    "description": "MiniMax stages itself as a Chinese AI infrastructure brand with a sophisticated dual identity. Marketing surfaces and platform pages anchor in stark white canvas with deep-black typographic emphasis — the brand voice is confident, technical, almost editorial. But each model release gets its own vibrant gradient identit",
+    "colors": {
+      "primary": "#0a0a0a",
+      "on-primary": "#ffffff",
+      "primary-soft": "#181e25",
+      "brand-coral": "#ff5530",
+      "brand-magenta": "#ea5ec1",
+      "brand-blue": "#1456f0",
+      "brand-blue-mid": "#3b82f6",
+      "brand-blue-deep": "#1d4ed8",
+      "brand-blue-700": "#17437d",
+      "brand-cyan": "#3daeff",
+      "brand-blue-200": "#bfdbfe",
+      "brand-purple": "#a855f7",
+      "canvas": "#ffffff",
+      "surface": "#f7f8fa",
+      "surface-soft": "#f2f3f5",
+      "hairline": "#e5e7eb",
+      "hairline-soft": "#eaecf0",
+      "ink": "#0a0a0a",
+      "ink-strong": "#000000",
+      "charcoal": "#222222",
+      "slate": "#45515e",
+      "steel": "#5f5f5f",
+      "stone": "#8e8e93",
+      "muted": "#a8aab2",
+      "success-bg": "#e8ffea",
+      "success-text": "#1ba673",
+      "on-dark": "#ffffff",
+      "footer-bg": "#0a0a0a",
+      "color-1": "#d45656"
+    },
+    "fontFamilies": [
+      "DM Sans"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      24,
+      32,
+      40,
+      56,
+      80
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1.1,
+      1.2,
+      1.25,
+      1.3,
+      1.4,
+      1.5,
+      1.7
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      9999
+    ],
+    "shadows": [
+      "Brand-tinted shadows (`rgba(44, 30, 116, 0.16) 0px 0px 15px`) appear under purple-themed cards for subtle ambient lift."
+    ]
+  }
+}

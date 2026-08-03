@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-tesla",
+  "source": "inspired",
+  "sourceKey": "tesla",
+  "sourcePath": "design-md/tesla/DESIGN.md",
+  "sourceHash": "5f70acb060ddaa778a1e70eb6e787684e272dc6a84072e1a6bdedb949e32e4b0",
+  "importedAt": "2026-08-03T07:19:48.585Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Tesla",
+    "description": "Tesla's website is an exercise in radical subtraction — a digital showroom where the product is everything and the interface is almost nothing. The page opens with a full-viewport hero that fills the entire screen with cinematic car photography: three vehicles arranged on polished concrete against a hazy cityscape sky,",
+    "colors": {
+      "text-color": "#171a20",
+      "placeholder-color": "#8e8e8e",
+      "electric-blue": "#3e6ae1",
+      "pure-white": "#ffffff",
+      "promo-blue": "#3e6ae1",
+      "white-canvas": "#ffffff",
+      "light-ash": "#f4f4f4",
+      "carbon-dark": "#171a20",
+      "graphite": "#393c41",
+      "pewter": "#5c5e62",
+      "silver-fog": "#8e8e8e",
+      "cloud-gray": "#eeeeee",
+      "pale-silver": "#d0d1d2"
+    },
+    "fontFamilies": [],
+    "fontSizes": [
+      14
+    ],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      4,
+      12,
+      40
+    ],
+    "shadows": [
+      "The color philosophy is almost ascetic: a single blue (`#3E6AE1`) for primary calls to action, three shades of dark gray for text hierarchy, and white for everything else. The entire emotional weight is carried by photography — sprawling la",
+      "Box Shadow: `rgba(0,0,0,0) 0px 0px 0px 2px inset` (invisible at rest, animates to visible on focus)",
+      "| Level 3 (Subtle) | `rgba(0,0,0,0.05)` | Minimal shadow hints on rare hover states |",
+      "\"Design a navigation bar with a spaced-letter wordmark on the left, five text buttons (14px, weight 500, Carbon Dark #171A20) centered, and three icon buttons on the right, all on a white background with no shadow or border\"",
+      "\"Build a vehicle card grid with 3 columns, each card showing a transparent-background car image above a model name (17px, weight 500, Carbon Dark) and two text links (14px, weight 400, Pewter #5C5E62) labeled 'Learn' and 'Order', on a pure "
+    ]
+  }
+}

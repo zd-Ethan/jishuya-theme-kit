@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-cohere",
+  "source": "inspired",
+  "sourceKey": "cohere",
+  "sourcePath": "design-md/cohere/DESIGN.md",
+  "sourceHash": "cca2fc9a59a893424562569dfed4f22ddeac29911314e078379f6631f77da357",
+  "importedAt": "2026-08-03T07:19:48.313Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "cohere",
+    "description": "Cohere's current web presence feels like a sober enterprise AI command center with editorial restraint. The home page opens on a huge typographic declaration over a white canvas, then uses photography, dark product mockups, trust logos, and generous empty space to make AI infrastructure feel controlled rather than spec",
+    "colors": {
+      "primary": "#17171c",
+      "cohere-black": "#000000",
+      "ink": "#212121",
+      "deep-green": "#003c33",
+      "dark-navy": "#071829",
+      "canvas": "#ffffff",
+      "soft-stone": "#eeece7",
+      "pale-green": "#edfce9",
+      "pale-blue": "#f1f5ff",
+      "hairline": "#d9d9dd",
+      "border-light": "#e5e7eb",
+      "card-border": "#f2f2f2",
+      "muted": "#93939f",
+      "slate": "#75758a",
+      "body-muted": "#616161",
+      "action-blue": "#1863dc",
+      "focus-blue": "#4c6ee6",
+      "coral": "#ff7759",
+      "coral-soft": "#ffad9b",
+      "form-focus": "#9b60aa",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "error": "#b30000",
+      "near-black-primary": "#17171c",
+      "deep-enterprise-green": "#003c33",
+      "soft-coral": "#ffad9b",
+      "canvas-white": "#ffffff",
+      "pale-green-wash": "#edfce9",
+      "pale-blue-wash": "#f1f5ff",
+      "muted-slate": "#93939f",
+      "form-focus-violet": "#9b60aa",
+      "error-red": "#b30000"
+    },
+    "fontFamilies": [
+      "CohereText",
+      "Unica77 Cohere Web",
+      "CohereMono"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      24,
+      32,
+      48,
+      60,
+      72,
+      96
+    ],
+    "fontWeights": [
+      400,
+      500
+    ],
+    "lineHeights": [
+      1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.71
+    ],
+    "radii": [
+      4,
+      8,
+      16,
+      22,
+      30,
+      32,
+      9999
+    ],
+    "shadows": [
+      "Error Red** (`#b30000`): Extracted ring/shadow color associated with validation-like states."
+    ]
+  }
+}

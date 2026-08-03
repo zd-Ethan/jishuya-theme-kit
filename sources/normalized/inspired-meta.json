@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-meta",
+  "source": "inspired",
+  "sourceKey": "meta",
+  "sourcePath": "design-md/meta/DESIGN.md",
+  "sourceHash": "5a7f88cc3a97517f550e39b1b9685fff6d847695ddef3a14ab1e2c96a42d51f1",
+  "importedAt": "2026-08-03T07:19:48.406Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "meta",
+    "description": "Meta's commerce surfaces (homepage, Quest configurator, Ray-Ban product detail, prescription page) read as a confident hardware merchandiser. The brand voice is photography-first: large, full-bleed product imagery dominates above-the-fold real estate, with white space and tight typographic hierarchy carrying the rest. ",
+    "colors": {
+      "primary": "#0064e0",
+      "primary-deep": "#0457cb",
+      "primary-soft": "#0091ff",
+      "on-primary": "#ffffff",
+      "ink-button": "#000000",
+      "on-ink-button": "#ffffff",
+      "fb-blue": "#1876f2",
+      "meta-link": "#385898",
+      "oculus-purple": "#a121ce",
+      "success": "#31a24c",
+      "success-bg": "#24e400",
+      "attention": "#f2a918",
+      "warning": "#f7b928",
+      "warning-bg": "#ffe200",
+      "critical": "#e41e3f",
+      "critical-strong": "#f0284a",
+      "canvas": "#ffffff",
+      "surface-soft": "#f1f4f7",
+      "ink-deep": "#0a1317",
+      "ink": "#1c1e21",
+      "charcoal": "#444950",
+      "slate": "#4b4c4f",
+      "steel": "#5d6c7b",
+      "stone": "#8595a4",
+      "hairline": "#ced0d4",
+      "hairline-soft": "#dee3e9",
+      "disabled-text": "#bcc0c4",
+      "color-1": "#0143b5"
+    },
+    "fontFamilies": [
+      "Optimistic VF"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      24,
+      28,
+      36,
+      48,
+      64
+    ],
+    "fontWeights": [
+      300,
+      400,
+      500,
+      700
+    ],
+    "lineHeights": [
+      1.16,
+      1.17,
+      1.21,
+      1.25,
+      1.28,
+      1.33,
+      1.43,
+      1.44,
+      1.5
+    ],
+    "radii": [
+      2,
+      4,
+      6,
+      8,
+      16,
+      24,
+      32,
+      40,
+      100,
+      9999
+    ],
+    "shadows": [
+      "shadow: \"rgba(20, 22, 26, 0.3) 0px 1px 4px 0px\"",
+      "Background `{colors.canvas}`, rounded `{rounded.xl}`, padding `{spacing.xl}`, border `1px solid {colors.hairline-soft}`, shadow `rgba(20, 22, 26, 0.3) 0px 1px 4px 0px`."
+    ]
+  }
+}

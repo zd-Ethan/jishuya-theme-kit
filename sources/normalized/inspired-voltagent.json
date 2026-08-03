@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-voltagent",
+  "source": "inspired",
+  "sourceKey": "voltagent",
+  "sourcePath": "design-md/voltagent/DESIGN.md",
+  "sourceHash": "59f2785632f26fbd0ab1cbaf3f84adb99e94b0c94c66d355b072fdaa1499d99e",
+  "importedAt": "2026-08-03T07:19:48.613Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "voltagent",
+    "description": "Voltagent is an AI agent engineering platform built for developers, and the brand wears that audience proudly: a near-black `{colors.canvas}` (`#101010`) page background that runs edge-to-edge with no light-mode counterpart, a single electric-green accent (`{colors.primary}` `#00d992`) reserved for CTAs, status pills, ",
+    "colors": {
+      "primary": "#00d992",
+      "primary-soft": "#2fd6a1",
+      "primary-deep": "#10b981",
+      "on-primary": "#101010",
+      "ink": "#f2f2f2",
+      "ink-strong": "#ffffff",
+      "body": "#bdbdbd",
+      "mute": "#8b949e",
+      "hairline": "#3d3a39",
+      "hairline-soft": "#b8b3b0",
+      "canvas": "#101010",
+      "canvas-soft": "#1a1a1a",
+      "canvas-text-soft": "#f5f6f7"
+    },
+    "fontFamilies": [
+      "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+      "Inter, system-ui, -apple-system, sans-serif",
+      "SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace",
+      "SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      24,
+      36,
+      60
+    ],
+    "fontWeights": [
+      400,
+      500,
+      550,
+      600,
+      700
+    ],
+    "lineHeights": [
+      16,
+      18,
+      20,
+      23,
+      24,
+      26,
+      28,
+      32,
+      40,
+      60
+    ],
+    "radii": [
+      0,
+      4,
+      6,
+      8,
+      9999
+    ],
+    "shadows": [
+      "Hairline-bordered feature cards (`{colors.hairline}` `#3d3a39`, 1 px solid) are the brand's primary chrome — no shadows, no fills, just precise hairline rectangles."
+    ]
+  }
+}

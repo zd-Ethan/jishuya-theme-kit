@@ -1,0 +1,9 @@
+{
+  "id": "dark",
+  "source": "clip",
+  "sourceHash": "b37a1df302c4e81c6b3bb1c1ed095acf015398170a389249e31090204da5418c",
+  "sourceFacts": {
+    "sourceFormat": "clip-css",
+    "selector": "dark"
+  }
+}

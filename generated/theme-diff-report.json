@@ -1,0 +1,2280 @@
+{
+  "generatedAt": "2026-08-03T10:22:21.459Z",
+  "entries": [
+    {
+      "themeId": "light",
+      "archetype": "neutral",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "slate-light",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "naive-light",
+      "archetype": "neutral",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "jade-light",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "mint-light",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "dark",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "graphite",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "forest-dark",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-airbnb",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [
+          "controlHeightMedium",
+          "controlHeightLarge"
+        ],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-linear",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "monoFontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-ibm",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-bmw",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "regularWeight",
+          "strongWeight"
+        ],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-spotify",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-dell-1996",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "monoFontFamily",
+          "baseFontSize"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-stripe",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "baseFontSize",
+          "regularWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-warp",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "monoFontFamily"
+        ],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": []
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-nintendo-2001",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-apple",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [
+          "controlHeightLarge"
+        ],
+        "elevation": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-airtable",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-binance",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-bmw-m",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-bugatti",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-cal",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-claude",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-clay",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-clickhouse",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-cohere",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-coinbase",
+      "archetype": "neutral",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-composio",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-cursor",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-elevenlabs",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-expo",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-ferrari",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-figma",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-framer",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-hashicorp",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-hp",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-intercom",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-kraken",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-lamborghini",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-lovable",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-mastercard",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-meta",
+      "archetype": "neutral",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-minimax",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-mintlify",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-miro",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-mistral-ai",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-mongodb",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-nike",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-notion",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-nvidia",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-ollama",
+      "archetype": "neutral",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-opencode-ai",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-pinterest",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-playstation",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-posthog",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-raycast",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-renault",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-replicate",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-resend",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-revolut",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-runwayml",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-sanity",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-sentry",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-shopify",
+      "archetype": "immersive",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusMedium"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-slack",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-spacex",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-starbucks",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-supabase",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-superhuman",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "lineHeight"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-tesla",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-theverge",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-together-ai",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-uber",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-vercel",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-vodafone",
+      "archetype": "enterprise",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-voltagent",
+      "archetype": "terminal",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-webflow",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-wired",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-wise",
+      "archetype": "soft",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-x-ai",
+      "archetype": "precision",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily"
+        ],
+        "shape": [
+          "radiusSmall",
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    },
+    {
+      "themeId": "inspired-zapier",
+      "archetype": "retro",
+      "changedRecipeKeys": {
+        "typography": [
+          "fontFamily",
+          "strongWeight"
+        ],
+        "shape": [
+          "radiusMedium",
+          "radiusLarge"
+        ],
+        "density": [],
+        "elevation": [],
+        "components": [
+          "buttonRadius",
+          "inputRadius",
+          "cardRadius",
+          "popupRadius"
+        ]
+      },
+      "adapterVariableCounts": {
+        "arco": 185,
+        "naiveCommon": 72,
+        "naiveComponents": 6,
+        "vxeColors": 39
+      }
+    }
+  ],
+  "archetypeImpact": {
+    "neutral": [
+      "light",
+      "naive-light",
+      "inspired-coinbase",
+      "inspired-meta",
+      "inspired-ollama"
+    ],
+    "soft": [
+      "jade-light",
+      "mint-light",
+      "inspired-airbnb",
+      "inspired-apple",
+      "inspired-claude",
+      "inspired-clay",
+      "inspired-cohere",
+      "inspired-intercom",
+      "inspired-kraken",
+      "inspired-lovable",
+      "inspired-mastercard",
+      "inspired-miro",
+      "inspired-notion",
+      "inspired-pinterest",
+      "inspired-revolut",
+      "inspired-sentry",
+      "inspired-slack",
+      "inspired-starbucks",
+      "inspired-superhuman",
+      "inspired-wise"
+    ],
+    "enterprise": [
+      "inspired-ibm",
+      "inspired-bmw",
+      "inspired-bmw-m",
+      "inspired-bugatti",
+      "inspired-ferrari",
+      "inspired-hashicorp",
+      "inspired-hp",
+      "inspired-lamborghini",
+      "inspired-mongodb",
+      "inspired-nvidia",
+      "inspired-renault",
+      "inspired-spacex",
+      "inspired-tesla",
+      "inspired-uber",
+      "inspired-vodafone"
+    ],
+    "terminal": [
+      "dark",
+      "forest-dark",
+      "inspired-warp",
+      "inspired-binance",
+      "inspired-clickhouse",
+      "inspired-composio",
+      "inspired-opencode-ai",
+      "inspired-voltagent"
+    ],
+    "immersive": [
+      "inspired-spotify",
+      "inspired-framer",
+      "inspired-minimax",
+      "inspired-nike",
+      "inspired-playstation",
+      "inspired-raycast",
+      "inspired-runwayml",
+      "inspired-shopify"
+    ],
+    "precision": [
+      "slate-light",
+      "graphite",
+      "inspired-linear",
+      "inspired-stripe",
+      "inspired-airtable",
+      "inspired-cal",
+      "inspired-cursor",
+      "inspired-elevenlabs",
+      "inspired-expo",
+      "inspired-figma",
+      "inspired-mintlify",
+      "inspired-replicate",
+      "inspired-resend",
+      "inspired-sanity",
+      "inspired-supabase",
+      "inspired-together-ai",
+      "inspired-vercel",
+      "inspired-webflow",
+      "inspired-x-ai"
+    ],
+    "retro": [
+      "inspired-dell-1996",
+      "inspired-nintendo-2001",
+      "inspired-mistral-ai",
+      "inspired-posthog",
+      "inspired-theverge",
+      "inspired-wired",
+      "inspired-zapier"
+    ]
+  }
+}

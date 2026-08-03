@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-wise",
+  "source": "inspired",
+  "sourceKey": "wise",
+  "sourcePath": "design-md/wise/DESIGN.md",
+  "sourceHash": "dfa523b684c37c3b554cd3942d4f0635abb910991c243aef79ec71cb58151a9f",
+  "importedAt": "2026-08-03T07:19:48.633Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "wise",
+    "description": "Wise — the global money-transfer brand — wears its identity in a single signature pairing: a vivid lime-green `{colors.primary}` (`#9fe870`) used as the CTA pill and brand accent, set against a pale sage-tinted canvas `{colors.canvas-soft}` (`#e8ebe6`) that runs across the hero band, and a near-black ink `{colors.ink}`",
+    "colors": {
+      "primary": "#9fe870",
+      "on-primary": "#0e0f0c",
+      "primary-active": "#cdffad",
+      "primary-neutral": "#c5edab",
+      "primary-pale": "#e2f6d5",
+      "ink": "#0e0f0c",
+      "ink-deep": "#163300",
+      "body": "#454745",
+      "mute": "#868685",
+      "canvas": "#ffffff",
+      "canvas-soft": "#e8ebe6",
+      "positive": "#2ead4b",
+      "positive-deep": "#054d28",
+      "warning": "#ffd11a",
+      "warning-deep": "#b86700",
+      "warning-content": "#4a3b1c",
+      "negative": "#d03238",
+      "negative-deep": "#a72027",
+      "negative-darkest": "#a7000d",
+      "negative-bg": "#320707",
+      "accent-orange": "#ffc091",
+      "accent-cyan": "#38c8ff"
+    },
+    "fontFamilies": [
+      "Wise Sans, Inter, system-ui, -apple-system, sans-serif",
+      "Wise Sans, Inter, system-ui, sans-serif",
+      "Inter, system-ui, sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      20,
+      24,
+      32,
+      40,
+      47,
+      64,
+      96,
+      126
+    ],
+    "fontWeights": [
+      400,
+      600,
+      900
+    ],
+    "lineHeights": [
+      16,
+      20,
+      24,
+      30,
+      31.2,
+      34,
+      38.4,
+      54.4,
+      70.5,
+      81.6,
+      107.1
+    ],
+    "radii": [
+      0,
+      8,
+      12,
+      16,
+      24,
+      9999
+    ],
+    "shadows": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-replicate",
+  "source": "inspired",
+  "sourceKey": "replicate",
+  "sourcePath": "design-md/replicate/DESIGN.md",
+  "sourceHash": "1c543fcf279a197cc42cb8baaa48fed33129a7a0b1470f59f8ee2de59540acc1",
+  "importedAt": "2026-08-03T07:19:48.530Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Replicate-design-analysis",
+    "description": "Replicate's marketing surfaces pair the warm-cream developer-tools aesthetic\nof an indie ML playground with a confident hot-orange brand accent and a\nsignature display typeface (rb-freigeist-neue) sized aggressively large at\n72px+. The system reads as \"AI lab notebook crossed with print magazine\":\ncream and bone surfaces, dark ink type, monospace code wells, irregular\nhand-drawn-feeling diagrams, and a rich orange used scarcely on the most\nconsequential CTA. Photography of contributors and example outputs is\nsquare-ish with mid-radius corners; everything else is borderless or hairline.\n",
+    "colors": {
+      "primary": "#ea2804",
+      "primary-deep": "#c01f00",
+      "on-primary": "#ffffff",
+      "ink": "#202020",
+      "body": "#3a3a3a",
+      "charcoal": "#575757",
+      "mute": "#646464",
+      "ash": "#8d8d8d",
+      "stone": "#bbbbbb",
+      "on-dark": "#fcfcfc",
+      "canvas": "#f9f7f3",
+      "surface-bone": "#f3f0e8",
+      "surface-card": "#ffffff",
+      "surface-dark": "#202020",
+      "surface-deep": "#000000",
+      "hairline-strong": "#202020",
+      "hero-warm": "#ea2804",
+      "hero-glow": "#ff6a3d",
+      "hero-pink": "#f4a8a0",
+      "badge-success": "#2b9a66",
+      "link": "#ea2804",
+      "github-dark": "#24292e"
+    },
+    "fontFamilies": [
+      "rb-freigeist-neue",
+      "basier-square",
+      "jetbrains-mono"
+    ],
+    "fontSizes": [
+      11,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      30,
+      38.4,
+      48,
+      72,
+      128
+    ],
+    "fontWeights": [
+      400,
+      600,
+      700
+    ],
+    "lineHeights": [
+      0.83,
+      1,
+      1.2,
+      1.33,
+      1.4,
+      1.43,
+      1.5,
+      1.56
+    ],
+    "radii": [
+      0,
+      4,
+      6,
+      10,
+      16,
+      9999
+    ],
+    "shadows": []
+  }
+}

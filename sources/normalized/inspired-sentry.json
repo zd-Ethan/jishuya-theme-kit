@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-sentry",
+  "source": "inspired",
+  "sourceKey": "sentry",
+  "sourcePath": "design-md/sentry/DESIGN.md",
+  "sourceHash": "236737d73ea8319402b67aacc2eaad0eccce863c5f14a852193fd923ee4392cc",
+  "importedAt": "2026-08-03T07:19:48.549Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Sentri-Inspired-design-analysis",
+    "description": "An inspired interpretation of Sentri's design language — a developer-tools brand built on a deep purple-violet midnight canvas, electric lime accents, and a slightly subversive illustrated personality. The system pairs a custom display sans (chunky, playful, near-condensed) with the open Rubik family for UI copy and Monaco for code, then leans on dark-on-light pricing surfaces, sticker-style mascots, and a single-color CTA hierarchy where black-violet buttons read as the primary action against either polarity.",
+    "colors": {
+      "primary": "#150f23",
+      "ink-deep": "#1f1633",
+      "on-primary": "#ffffff",
+      "accent-lime": "#c2ef4e",
+      "accent-pink": "#fa7faa",
+      "accent-violet": "#6a5fc1",
+      "accent-violet-deep": "#422082",
+      "accent-violet-mid": "#79628c",
+      "surface-canvas-dark": "#1f1633",
+      "surface-canvas-light": "#ffffff",
+      "surface-night": "#150f23",
+      "surface-press-light": "#f0f0f0",
+      "surface-press-stronger": "#efefef",
+      "hairline-violet": "#362d59",
+      "hairline-cool": "#cfcfdb",
+      "hairline-cloud": "#e5e7eb",
+      "ink": "#1f1633",
+      "ink-press": "#1a1a1a",
+      "on-dark-muted": "#bdb8c0",
+      "on-dark-faint": "#3f3849",
+      "ring-focus": "#9dc1f5"
+    },
+    "fontFamilies": [
+      "Sentri Display, Rubik, system-ui, sans-serif",
+      "Rubik, -apple-system, system-ui, Segoe UI, Helvetica, Arial, sans-serif",
+      "Rubik, -apple-system, system-ui, sans-serif",
+      "Monaco, Menlo, Ubuntu Mono, monospace"
+    ],
+    "fontSizes": [
+      10,
+      14,
+      15,
+      16,
+      20,
+      24,
+      27,
+      30,
+      60,
+      88
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1.1,
+      1.14,
+      1.2,
+      1.25,
+      1.29,
+      1.4,
+      1.43,
+      1.5,
+      1.8,
+      2
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      18,
+      9999
+    ],
+    "shadows": [
+      "| 1 | `box-shadow: rgba(0,0,0,0.08) 0 2px 8px 0` | Inverted buttons on dark canvas (light fill lifting off dark surface) |",
+      "| 2 | `box-shadow: rgba(0,0,0,0.1) 0 10px 15px -3px, rgba(0,0,0,0.1) 0 4px 6px -4px` | Floating cards on light canvas, modals |",
+      "| 3 | `box-shadow: rgb(21,15,35) 0 0 8px 6px` | Glow halo around primary CTA on dark hero — the dark color itself becomes the shadow, creating a vignette of canvas around the button |",
+      "| 4 | `box-shadow: rgba(0,0,0,0.18) 0 0.5rem 1.5rem` | Pressed inverted button on dark canvas |",
+      "Focus state in `text-input-focused`: same fill, but adds an inset shadow `rgba(0,0,0,0.15) 0 2px 10px inset` to suggest depth pressed inward."
+    ]
+  }
+}

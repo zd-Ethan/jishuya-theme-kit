@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-elevenlabs",
+  "source": "inspired",
+  "sourceKey": "elevenlabs",
+  "sourcePath": "design-md/elevenlabs/DESIGN.md",
+  "sourceHash": "d483d3162df6b3891b473c890b51aadb6adee72577c76bded00561f73e0b7c15",
+  "importedAt": "2026-08-03T07:19:48.344Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "elevenlabs",
+    "description": "ElevenLabs reads like a quietly editorial print magazine that happens to be a voice-AI product. The base canvas is off-white `{colors.canvas}` (#f5f5f5) holding warm near-black ink `{colors.ink}` (#0c0a09). The brand voltage is **photographic, not chromatic**: soft pastel atmospheric gradient orbs (mint, peach, lavende",
+    "colors": {
+      "primary": "#292524",
+      "primary-active": "#0c0a09",
+      "ink": "#0c0a09",
+      "body": "#4e4e4e",
+      "body-strong": "#292524",
+      "muted": "#777169",
+      "muted-soft": "#a8a29e",
+      "hairline": "#e7e5e4",
+      "hairline-soft": "#f0efed",
+      "hairline-strong": "#d6d3d1",
+      "canvas": "#f5f5f5",
+      "canvas-soft": "#fafafa",
+      "canvas-deep": "#0c0a09",
+      "surface-card": "#ffffff",
+      "surface-strong": "#f0efed",
+      "surface-dark": "#0c0a09",
+      "surface-dark-elevated": "#1c1917",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "on-dark-soft": "#a8a29e",
+      "gradient-mint": "#a7e5d3",
+      "gradient-peach": "#f4c5a8",
+      "gradient-lavender": "#c8b8e0",
+      "gradient-sky": "#a8c8e8",
+      "gradient-rose": "#e8b8c4",
+      "semantic-error": "#dc2626",
+      "semantic-success": "#16a34a"
+    },
+    "fontFamilies": [
+      "'Waldenburg', 'Times New Roman', serif",
+      "'Waldenburg', serif",
+      "'Inter', sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      32,
+      36,
+      48,
+      64
+    ],
+    "fontWeights": [
+      300,
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1,
+      1.05,
+      1.08,
+      1.13,
+      1.17,
+      1.2,
+      1.35,
+      1.4,
+      1.44,
+      1.47,
+      1.5
+    ],
+    "radii": [
+      0,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      9999
+    ],
+    "shadows": [
+      "| Soft drop | `0 4px 16px rgba(0, 0, 0, 0.04)` | Hovered cards (single shadow tier) |"
+    ]
+  }
+}

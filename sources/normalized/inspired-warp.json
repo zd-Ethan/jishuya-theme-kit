@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-warp",
+  "source": "inspired",
+  "sourceKey": "warp",
+  "sourcePath": "design-md/warp/DESIGN.md",
+  "sourceHash": "44aee091e778aa3bba5c3cf6feaf1ae75d4cf38b5ee1791536f513a92c93dbf9",
+  "importedAt": "2026-08-03T07:19:48.618Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "warp",
+    "description": "Warp is an \"agentic development environment\" — a terminal application that wraps an AI agent — and its marketing site mirrors the product's posture: a single dark band running the entire page, warmer than pure black (`{colors.canvas}` `#2b2622` carries a hint of brown-beige from the brand's oklch-defined warmth value),",
+    "colors": {
+      "primary": "#f7f5f0",
+      "on-primary": "#2b2622",
+      "ink": "#f7f5f0",
+      "body": "#c9c0ad",
+      "body-strong": "#dad2c1",
+      "mute": "#aea69c",
+      "canvas": "#2b2622",
+      "canvas-soft": "#383330",
+      "hairline": "#3f3a36"
+    },
+    "fontFamilies": [
+      "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+      "Inter, system-ui, -apple-system, sans-serif",
+      "Instrument Serif, Georgia, \"Times New Roman\", serif",
+      "DM Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      24,
+      32,
+      48,
+      64
+    ],
+    "fontWeights": [
+      400,
+      500
+    ],
+    "lineHeights": [
+      16,
+      18,
+      20,
+      24,
+      28,
+      32,
+      40,
+      52,
+      52.8,
+      70.4
+    ],
+    "radii": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      9999
+    ],
+    "shadows": []
+  }
+}

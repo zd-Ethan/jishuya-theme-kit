@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-figma",
+  "source": "inspired",
+  "sourceKey": "figma",
+  "sourcePath": "design-md/figma/DESIGN.md",
+  "sourceHash": "fd94d345dd976e5c8cf5bb4ce2017cb21c5348f9e69e327403235df0788591fe",
+  "importedAt": "2026-08-03T07:19:48.361Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Figma-design-analysis",
+    "description": "A confident black-and-white editorial frame interrupted by oversized, hand-cut pastel color blocks. The marketing canvas is rigorously monochrome — figmaSans variable type, pure white surfaces, pure black ink, pill-shaped CTAs — while each story section drops the page into a saturated lime, lavender, cream, mint, or pink panel that reads like a sticky note placed on a clean desk. The result is a design system that feels both technical and joyful — a tool for serious work, made by people who like color.",
+    "colors": {
+      "primary": "#000000",
+      "on-primary": "#ffffff",
+      "ink": "#000000",
+      "canvas": "#ffffff",
+      "inverse-canvas": "#000000",
+      "inverse-ink": "#ffffff",
+      "on-inverse-soft": "#ffffff",
+      "hairline": "#e6e6e6",
+      "hairline-soft": "#f1f1f1",
+      "surface-soft": "#f7f7f5",
+      "block-lime": "#dceeb1",
+      "block-lilac": "#c5b0f4",
+      "block-cream": "#f4ecd6",
+      "block-pink": "#efd4d4",
+      "block-mint": "#c8e6cd",
+      "block-coral": "#f3c9b6",
+      "block-navy": "#1f1d3d",
+      "accent-magenta": "#ff3d8b",
+      "semantic-success": "#1ea64a",
+      "overlay-scrim": "#000000"
+    },
+    "fontFamilies": [
+      "figmaSans",
+      "figmaMono"
+    ],
+    "fontSizes": [
+      12,
+      16,
+      18,
+      20,
+      24,
+      26,
+      64,
+      86
+    ],
+    "fontWeights": [
+      320,
+      330,
+      340,
+      400,
+      480,
+      540,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.1,
+      1.3,
+      1.35,
+      1.4,
+      1.45
+    ],
+    "radii": [
+      2,
+      6,
+      8,
+      24,
+      32,
+      50,
+      9999
+    ],
+    "shadows": [
+      "| 2 (soft elevation) | Subtle drop shadow approx 0 4px 16px rgba(0,0,0,0.06) | Floating template tiles, dropdown menus |"
+    ]
+  }
+}

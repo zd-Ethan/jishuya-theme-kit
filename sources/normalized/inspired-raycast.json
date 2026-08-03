@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-raycast",
+  "source": "inspired",
+  "sourceKey": "raycast",
+  "sourcePath": "design-md/raycast/DESIGN.md",
+  "sourceHash": "0ff76671bdfa1a18f0cf9d1b1159d96f5eaa772fa8ac837511f2a6296fc85bc3",
+  "importedAt": "2026-08-03T07:19:48.516Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "raycast",
+    "description": "Raycast's marketing site reads like an extended product screenshot. The chrome IS the in-product command palette at marketing scale: pure near-black canvas (`{colors.canvas}` — `#07080a`), hairline 1px borders (`{colors.hairline}` — `#242728`), command-palette-style cards with rounded corners between 6 and 16px, Inter ",
+    "colors": {
+      "primary": "#ffffff",
+      "primary-pressed": "#e8e8e8",
+      "on-primary": "#000000",
+      "ink": "#f4f4f6",
+      "body": "#cdcdcd",
+      "charcoal": "#d3d3d4",
+      "mute": "#9c9c9d",
+      "ash": "#6a6b6c",
+      "stone": "#434345",
+      "on-dark": "#ffffff",
+      "canvas": "#07080a",
+      "surface": "#0d0d0d",
+      "surface-elevated": "#101111",
+      "surface-card": "#121212",
+      "button-fg": "#18191a",
+      "hairline": "#242728",
+      "accent-blue": "#57c1ff",
+      "accent-red": "#ff6161",
+      "accent-green": "#59d499",
+      "accent-yellow": "#ffc533",
+      "hero-stripe-start": "#ff5757",
+      "hero-stripe-end": "#a1131a",
+      "key-bg-start": "#121212",
+      "key-bg-end": "#0d0d0d"
+    },
+    "fontFamilies": [
+      "Inter"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      56,
+      64
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1.1,
+      1.15,
+      1.17,
+      1.4,
+      1.5,
+      1.6
+    ],
+    "radii": [
+      0,
+      4,
+      6,
+      8,
+      10,
+      16,
+      9999
+    ],
+    "shadows": [
+      "Hairline 1px borders (`{colors.hairline}` — #242728) carry every card edge; there are no drop shadows in the system"
+    ]
+  }
+}

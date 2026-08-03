@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-runwayml",
+  "source": "inspired",
+  "sourceKey": "runwayml",
+  "sourcePath": "design-md/runwayml/DESIGN.md",
+  "sourceHash": "a3129955facd3b77b7acac6fe9a8ded6cda6c4b58b6229c5fc7cb23527651370",
+  "importedAt": "2026-08-03T07:19:48.546Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Runway",
+    "description": "Runway's interface is a cinematic reel brought to life as a website — a dark, editorial, film-production-grade design where full-bleed photography and video ARE the primary UI elements. This is not a typical tech product page; it's a visual manifesto for AI-powered creativity. Every section feels like a frame from a fi",
+    "colors": {
+      "runway-black": "#000000",
+      "deep-black": "#030303",
+      "dark-surface": "#1a1a1a",
+      "pure-white": "#ffffff",
+      "near-white": "#fefefe",
+      "cool-cloud": "#e9ecf2",
+      "border-dark": "#27272a",
+      "charcoal": "#404040",
+      "near-charcoal": "#3f3f3f",
+      "cool-slate": "#767d88",
+      "mid-slate": "#7d848e",
+      "muted-gray": "#a7a7a7",
+      "cool-silver": "#c9ccd1",
+      "light-silver": "#d0d4d4",
+      "tailwind-gray": "#6b7280",
+      "dark-link": "#0c0c0c",
+      "footer-gray": "#999999"
+    },
+    "fontFamilies": [],
+    "fontSizes": [],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      4
+    ],
+    "shadows": []
+  }
+}

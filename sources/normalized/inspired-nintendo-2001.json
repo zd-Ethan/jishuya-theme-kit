@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-nintendo-2001",
+  "source": "inspired",
+  "sourceKey": "nintendo-2001",
+  "sourcePath": "design-md/nintendo-2001/DESIGN.md",
+  "sourceHash": "498fde164afb8ccc8211f3b3546c5b4a48566a1493c7babfe561da3e7e396bd3",
+  "importedAt": "2026-08-03T07:19:48.462Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "nintendo-2001",
+    "description": "Nintendo.com circa 2001 is the web rendered as **console hardware**. Where most sites of the era reached for either grunge texture or corporate gradients, this interface builds itself out of **brushed-periwinkle metal plates** — every region is a discrete beveled panel, edge-lit with a brighter highlight on top and a `",
+    "colors": {
+      "primary": "#e60012",
+      "signal": "#f68d1f",
+      "amber": "#ecab37",
+      "nav-gold": "#e48600",
+      "canvas": "#7a8aba",
+      "canvas-soft": "#9fbee7",
+      "sky": "#9fbee7",
+      "lavender": "#acace7",
+      "ice": "#c0d5e6",
+      "periwinkle": "#8ba1d4",
+      "chrome-indigo": "#3d4f97",
+      "muted-indigo": "#60619c",
+      "platinum": "#dedede",
+      "surface": "#ffffff",
+      "carbon": "#21242e",
+      "hairline": "#5a5f8c",
+      "ink": "#21242e",
+      "ink-soft": "#3d4f97",
+      "on-primary": "#ffffff",
+      "systems-teal": "#206479",
+      "games-red": "#a7282b",
+      "error": "#e60012"
+    },
+    "fontFamilies": [
+      "Arial",
+      "Arial Black"
+    ],
+    "fontSizes": [
+      10,
+      11,
+      12,
+      13,
+      15,
+      44
+    ],
+    "fontWeights": [
+      400,
+      700,
+      900
+    ],
+    "lineHeights": [
+      1,
+      1.1,
+      1.3,
+      1.4
+    ],
+    "radii": [
+      0,
+      2,
+      4,
+      6,
+      10,
+      9999
+    ],
+    "shadows": [
+      "Chrome Indigo** (`{colors.chrome-indigo}` — #3d4f97): The beveled border / shadow line under every plate, and the leading angled edge of nav tabs."
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-supabase",
+  "source": "inspired",
+  "sourceKey": "supabase",
+  "sourcePath": "design-md/supabase/DESIGN.md",
+  "sourceHash": "839169dbecd652e1b747e75349fd2dbd8883af7f9118e8c0ba5b183b9e157a48",
+  "importedAt": "2026-08-03T07:19:48.575Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "supabase",
+    "description": "Supabaze's design language is engineered for clarity above all else. The marketing surfaces sit on `{colors.canvas}` (pure white), with text rendered in `{colors.ink}` (`#171717` — near-black, never pure black). Across the entire system the only consistent chromatic event is the **emerald green primary** (`{colors.prim",
+    "colors": {
+      "primary": "#3ecf8e",
+      "primary-deep": "#24b47e",
+      "primary-soft": "#4ade80",
+      "ink": "#171717",
+      "ink-secondary": "#212121",
+      "ink-mute": "#707070",
+      "ink-mute-2": "#9a9a9a",
+      "ink-faint": "#b2b2b2",
+      "on-primary": "#171717",
+      "on-dark": "#ffffff",
+      "canvas": "#ffffff",
+      "canvas-soft": "#fafafa",
+      "canvas-night": "#1c1c1c",
+      "canvas-night-soft": "#202020",
+      "hairline": "#dfdfdf",
+      "hairline-strong": "#c7c7c7",
+      "hairline-cool": "#ededed",
+      "hairline-cool-2": "#efefef",
+      "hairline-cool-3": "#d4d4d4",
+      "accent-purple": "#6b01c2",
+      "accent-violet": "#644fc1",
+      "accent-purple-soft": "#eddbf9",
+      "accent-yellow": "#ffdb13",
+      "accent-tomato": "#ff2201",
+      "accent-pink": "#c7007e",
+      "accent-indigo": "#054cff",
+      "accent-crimson": "#e2005a"
+    },
+    "fontFamilies": [
+      "Circular, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      22,
+      28,
+      36,
+      48,
+      64
+    ],
+    "fontWeights": [
+      400,
+      500
+    ],
+    "lineHeights": [
+      1,
+      1.1,
+      1.15,
+      1.2,
+      1.4,
+      1.45,
+      1.5,
+      1.55
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      9999
+    ],
+    "shadows": [
+      "| 1 | `box-shadow: 0 1px 3px rgba(0,0,0,0.06)` | Subtle card lift |",
+      "| 2 | `box-shadow: 0 8px 24px rgba(0,0,0,0.08)` | Floating composited UI mockups |",
+      "| 3 | `box-shadow: 0 16px 48px rgba(0,0,0,0.12)` | Modal overlays, deep elevation |"
+    ]
+  }
+}

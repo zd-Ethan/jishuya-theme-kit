@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-nike",
+  "source": "inspired",
+  "sourceKey": "nike",
+  "sourcePath": "design-md/nike/DESIGN.md",
+  "sourceHash": "5e96f340e776ca46d5051df172e8864a7d21480f2f88f6da54f78ec326b2e499",
+  "importedAt": "2026-08-03T07:19:48.455Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "nike",
+    "description": "Nike's commerce system is built on a single, almost violently simple idea: photography speaks, the chrome doesn't. Every page reads as an athletic editorial — towering uppercase Futura display lockups (`{typography.display-campaign}`) burned into full-bleed campaign imagery, with everything else (nav, filters, buttons,",
+    "colors": {
+      "primary": "#111111",
+      "on-primary": "#ffffff",
+      "canvas": "#ffffff",
+      "soft-cloud": "#f5f5f5",
+      "ink": "#111111",
+      "charcoal": "#39393b",
+      "ash": "#4b4b4d",
+      "mute": "#707072",
+      "stone": "#9e9ea0",
+      "hairline": "#cacacb",
+      "hairline-soft": "#e5e5e5",
+      "sale": "#d30005",
+      "sale-deep": "#780700",
+      "success": "#007d48",
+      "success-bright": "#1eaa52",
+      "info": "#1151ff",
+      "info-deep": "#0034e3",
+      "accent-pink": "#ed1aa0",
+      "accent-pink-soft": "#ffb0dd",
+      "accent-purple-soft": "#beaffd",
+      "accent-purple-pale": "#d6d1ff",
+      "accent-teal": "#0a7281",
+      "accent-pink-deep": "#4c012d"
+    },
+    "fontFamilies": [
+      "Nike Futura ND",
+      "Helvetica Now Display Medium",
+      "Helvetica Now Text",
+      "Helvetica Now Text Medium",
+      "Helvetica Neue"
+    ],
+    "fontSizes": [
+      9,
+      12,
+      14,
+      16,
+      24,
+      32,
+      96
+    ],
+    "fontWeights": [
+      400,
+      500
+    ],
+    "lineHeights": [
+      0.9,
+      1.2,
+      1.5,
+      1.75
+    ],
+    "radii": [
+      0,
+      18,
+      24,
+      30,
+      9999
+    ],
+    "shadows": [
+      "Hairline Soft** (`{colors.hairline-soft}` — `#e5e5e5`): Inset 1px shadow under sticky bars and tab strips, the only \"shadow\" the system uses."
+    ]
+  }
+}

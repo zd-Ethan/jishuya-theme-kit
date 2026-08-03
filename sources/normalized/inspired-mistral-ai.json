@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-mistral-ai",
+  "source": "inspired",
+  "sourceKey": "mistral.ai",
+  "sourcePath": "design-md/mistral.ai/DESIGN.md",
+  "sourceHash": "ce3f0bba49b1f067c0dc9309f85f581de446f66015fc388a4fe38909211ba19c",
+  "importedAt": "2026-08-03T07:19:48.435Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "mistral.ai",
+    "description": "Mistral AI carries itself with a singular, almost cinematographic visual signature — the homepage opens with \"Frontier AI. In your hands.\" rendered in elegant near-serif display type over a photographic mountain landscape bathed in mustard-orange sunset light. Below the hero, every page closes with the same recognizabl",
+    "colors": {
+      "primary": "#fa520f",
+      "primary-deep": "#cc3a05",
+      "on-primary": "#ffffff",
+      "sunshine-300": "#ffd06a",
+      "sunshine-500": "#ffb83e",
+      "sunshine-700": "#ffa110",
+      "sunshine-800": "#ff8105",
+      "sunshine-900": "#ff8a00",
+      "yellow-saturated": "#ffd900",
+      "cream": "#fff8e0",
+      "cream-light": "#fffaeb",
+      "cream-deeper": "#fff0c2",
+      "beige-deep": "#e6d5a8",
+      "block-5": "#ffe295",
+      "block-6": "#ffd900",
+      "block-7": "#ff8105",
+      "ink": "#1f1f1f",
+      "ink-tint": "#3d3d3d",
+      "charcoal": "#2c2c2c",
+      "slate": "#4a4a4a",
+      "steel": "#6a6a6a",
+      "stone": "#8a8a8a",
+      "muted": "#a8a8a8",
+      "hairline": "#e5e5e5",
+      "hairline-soft": "#ededed",
+      "hairline-strong": "#c7c7c7",
+      "canvas": "#ffffff",
+      "surface": "#fafafa",
+      "surface-cream": "#fff8e0",
+      "surface-cream-soft": "#fffaeb",
+      "surface-code": "#1c1c1e",
+      "on-dark": "#ffffff",
+      "on-dark-muted": "#a8a8a8",
+      "on-cream": "#1f1f1f",
+      "footer-cream": "#fff8e0",
+      "link": "#fa520f"
+    },
+    "fontFamilies": [
+      "PP Editorial Old",
+      "Inter",
+      "JetBrains Mono"
+    ],
+    "fontSizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      18,
+      22,
+      28,
+      36,
+      52,
+      56,
+      64,
+      84
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.3,
+      1.4,
+      1.5,
+      1.55
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      20,
+      9999
+    ],
+    "shadows": [
+      "shadow: \"rgba(0, 0, 0, 0.04) 0px 4px 12px\"",
+      "Background `{colors.canvas}`, rounded `{rounded.lg}`, padding `{spacing.xxl}`, border `1px solid {colors.hairline-soft}`, shadow `rgba(0, 0, 0, 0.04) 0px 4px 12px`."
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-apple",
+  "source": "inspired",
+  "sourceKey": "apple",
+  "sourcePath": "design-md/apple/DESIGN.md",
+  "sourceHash": "3557249da1dfed62898fef8847e4f8a970d7c44bde95930b7a23b64170fb7608",
+  "importedAt": "2026-08-03T07:19:48.238Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Apple-design-analysis",
+    "description": "A photography-first interface that turns marketing into a museum gallery. Edge-to-edge product tiles alternate light and dark canvases, framed by SF Pro Display headlines with negative letter-spacing and a single Action Blue (#0066cc) interactive color. UI chrome recedes so the product can speak — no decorative gradients, no shadows on chrome, only the one signature drop-shadow under product imagery resting on a surface.",
+    "colors": {
+      "primary": "#0066cc",
+      "primary-focus": "#0071e3",
+      "primary-on-dark": "#2997ff",
+      "ink": "#1d1d1f",
+      "body": "#1d1d1f",
+      "body-on-dark": "#ffffff",
+      "body-muted": "#cccccc",
+      "ink-muted-80": "#333333",
+      "ink-muted-48": "#7a7a7a",
+      "divider-soft": "#f0f0f0",
+      "hairline": "#e0e0e0",
+      "canvas": "#ffffff",
+      "canvas-parchment": "#f5f5f7",
+      "surface-pearl": "#fafafc",
+      "surface-tile-1": "#272729",
+      "surface-tile-2": "#2a2a2c",
+      "surface-tile-3": "#252527",
+      "surface-black": "#000000",
+      "surface-chip-translucent": "#d2d2d7",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff"
+    },
+    "fontFamilies": [
+      "SF Pro Display, system-ui, -apple-system, sans-serif",
+      "SF Pro Text, system-ui, -apple-system, sans-serif"
+    ],
+    "fontSizes": [
+      10,
+      12,
+      14,
+      17,
+      18,
+      21,
+      24,
+      28,
+      34,
+      40,
+      56
+    ],
+    "fontWeights": [
+      300,
+      400,
+      600
+    ],
+    "lineHeights": [
+      1,
+      1.07,
+      1.1,
+      1.14,
+      1.19,
+      1.24,
+      1.29,
+      1.3,
+      1.43,
+      1.47,
+      1.5,
+      2.41
+    ],
+    "radii": [
+      0,
+      5,
+      8,
+      11,
+      18,
+      9999
+    ],
+    "shadows": [
+      "description: A photography-first interface that turns marketing into a museum gallery. Edge-to-edge product tiles alternate light and dark canvases, framed by SF Pro Display headlines with negative letter-spacing and a single Action Blue (#",
+      "Density is unusually low even by contemporary SaaS standards. Each tile occupies roughly one viewport, and there is no decorative chrome — no borders, no gradients, no decorative frames, no shadows on headlines. Elevation appears only when ",
+      "Divider Soft** (`{colors.divider-soft}` — #f0f0f0): The \"border\" tone on secondary buttons — functions as a ring shadow rather than a hard line. In production, often applied as `rgba(0, 0, 0, 0.04)`.",
+      "| Product shadow | `rgba(0, 0, 0, 0.22) 3px 5px 30px 0` | Product renders resting on a surface (the only true \"shadow\" in the system) |",
+      "Apply the single product-shadow (`rgba(0, 0, 0, 0.22) 3px 5px 30px`) only to product renders resting on a surface — never on cards, buttons, or text.",
+      "6. The single drop-shadow (`rgba(0, 0, 0, 0.22) 3px 5px 30px`) is reserved for product photography only."
+    ]
+  }
+}

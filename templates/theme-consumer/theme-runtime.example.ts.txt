@@ -1,0 +1,29 @@
+import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
+import { computed, ref } from 'vue';
+
+import { ThemeRuntime } from '@jishuya/theme-kit/runtime';
+
+const appearance = ref<'light' | 'dark'>('light');
+const naiveOverrides = ref<GlobalThemeOverrides>({});
+const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
+
+export const themeRuntime = new ThemeRuntime({
+  assetBaseUrl: '/themes',
+  storageKey: 'project-theme-preference',
+  onNaiveThemeChange(overrides, nextAppearance) {
+    naiveOverrides.value = overrides as GlobalThemeOverrides;
+    appearance.value = nextAppearance;
+  },
+});
+
+export { appearance, naiveOverrides, naiveTheme };
+
+export async function applyProjectTheme(themeId: string): Promise<void> {
+  try {
+    await themeRuntime.apply(themeId);
+  } catch (error) {
+    themeRuntime.reset();
+    // 在这里调用目标项目原有的主题回退函数。
+    console.warn('主题资源加载失败，已保留旧主题。', error);
+  }
+}

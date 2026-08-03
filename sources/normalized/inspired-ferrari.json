@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-ferrari",
+  "source": "inspired",
+  "sourceKey": "ferrari",
+  "sourcePath": "design-md/ferrari/DESIGN.md",
+  "sourceHash": "05678e98b32ff14b2ba6b50c70a9c3c9ec11d4b1f63de165dfe5a7feed204403",
+  "importedAt": "2026-08-03T07:19:48.356Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "ferrari",
+    "description": "Ferrari's marketing site reads as cinematic editorial — closer to a luxury-magazine spread than a typical car-OEM site. The base canvas is **near-black** (`{colors.canvas}` — #181818) holding pure white display type; white-canvas bands appear only inside specific editorial contexts (preowned listings, pricing tables, d",
+    "colors": {
+      "primary": "#da291c",
+      "primary-active": "#b01e0a",
+      "primary-hover": "#9d2211",
+      "ink": "#ffffff",
+      "body": "#969696",
+      "body-strong": "#ffffff",
+      "body-on-light": "#181818",
+      "muted": "#666666",
+      "muted-soft": "#8f8f8f",
+      "hairline": "#303030",
+      "hairline-on-light": "#d2d2d2",
+      "hairline-soft": "#ebebeb",
+      "canvas": "#181818",
+      "canvas-elevated": "#303030",
+      "canvas-light": "#ffffff",
+      "surface-card": "#303030",
+      "surface-soft-light": "#f7f7f7",
+      "surface-strong-light": "#ebebeb",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "on-light": "#181818",
+      "accent-yellow-hypersail": "#fff200",
+      "accent-yellow": "#f6e500",
+      "semantic-info": "#4c98b9",
+      "semantic-success": "#03904a",
+      "semantic-warning": "#f13a2c",
+      "color-1": "#a00c01",
+      "color-2": "#3c3c3c",
+      "color-3": "#030303"
+    },
+    "fontFamilies": [
+      "'FerrariSans', -apple-system, system-ui, sans-serif",
+      "'FerrariSans', sans-serif"
+    ],
+    "fontSizes": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      18,
+      26,
+      36,
+      56,
+      80
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.05,
+      1.1,
+      1.2,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      12,
+      9999
+    ],
+    "shadows": [
+      "| Soft drop | `0 4px 8px rgba(0,0,0,0.1)` | Hovered cards (single shadow tier) |"
+    ]
+  }
+}

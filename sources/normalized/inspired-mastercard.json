@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-mastercard",
+  "source": "inspired",
+  "sourceKey": "mastercard",
+  "sourcePath": "design-md/mastercard/DESIGN.md",
+  "sourceHash": "e748234747dafec0050793eb6776690b3b7571a8c36a8819324829c643aba36c",
+  "importedAt": "2026-08-03T07:19:48.405Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Mastercard",
+    "description": "Mastercard's experience reads like a warm, editorial magazine built from soft stone and signal orange. The canvas is a muted putty-cream (`#F3F0EE`) — not white, not gray, but a color that feels like the paper of a premium annual report. On top of that canvas, everything that matters is shaped like a stadium, a pill, o",
+    "colors": {
+      "mastercard-red": "#eb001b",
+      "mastercard-yellow": "#f79e1b",
+      "ink-black": "#141413",
+      "signal-orange": "#cf4500",
+      "light-signal-orange": "#f37338",
+      "clay-brown": "#9a3a0a",
+      "canvas-cream": "#f3f0ee",
+      "lifted-cream": "#fcfbfa",
+      "white": "#ffffff",
+      "soft-bone": "#f4f4f4",
+      "charcoal": "#262627",
+      "slate-gray": "#696969",
+      "granite": "#555555",
+      "dust-taupe": "#d1cdc7",
+      "link-blue": "#3860be",
+      "color-1": "#565656",
+      "color-2": "#000000",
+      "color-3": "#2b2b2b",
+      "color-4": "#e8e2da"
+    },
+    "fontFamilies": [],
+    "fontSizes": [],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      6,
+      16,
+      20,
+      24,
+      40,
+      999,
+      1000
+    ],
+    "shadows": [
+      "Deep card shadows** on elevated content (`rgba(0,0,0,0.08) 0px 24px 48px`) that create a soft halo beneath pill-shaped media",
+      "Shadow: very soft (`rgba(0, 0, 0, 0.04) 0px 4px 24px 0px`) — just enough to lift it off the cream canvas",
+      "\"Build a floating navigation pill: white background with `rgba(0, 0, 0, 0.04) 0px 4px 24px 0px` shadow, 999px border-radius, ~16px vertical and 40px horizontal internal padding. Position it 24px below the viewport top, centered, with the Ma"
+    ]
+  }
+}

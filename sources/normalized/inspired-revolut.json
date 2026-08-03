@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-revolut",
+  "source": "inspired",
+  "sourceKey": "revolut",
+  "sourcePath": "design-md/revolut/DESIGN.md",
+  "sourceHash": "83612891b690e4f50ebfd291ad608d085c97c5d18bc379abc84c12676b4b50d0",
+  "importedAt": "2026-08-03T07:19:48.540Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Revolut-design-analysis",
+    "description": "Revolut's marketing surfaces pair a stark black canvas with the brand's\ncobalt-violet (`#494fdf`) and a wide accent palette of deep, fully-saturated\nproduct colours — teal, light-blue, deep pink, light-green, warning orange.\nThe system reads as fintech-meets-product-brochure: oversized 80px–136px\nAeonik Pro display headlines, generous whitespace, photography-led hero\nbands, and full-width product mockups (cards, phones, terminals) shown as\nhero objects inside near-black sections. Most surfaces are either black or\noff-white; pill-shaped buttons and rounded-12/20px content cards carry the\nconsumer-financial-app feel without crossing into playful territory.\n",
+    "colors": {
+      "primary": "#494fdf",
+      "primary-bright": "#4f55f1",
+      "primary-deep": "#3a40c4",
+      "on-primary": "#ffffff",
+      "ink": "#191c1f",
+      "body": "#1f2226",
+      "charcoal": "#3a3d40",
+      "mute": "#505a63",
+      "ash": "#5c5e60",
+      "stone": "#8d969e",
+      "faint": "#c9c9cd",
+      "on-dark": "#ffffff",
+      "canvas-light": "#ffffff",
+      "canvas-dark": "#000000",
+      "surface-soft": "#f4f4f4",
+      "surface-card": "#ffffff",
+      "surface-deep": "#0a0a0a",
+      "surface-elevated": "#16181a",
+      "hairline-light": "#e2e2e7",
+      "hairline-strong": "#191c1f",
+      "accent-teal": "#00a87e",
+      "accent-blue-link": "#376cd5",
+      "accent-light-blue": "#007bc2",
+      "accent-light-green": "#428619",
+      "accent-green-text": "#006400",
+      "accent-yellow": "#b09000",
+      "accent-warning": "#ec7e00",
+      "accent-pink": "#e61e49",
+      "accent-danger": "#e23b4a",
+      "accent-deep-red": "#8b0000",
+      "accent-brown": "#936d62",
+      "link": "#376cd5"
+    },
+    "fontFamilies": [
+      "Aeonik Pro",
+      "Inter"
+    ],
+    "fontSizes": [
+      13,
+      14,
+      16,
+      18,
+      20,
+      24,
+      32,
+      40,
+      48,
+      80,
+      136
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.19,
+      1.2,
+      1.21,
+      1.33,
+      1.4,
+      1.43,
+      1.5,
+      1.56
+    ],
+    "radii": [
+      0,
+      8,
+      12,
+      20,
+      28,
+      9999
+    ],
+    "shadows": []
+  }
+}

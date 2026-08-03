@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-playstation",
+  "source": "inspired",
+  "sourceKey": "playstation",
+  "sourcePath": "design-md/playstation/DESIGN.md",
+  "sourceHash": "f6217bf5ec7ee2fc0c1194bc167ef46e0b4af3587653cc6fd50da4d360e562aa",
+  "importedAt": "2026-08-03T07:19:48.504Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "playstation",
+    "description": "PlayStation's marketing system reads like a console launch trailer scrolling past the viewer in chapters. Each section is a full-bleed band — pure black `{colors.canvas-dark}`, true white `{colors.canvas-light}`, or PlayStation Blue `{colors.primary}` — and each chapter owns one editorial moment: hero console photograp",
+    "colors": {
+      "primary": "#0070d1",
+      "primary-pressed": "#0064b7",
+      "primary-active": "#004d8d",
+      "on-primary": "#ffffff",
+      "link-light": "#0064b7",
+      "link-dark": "#53b1ff",
+      "commerce": "#d53b00",
+      "commerce-pressed": "#aa2f00",
+      "commerce-link-base": "#d63d00",
+      "on-commerce": "#ffffff",
+      "ink": "#000000",
+      "ink-deep": "#121314",
+      "ink-elevated": "#181818",
+      "charcoal": "#1f2024",
+      "mute-light": "#6b6b6b",
+      "ash-light": "#cccccc",
+      "canvas-light": "#ffffff",
+      "surface-soft": "#f3f3f3",
+      "surface-card": "#f5f7fa",
+      "canvas-dark": "#000000",
+      "surface-dark-elevated": "#121314",
+      "surface-dark-card": "#181818",
+      "hairline-light": "#f3f3f3",
+      "on-dark": "#ffffff",
+      "on-dark-mute": "#cccccc",
+      "warning": "#c81b3a",
+      "ps-plus-gold-start": "#ffce21",
+      "ps-plus-gold-mid": "#f5a623",
+      "ps-plus-gold-end": "#ee8e00",
+      "marathon-yellow": "#deff20"
+    },
+    "fontFamilies": [
+      "PlayStation SST"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      22,
+      28,
+      35,
+      44,
+      54
+    ],
+    "fontWeights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.25,
+      1.5
+    ],
+    "radii": [
+      0,
+      4,
+      8,
+      16,
+      9999
+    ],
+    "shadows": [
+      "A three-surface marketing system organized around alternating black, white, and PlayStation Blue chapters that scroll past the viewer like a console launch trailer. Each section has a single editorial purpose — hero photography, console pro",
+      "Ink Deep** (`{colors.ink-deep}` — `#121314`): warmer near-black for in-card titles on dark surfaces and deep-shadow gradients.",
+      "| 2 — Soft active shadow | `0 4px 12px rgba(0,0,0,0.16)` | Active/pressed CTAs, lifted product card |"
+    ]
+  }
+}

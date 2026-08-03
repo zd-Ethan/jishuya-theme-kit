@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-airtable",
+  "source": "inspired",
+  "sourceKey": "airtable",
+  "sourcePath": "design-md/airtable/DESIGN.md",
+  "sourceHash": "7b32869de7c2ab3829f9b9defa43032672b17065ea15d099fd71d9eaf71f6368",
+  "importedAt": "2026-08-03T07:19:48.228Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Airtable-design-analysis",
+    "description": "A sober, editorial workflow-software interface anchored on white canvas and dark-ink type, where brand voltage comes from full-bleed signature cards in coral, dark green, peach, and dark navy that punctuate long-scroll explainer pages. Primary actions use a near-black pill CTA; secondary actions sit in a white outlined button. Type runs Haas Grotesk in modest weights — never bold for its own sake.",
+    "colors": {
+      "primary": "#181d26",
+      "primary-active": "#0d1218",
+      "ink": "#181d26",
+      "body": "#333840",
+      "muted": "#41454d",
+      "hairline": "#dddddd",
+      "border-strong": "#9297a0",
+      "canvas": "#ffffff",
+      "surface-soft": "#f8fafc",
+      "surface-strong": "#e0e2e6",
+      "surface-dark": "#181d26",
+      "surface-dark-elevated": "#1d1f25",
+      "signature-coral": "#aa2d00",
+      "signature-forest": "#0a2e0e",
+      "signature-cream": "#f5e9d4",
+      "signature-peach": "#fcab79",
+      "signature-mint": "#a8d8c4",
+      "signature-yellow": "#f4d35e",
+      "signature-mustard": "#d9a441",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "link": "#1b61c9",
+      "link-active": "#1a3866",
+      "info": "#254fad",
+      "info-border": "#458fff",
+      "success": "#006400",
+      "success-border": "#39bf45",
+      "pricing-ink": "#1d1f25"
+    },
+    "fontFamilies": [
+      "Haas Groot Disp, Haas, sans-serif",
+      "Haas, sans-serif",
+      "Inter Display, system-ui, sans-serif"
+    ],
+    "fontSizes": [
+      13.12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      28,
+      32,
+      40,
+      44.8,
+      48
+    ],
+    "fontWeights": [
+      400,
+      475,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1.1,
+      1.2,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      2,
+      6,
+      10,
+      12,
+      9999
+    ],
+    "shadows": []
+  }
+}

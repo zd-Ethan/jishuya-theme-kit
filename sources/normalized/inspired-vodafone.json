@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-vodafone",
+  "source": "inspired",
+  "sourceKey": "vodafone",
+  "sourcePath": "design-md/vodafone/DESIGN.md",
+  "sourceHash": "0f5a1811b2fdbeae8920f88365b719460995d4264151417a643055ecb5ef7b41",
+  "importedAt": "2026-08-03T07:19:48.608Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "vodafone",
+    "description": "Vodafone is a global telecom super-brand and its web surface delivers exactly that posture: heroic editorial photography, occasionally cropping a portrait so tight only an eye line and a phone hand are visible, with a single colossal uppercase headline floating on top in the brand's proprietary heavy display weight. Th",
+    "colors": {
+      "primary": "#e60000",
+      "on-primary": "#ffffff",
+      "ink": "#25282b",
+      "body": "#7e7e7e",
+      "mute": "#bebebe",
+      "canvas": "#ffffff",
+      "canvas-soft": "#f2f2f2",
+      "on-dark": "#ffffff"
+    },
+    "fontFamilies": [
+      "Vodafone, Vodafone Rg, Helvetica Neue, Arial, sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      22,
+      24,
+      32,
+      40,
+      48,
+      90,
+      126,
+      144
+    ],
+    "fontWeights": [
+      300,
+      400,
+      600,
+      700,
+      800
+    ],
+    "lineHeights": [
+      16,
+      20,
+      21,
+      22,
+      24,
+      28,
+      40,
+      44,
+      52,
+      84,
+      113,
+      114
+    ],
+    "radii": [
+      0,
+      1,
+      6,
+      32,
+      60,
+      9999
+    ],
+    "shadows": []
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-clay",
+  "source": "inspired",
+  "sourceKey": "clay",
+  "sourcePath": "design-md/clay/DESIGN.md",
+  "sourceHash": "bd98d2b1884cf88290c160e3263e24f4180adfdfa812570280dc2384ed2466ce",
+  "importedAt": "2026-08-03T07:19:48.296Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Clay-design-analysis",
+    "description": "A vibrant claymation-meets-data interface for Clay.com (GTM data-orchestration platform). Anchors on white canvas with dark-navy primary CTAs, custom rounded display type, and saturated single-color feature cards — hot pink, deep teal, lavender, peach, ochre — that punctuate long-scroll explainer pages. Brand voltage comes from 3D-rendered claymation illustrations (mountains, characters, mascots) used as full-bleed hero artifacts and the bright multi-color card surfaces showing product UI fragments.",
+    "colors": {
+      "primary": "#0a0a0a",
+      "primary-active": "#1f1f1f",
+      "primary-disabled": "#e5e5e5",
+      "ink": "#0a0a0a",
+      "body": "#3a3a3a",
+      "body-strong": "#1a1a1a",
+      "muted": "#6a6a6a",
+      "muted-soft": "#9a9a9a",
+      "hairline": "#e5e5e5",
+      "hairline-soft": "#f0f0f0",
+      "canvas": "#fffaf0",
+      "surface-soft": "#faf5e8",
+      "surface-card": "#f5f0e0",
+      "surface-strong": "#ebe6d6",
+      "surface-dark": "#0a1a1a",
+      "surface-dark-elevated": "#1a2a2a",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "on-dark-soft": "#a0a0a0",
+      "brand-pink": "#ff4d8b",
+      "brand-teal": "#1a3a3a",
+      "brand-lavender": "#b8a4ed",
+      "brand-peach": "#ffb084",
+      "brand-ochre": "#e8b94a",
+      "brand-mint": "#a4d4c5",
+      "brand-coral": "#ff6b5a",
+      "success": "#22c55e",
+      "warning": "#f59e0b",
+      "error": "#ef4444"
+    },
+    "fontFamilies": [
+      "Plain Black, Inter, sans-serif",
+      "Inter, sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      24,
+      32,
+      40,
+      56,
+      72
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1,
+      1.05,
+      1.1,
+      1.15,
+      1.3,
+      1.4,
+      1.55
+    ],
+    "radii": [
+      6,
+      8,
+      12,
+      16,
+      24,
+      9999
+    ],
+    "shadows": []
+  }
+}

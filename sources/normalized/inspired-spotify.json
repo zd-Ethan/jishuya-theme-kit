@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-spotify",
+  "source": "inspired",
+  "sourceKey": "spotify",
+  "sourcePath": "design-md/spotify/DESIGN.md",
+  "sourceHash": "70b9f126c31b49002a043a0b92b39289e3c4ef79a28c6f64cb5eace3b4af200b",
+  "importedAt": "2026-08-03T07:19:48.567Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Spotify",
+    "description": "Spotify's web interface is a dark, immersive music player that wraps listeners in a near-black cocoon (`#121212`, `#181818`, `#1f1f1f`) where album art and content become the primary source of color. The design philosophy is \"content-first darkness\" — the UI recedes into shadow so that music, podcasts, and playlists ca",
+    "colors": {
+      "background": "#1f1f1f",
+      "text": "#ffffff",
+      "search-input": "#1f1f1f",
+      "border": "#4d4d4d",
+      "spotify-green": "#1ed760",
+      "near-black": "#121212",
+      "dark-surface": "#181818",
+      "mid-dark": "#1f1f1f",
+      "white": "#ffffff",
+      "silver": "#b3b3b3",
+      "near-white": "#cbcbcb",
+      "light": "#fdfdfd",
+      "negative-red": "#f3727f",
+      "warning-orange": "#ffa42b",
+      "announcement-blue": "#539df5",
+      "dark-card": "#252525",
+      "mid-card": "#272727",
+      "border-gray": "#4d4d4d",
+      "light-border": "#7c7c7c",
+      "separator": "#b3b3b3",
+      "light-surface": "#eeeeee",
+      "spotify-green-border": "#1db954",
+      "color-1": "#000000"
+    },
+    "fontFamilies": [],
+    "fontSizes": [],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      6,
+      8,
+      12,
+      16,
+      500,
+      9999
+    ],
+    "shadows": [
+      "Spotify's web interface is a dark, immersive music player that wraps listeners in a near-black cocoon (`#121212`, `#181818`, `#1f1f1f`) where album art and content become the primary source of color. The design philosophy is \"content-first ",
+      "What distinguishes Spotify is its pill-and-circle geometry. Primary buttons use 500px–9999px radius (full pill), circular play buttons use 50% radius, and search inputs are 500px pills. Combined with heavy shadows (`rgba(0,0,0,0.5) 0px 8px ",
+      "Heavy shadows on elevated elements (`rgba(0,0,0,0.5) 0px 8px 24px`)",
+      "Inset Border** (`rgb(18,18,18) 0px 1px 0px, rgb(124,124,124) 0px 0px 0px 1px inset`): Input border-shadow combo",
+      "Shadow: `rgba(0,0,0,0.3) 0px 8px 8px` on elevated",
+      "\"Create a dark card: #181818 background, 8px radius. Title at 16px SpotifyMixUI weight 700, white text. Subtitle at 14px weight 400, #b3b3b3. Shadow rgba(0,0,0,0.3) 0px 8px 8px on hover.\""
+    ]
+  }
+}

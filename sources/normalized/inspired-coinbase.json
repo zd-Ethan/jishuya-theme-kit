@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-coinbase",
+  "source": "inspired",
+  "sourceKey": "coinbase",
+  "sourcePath": "design-md/coinbase/DESIGN.md",
+  "sourceHash": "cafa76255876efe759e0bf1d4c339a11e056666f533f13b3fd0f1a84870ed25e",
+  "importedAt": "2026-08-03T07:19:48.318Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "coinbase",
+    "description": "Coinbase reads like an institutional financial brand that happens to trade crypto — the marketing surfaces are quiet, white-canvas, editorially-spaced, and almost monochromatic. The single brand voltage is **Coinbase Blue** (`{colors.primary}` — #0052ff), used scarcely: every primary CTA pill, the brand wordmark, and i",
+    "colors": {
+      "primary": "#0052ff",
+      "primary-active": "#003ecc",
+      "primary-disabled": "#a8b8cc",
+      "ink": "#0a0b0d",
+      "body": "#5b616e",
+      "body-strong": "#0a0b0d",
+      "muted": "#7c828a",
+      "muted-soft": "#a8acb3",
+      "hairline": "#dee1e6",
+      "hairline-soft": "#eef0f3",
+      "canvas": "#ffffff",
+      "surface-soft": "#f7f7f7",
+      "surface-card": "#ffffff",
+      "surface-strong": "#eef0f3",
+      "surface-dark": "#0a0b0d",
+      "surface-dark-elevated": "#16181c",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "on-dark-soft": "#a8acb3",
+      "semantic-up": "#05b169",
+      "semantic-down": "#cf202f",
+      "accent-yellow": "#f4b000"
+    },
+    "fontFamilies": [
+      "'Coinbase Display', -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+      "'Coinbase Display', sans-serif",
+      "'Coinbase Sans', sans-serif",
+      "'Coinbase Mono', 'Coinbase Sans', monospace"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      32,
+      36,
+      44,
+      52,
+      64,
+      80
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.09,
+      1.11,
+      1.13,
+      1.15,
+      1.25,
+      1.33,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      100,
+      9999
+    ],
+    "shadows": [
+      "description: An institutional-grade crypto exchange whose marketing surfaces read like a quietly-confident financial-services brand. The base canvas is pure white; Coinbase Blue (`#0052ff`) is the single brand voltage, used scarcely on prim",
+      "| Soft drop | `0 4px 12px rgba(0, 0, 0, 0.04)` | Single shadow tier — hovered cards |"
+    ]
+  }
+}

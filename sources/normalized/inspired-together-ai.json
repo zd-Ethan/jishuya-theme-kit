@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-together-ai",
+  "source": "inspired",
+  "sourceKey": "together.ai",
+  "sourcePath": "design-md/together.ai/DESIGN.md",
+  "sourceHash": "773b1a5105717540afbe318a626de5bbb6225424ceac4fcc0888936f633d5005",
+  "importedAt": "2026-08-03T07:19:48.588Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "together.ai",
+    "description": "Together AI is an AI cloud-infrastructure platform — model inference, GPU clusters, fine-tuning, all the plumbing that makes \"the AI native cloud\" deliverable to a developer team — and the brand's web surface signals exactly that posture: a near-black hero on top, a long ribbon of white technical content in the middle,",
+    "colors": {
+      "primary": "#000000",
+      "on-primary": "#ffffff",
+      "ink": "#000000",
+      "body": "#959494",
+      "hairline": "#959494",
+      "canvas": "#ffffff",
+      "canvas-dark": "#010120",
+      "surface-dark-soft": "#313641",
+      "on-dark": "#ffffff",
+      "accent-orange": "#fc4c02",
+      "accent-magenta": "#ef2cc1",
+      "accent-periwinkle": "#bdbbff",
+      "accent-mint": "#c8f6f9",
+      "color-1": "#ebebeb",
+      "color-2": "#26263a",
+      "color-3": "#999999"
+    },
+    "fontFamilies": [
+      "The Future, Inter, Helvetica Neue, Arial, sans-serif",
+      "PP Neue Montreal Mono, ui-monospace, SF Mono, Menlo, monospace"
+    ],
+    "fontSizes": [
+      10,
+      11,
+      14,
+      16,
+      18,
+      22,
+      28,
+      40,
+      64
+    ],
+    "fontWeights": [
+      400,
+      500
+    ],
+    "lineHeights": [
+      11,
+      14,
+      15.4,
+      16,
+      19.6,
+      20.8,
+      23.4,
+      25.3,
+      32.2,
+      48,
+      70.4
+    ],
+    "radii": [
+      0,
+      3.25,
+      4,
+      8,
+      9999
+    ],
+    "shadows": [
+      "Surfaces alternate aggressively: a `{colors.canvas-dark}` (`#010120`) band for hero / research / \"Grounded in cutting-edge research\" — followed by `{colors.canvas}` (white) for product, pricing, and testimonials, with `{colors.hairline}` re",
+      "| Level 3 — Soft Drop | `rgba(1, 1, 32, 0.1) 0px 4px 10px 0px` — a barely-perceptible shadow tinted with the brand's dark-navy. | Floating elements (the chat-launcher orb, sticky-bottom nav row when one appears). |"
+    ]
+  }
+}

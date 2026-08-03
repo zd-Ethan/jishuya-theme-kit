@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-lovable",
+  "source": "inspired",
+  "sourceKey": "lovable",
+  "sourcePath": "design-md/lovable/DESIGN.md",
+  "sourceHash": "7fb15e14da5086d133fd367ce75ec7353a157978c476a38d8bdf9e934297d366",
+  "importedAt": "2026-08-03T07:19:48.403Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Lovable",
+    "description": "Lovable's website radiates warmth through restraint. The entire page sits on a creamy, parchment-toned background (`#f7f4ed`) that immediately separates it from the cold-white conventions of most developer tool sites. This isn't minimalism for minimalism's sake — it's a deliberate choice to feel approachable, almost an",
+    "colors": {
+      "warm-neutral-border-palette": "#eceae4",
+      "background": "#1c1c1c",
+      "text": "#fcfbf8",
+      "placeholder": "#5f5f5d",
+      "color": "#1c1c1c",
+      "border": "#eceae4",
+      "button-text-on-dark": "#fcfbf8",
+      "cream": "#f7f4ed",
+      "charcoal": "#1c1c1c",
+      "off-white": "#fcfbf8",
+      "charcoal-100": "#1c1c1c",
+      "muted-gray": "#5f5f5d",
+      "light-cream": "#eceae4",
+      "cream-surface": "#f7f4ed",
+      "color-1": "#3b82f6",
+      "color-2": "#ffffff"
+    },
+    "fontFamilies": [],
+    "fontSizes": [],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      1,
+      6,
+      8,
+      12,
+      9999
+    ],
+    "shadows": [
+      "Inset shadow technique on buttons: `rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset`",
+      "Focus state uses `rgba(0,0,0,0.1) 0px 4px 12px` shadow for soft, warm emphasis",
+      "Focus Shadow** (`rgba(0,0,0,0.1) 0px 4px 12px`): Focus and active state shadow — soft, warm, diffused.",
+      "Button Inset** (`rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px`): The signature multi-layer inset shadow on dark buttons.",
+      "Shadow: `rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px`",
+      "Focus: `rgba(0,0,0,0.1) 0px 4px 12px` shadow",
+      "Shadow Philosophy**: Lovable's depth system is intentionally shallow. Instead of floating cards with dramatic drop-shadows, the system relies on warm borders (`#eceae4`) against the cream surface to create gentle containment. The only notab",
+      "Use `#eceae4` borders instead of shadows for card containment",
+      "\"Create a hero section on cream background (#f7f4ed). Headline at 60px Camera Plain Variable weight 600, line-height 1.10, letter-spacing -1.5px, color #1c1c1c. Subtitle at 18px weight 400, line-height 1.38, color #5f5f5d. Dark CTA button (",
+      "\"Design a card on cream (#f7f4ed) background. Border: 1px solid #eceae4. Radius 12px. No box-shadow. Title at 20px Camera Plain Variable weight 400, line-height 1.25, color #1c1c1c. Body at 14px weight 400, color #5f5f5d.\"",
+      "\"Create navigation: sticky on cream (#f7f4ed). Camera Plain 16px weight 400 for links, #1c1c1c text. Dark CTA button right-aligned with inset shadow. Mobile: hamburger menu with 6px radius.\"",
+      "3. Use `#eceae4` borders for containment, not shadows"
+    ]
+  }
+}

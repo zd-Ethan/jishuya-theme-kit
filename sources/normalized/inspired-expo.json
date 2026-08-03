@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-expo",
+  "source": "inspired",
+  "sourceKey": "expo",
+  "sourcePath": "design-md/expo/DESIGN.md",
+  "sourceHash": "f3660ec8bc207fee491f0fe6cc21573dadb75947f12aba928090d0758391ab6e",
+  "importedAt": "2026-08-03T07:19:48.350Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "expo",
+    "description": "Expo's marketing site reads like a quietly-confident React-Native developer platform. The base canvas is **pure white** (`{colors.canvas}` — #ffffff) with a soft **sky-blue gradient atmospheric wash** behind the hero band. Near-black ink `{colors.ink}` (#171717) carries body and display alike. The single brand voltage ",
+    "colors": {
+      "primary": "#000000",
+      "primary-active": "#1a1a1a",
+      "text-link": "#0d74ce",
+      "text-link-secondary": "#476cff",
+      "ink": "#171717",
+      "body": "#60646c",
+      "body-strong": "#171717",
+      "muted": "#999999",
+      "muted-soft": "#cccccc",
+      "hairline": "#f0f0f3",
+      "hairline-soft": "#f5f5f7",
+      "hairline-strong": "#dcdee0",
+      "canvas": "#ffffff",
+      "canvas-soft": "#fafafa",
+      "surface-card": "#ffffff",
+      "surface-strong": "#f0f0f3",
+      "surface-dark": "#171717",
+      "surface-dark-elevated": "#1a1a1a",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "on-dark-soft": "#b0b4ba",
+      "gradient-sky-light": "#cfe7ff",
+      "gradient-sky-mid": "#a8c8e8",
+      "accent-warning": "#ab6400",
+      "accent-preview": "#8145b5",
+      "accent-link-bright": "#47c2ff",
+      "semantic-error": "#eb8e90",
+      "semantic-success": "#16a34a"
+    },
+    "fontFamilies": [
+      "'Inter', -apple-system, system-ui, sans-serif",
+      "'Inter', sans-serif",
+      "'JetBrains Mono', 'Fira Code', monospace"
+    ],
+    "fontSizes": [
+      11,
+      13,
+      14,
+      16,
+      18,
+      22,
+      28,
+      36,
+      48,
+      64
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      0,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      9999
+    ],
+    "shadows": [
+      "| Soft drop | `0 4px 12px rgba(0, 0, 0, 0.04)` | Hovered cards (single shadow tier) |"
+    ]
+  }
+}

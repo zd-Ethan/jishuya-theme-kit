@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-webflow",
+  "source": "inspired",
+  "sourceKey": "webflow",
+  "sourcePath": "design-md/webflow/DESIGN.md",
+  "sourceHash": "5999263b6a568bb776cc4c7916ba6fd585c4d994070e95c606b1bc77888910f7",
+  "importedAt": "2026-08-03T07:19:48.623Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "webflow",
+    "description": "Webflow positions itself as the visual web development platform — the marketing surface reads as a confident professional product, not a tech startup. The default page is a generous white canvas (`{colors.canvas}`) with a deep near-black `{colors.primary}` (`#080808`) for the brand's primary CTA, typography, and ink. A",
+    "colors": {
+      "primary": "#080808",
+      "on-primary": "#ffffff",
+      "ink": "#080808",
+      "ink-strong": "#222222",
+      "body": "#363636",
+      "body-mid": "#5a5a5a",
+      "mute": "#898989",
+      "mute-soft": "#ababab",
+      "hairline": "#d8d8d8",
+      "canvas": "#ffffff",
+      "accent-purple": "#7a3dff",
+      "accent-pink": "#ed52cb",
+      "accent-blue": "#3b89ff",
+      "accent-blue-deep": "#006acc",
+      "accent-blue-info": "#146ef5",
+      "accent-orange": "#ff6b00",
+      "accent-green": "#00d722",
+      "accent-yellow": "#ffae13",
+      "accent-red": "#ee1d36"
+    },
+    "fontFamilies": [
+      "WF Visual Sans Variable, Inter, system-ui, -apple-system, sans-serif",
+      "WF Visual Sans Variable, Inter, system-ui, sans-serif",
+      "WFVisualSans-Mono, Inconsolata, ui-monospace, SFMono-Regular, Menlo, monospace"
+    ],
+    "fontSizes": [
+      12,
+      12.8,
+      14,
+      15,
+      16,
+      20,
+      24,
+      28.8,
+      32,
+      44.8,
+      56,
+      80
+    ],
+    "fontWeights": [
+      400,
+      500,
+      550,
+      600
+    ],
+    "lineHeights": [
+      12,
+      15.36,
+      18,
+      19.5,
+      22.4,
+      25.6,
+      28,
+      31.2,
+      41.6,
+      46.08,
+      46.6,
+      58.24,
+      83.2
+    ],
+    "radii": [
+      0,
+      2,
+      4,
+      8,
+      9999
+    ],
+    "shadows": [
+      "| Level 2 — Layered Drop | Multi-stop layered shadow with subtle warm offsets — `0 84px 24px rgba(0,0,0,0), 0 54px 22px rgba(0,0,0,0.01), 0 30px 18px rgba(0,0,0,0.04), 0 13px 13px rgba(0,0,0,0.08), 0 3px 7px rgba(0,0,0,0.09)`. | Featured ca"
+    ]
+  }
+}

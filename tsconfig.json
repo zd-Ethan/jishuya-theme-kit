@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/theme-kit/tsconfig.json" },
+    { "path": "./apps/studio/tsconfig.json" }
+  ]
+}

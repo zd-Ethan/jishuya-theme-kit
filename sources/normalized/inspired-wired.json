@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-wired",
+  "source": "inspired",
+  "sourceKey": "wired",
+  "sourcePath": "design-md/wired/DESIGN.md",
+  "sourceHash": "31515abe6c3763b2019e0b6630c4a28e79f54e9f6191c60c1101c5805ad67014",
+  "importedAt": "2026-08-03T07:19:48.629Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "wired",
+    "description": "Wired is the flagship technology-magazine brand under Condé Nast — and the web surface refuses to dress itself as a SaaS marketing site. The page is unmistakably an editorial product: a white canvas, a strict black wordmark in the brand's proprietary `WiredDisplay` (a tall, narrow, high-contrast serif used at 64 px), a",
+    "colors": {
+      "primary": "#000000",
+      "on-primary": "#ffffff",
+      "ink": "#000000",
+      "ink-soft": "#1a1a1a",
+      "body": "#757575",
+      "hairline": "#e0e0e0",
+      "canvas": "#ffffff",
+      "canvas-soft": "#f5f5f5",
+      "link": "#057dbc"
+    },
+    "fontFamilies": [
+      "WiredDisplay, \"Times New Roman\", Georgia, serif",
+      "Apercu, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "BreveText, Georgia, \"Times New Roman\", serif"
+    ],
+    "fontSizes": [
+      12,
+      12.73,
+      14,
+      16,
+      17,
+      19,
+      20,
+      26,
+      32,
+      48,
+      64
+    ],
+    "fontWeights": [
+      400,
+      700
+    ],
+    "lineHeights": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      27.93,
+      28,
+      28.08,
+      35.2,
+      50.4,
+      59.52
+    ],
+    "radii": [
+      0,
+      9999
+    ],
+    "shadows": []
+  }
+}

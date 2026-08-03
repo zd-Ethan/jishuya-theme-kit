@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-slack",
+  "source": "inspired",
+  "sourceKey": "slack",
+  "sourcePath": "design-md/slack/DESIGN.md",
+  "sourceHash": "ba4b0ec9b2816043ce840b76d3cdd61967bbc6561101cc901bf67def3d4b9e2f",
+  "importedAt": "2026-08-03T07:19:48.559Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Slacc-Inspired-design-analysis",
+    "description": "An inspired interpretation of Slacc's design language — a workplace messaging brand built on a deep aubergine primary, with cream-lavender hero gradients, blue inline links, and pill CTAs. The system pairs a proprietary humanist sans for display with a separate utility sans for body, and stages product UI mockups inside soft pastel-mesh hero composites that act as both decoration and feature explanation.",
+    "colors": {
+      "primary": "#4a154b",
+      "primary-deep": "#481a54",
+      "primary-press": "#611f69",
+      "primary-tint": "#592466",
+      "on-primary": "#ffffff",
+      "ink": "#1d1d1d",
+      "ink-mute": "#696969",
+      "link-blue": "#1264a3",
+      "link-hover": "#3860be",
+      "canvas": "#ffffff",
+      "canvas-cream": "#f4ede4",
+      "canvas-lavender": "#f9f0ff",
+      "surface-elev": "#ffffff",
+      "surface-aubergine": "#4a154b",
+      "hairline": "#e6e6e6",
+      "hairline-strong": "#000000",
+      "semantic-error": "#cc4117",
+      "semantic-success": "#007a5a",
+      "on-aubergine-mute": "#d9bdde",
+      "color-1": "#fff0e6",
+      "color-2": "#e9d8ff"
+    },
+    "fontFamilies": [
+      "Salesforce-Avant-Garde, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "Salesforce-Sans, system-ui, -apple-system, sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      14.4,
+      16,
+      18,
+      22,
+      24,
+      32,
+      50,
+      58,
+      64
+    ],
+    "fontWeights": [
+      400,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.12,
+      1.25,
+      1.33,
+      1.38,
+      1.4,
+      1.43,
+      1.5,
+      1.55,
+      1.56
+    ],
+    "radii": [
+      2,
+      4,
+      8,
+      12,
+      16,
+      48,
+      90
+    ],
+    "shadows": [
+      "| 1 | `box-shadow: rgba(0,0,0,0.1) 0 5px 20px 0` | Floating buttons on hero |",
+      "| 2 | `box-shadow: rgba(0,0,0,0.1) 0 0 32px 0` | Product UI mockup composites |",
+      "| 3 | `box-shadow: rgba(0,0,0,0.2) 0 1px 10px 0` | Toast / notification chrome |",
+      "| 4 | `box-shadow: rgb(97,31,105) 0 0 0 1px inset` | Aubergine inset border (button focus, special chrome) |",
+      "Pastel-Mesh Gradient Backdrop** — peach (`#fff0e6`-ish) + lavender (`#e9d8ff`) + dusty green stops blurred together behind hero bands. Implemented as a CSS radial-gradient stack, not a single image. Provides the brand's depth/luminosity wit"
+    ]
+  }
+}

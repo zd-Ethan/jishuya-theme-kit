@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-bmw",
+  "source": "inspired",
+  "sourceKey": "bmw",
+  "sourcePath": "design-md/bmw/DESIGN.md",
+  "sourceHash": "177c8ba82a48e831253c507bec0171026aa01123e5c91cd74248d8ffd8dee85a",
+  "importedAt": "2026-08-03T07:19:48.255Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "BMW-design-analysis",
+    "description": "BMW's corporate site — distinct from BMW M's motorsport-bombastic variant, this is a measured and settled corporate-automotive interface. On a light (cream-tinted white) canvas, BMW corporate blue (#1c69d4) carries every primary CTA; dark navy hero bands frame model photography. BMW Type Next Latin sets the entire hierarchy on two weights — heavy 700 display and Light 300 body. Configuration and reservation flows ride a card-based 4-up grid, where each card holds a model render, a name, and a \"Learn More\" link.",
+    "colors": {
+      "primary": "#1c69d4",
+      "primary-active": "#0653b6",
+      "primary-disabled": "#d6d6d6",
+      "ink": "#262626",
+      "body": "#3c3c3c",
+      "body-strong": "#1a1a1a",
+      "muted": "#6b6b6b",
+      "muted-soft": "#9a9a9a",
+      "hairline": "#e6e6e6",
+      "hairline-strong": "#cccccc",
+      "canvas": "#ffffff",
+      "surface-soft": "#f7f7f7",
+      "surface-card": "#fafafa",
+      "surface-strong": "#ebebeb",
+      "surface-dark": "#1a2129",
+      "surface-dark-elevated": "#262e38",
+      "on-primary": "#ffffff",
+      "on-dark": "#ffffff",
+      "on-dark-soft": "#bbbbbb",
+      "m-blue-light": "#0066b1",
+      "m-blue-dark": "#1c69d4",
+      "m-red": "#e22718",
+      "success": "#22c55e",
+      "warning": "#f59e0b",
+      "error": "#dc2626"
+    },
+    "fontFamilies": [
+      "'BMW Type Next Latin', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "'BMW Type Next Latin', sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      24,
+      32,
+      48,
+      64
+    ],
+    "fontWeights": [
+      300,
+      400,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.05,
+      1.1,
+      1.15,
+      1.25,
+      1.3,
+      1.4,
+      1.55
+    ],
+    "radii": [
+      0,
+      2,
+      4,
+      8,
+      12,
+      9999
+    ],
+    "shadows": []
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-dell-1996",
+  "source": "inspired",
+  "sourceKey": "dell-1996",
+  "sourcePath": "design-md/dell-1996/DESIGN.md",
+  "sourceHash": "3eb7839aa3de340cad5cff643e929aa08d2f7683a7613b07c001725067a583ca",
+  "importedAt": "2026-08-03T07:19:48.336Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "dell-1996",
+    "description": "Dell's December 1996 home page is a perfectly preserved fossil of catalog-era enterprise web design — the moment when a Fortune-100 brand decided the web was *important enough* to invest in, but two years before CSS would be widely adopted and three years before \"design system\" was a phrase anyone used. Every visual ch",
+    "colors": {
+      "primary": "#e91d2a",
+      "on-primary": "#ffffff",
+      "canvas": "#ffffff",
+      "surface": "#ffffff",
+      "ink": "#000000",
+      "frame-ink": "#000000",
+      "yellow-sticker": "#fcc20f",
+      "purple-stripe": "#6a26a4",
+      "link": "#0000ee",
+      "tint-olive": "#8e8a25",
+      "tint-sage": "#b3bd95",
+      "tint-salmon": "#d77a7a",
+      "tint-peach": "#e6915d",
+      "tint-lime": "#c0d4a7",
+      "tint-sky": "#9ab6c8",
+      "tint-steel": "#a5b8c0",
+      "tint-periwinkle": "#8c9ae0"
+    },
+    "fontFamilies": [
+      "Arial Black",
+      "Helvetica",
+      "Times New Roman"
+    ],
+    "fontSizes": [
+      11,
+      12,
+      14,
+      16,
+      24,
+      36
+    ],
+    "fontWeights": [
+      400,
+      700,
+      900
+    ],
+    "lineHeights": [
+      1,
+      1.05,
+      1.2,
+      1.35,
+      1.4
+    ],
+    "radii": [
+      0,
+      9999
+    ],
+    "shadows": [
+      "Product photos are bitmap GIFs with hand-applied bevel shadows — they were authored at fixed pixel widths (typically 80–120 px wide). The right-edge notch effect was achieved by table-cell negative spacing. Modern reproductions should keep "
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-pinterest",
+  "source": "inspired",
+  "sourceKey": "pinterest",
+  "sourcePath": "design-md/pinterest/DESIGN.md",
+  "sourceHash": "fe00554e380e6d004ed94e742c2ad79d7c9bf6c3920295eff6ce6c4cb8e6e132",
+  "importedAt": "2026-08-03T07:19:48.498Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "pinterest",
+    "description": "Pinterest's marketing system is built around a single instructional principle: get out of the photograph's way. The chrome is a quiet warm-cream neutral palette (`{colors.surface-soft}`, `{colors.surface-card}`, `{colors.canvas}`) carrying typography in Pinterest's proprietary Pin Sans face, with Pinterest Red (`{color",
+    "colors": {
+      "primary": "#e60023",
+      "on-primary": "#ffffff",
+      "primary-pressed": "#cc001f",
+      "ink": "#000000",
+      "ink-soft": "#211922",
+      "body": "#33332e",
+      "charcoal": "#262622",
+      "mute": "#62625b",
+      "ash": "#91918c",
+      "stone": "#c8c8c1",
+      "hairline": "#dadad3",
+      "hairline-soft": "#e5e5e0",
+      "on-secondary": "#000000",
+      "secondary-bg": "#e5e5e0",
+      "secondary-pressed": "#c8c8c1",
+      "canvas": "#ffffff",
+      "surface-soft": "#fbfbf9",
+      "surface-card": "#f6f6f3",
+      "surface-elevated": "#ffffff",
+      "on-dark": "#ffffff",
+      "surface-dark": "#262622",
+      "focus-outer": "#435ee5",
+      "focus-inner": "#ffffff",
+      "accent-pressed-blue": "#617bff",
+      "accent-purple": "#7e238b",
+      "accent-purple-deep": "#6845ab",
+      "success-deep": "#103c25",
+      "success-pale": "#c7f0da",
+      "error": "#9e0a0a",
+      "error-deep": "#cc001f"
+    },
+    "fontFamilies": [
+      "Pin Sans"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      22,
+      28,
+      44,
+      70
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.3,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      0,
+      8,
+      16,
+      32,
+      9999
+    ],
+    "shadows": []
+  }
+}

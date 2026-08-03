@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-ibm",
+  "source": "inspired",
+  "sourceKey": "ibm",
+  "sourcePath": "design-md/ibm/DESIGN.md",
+  "sourceHash": "435881f55ac62cd0adbf9b1f27e78da42d7e6d5b8a4e742626c19a50ff558e3b",
+  "importedAt": "2026-08-03T07:19:48.385Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "IBM-design-analysis",
+    "description": "An enterprise-marketing canvas faithful to Carbon Design System: white surfaces, charcoal type, IBM Blue (#0f62fe) as the single confident accent, and a deliberately flat-square aesthetic where corners stay at 0–4px. Type runs IBM Plex Sans at light weight 300 for display sizes (a brand signature) and 400/600 for body and emphasis. Cards live as thin-bordered tiles with no shadow; sections separate via subtle gray rows. The chrome is square, the typography is light, and the only color in the system is one assertive blue — the result reads as old-world enterprise gravitas reframed for the cloud era.",
+    "colors": {
+      "primary": "#0f62fe",
+      "on-primary": "#ffffff",
+      "ink": "#161616",
+      "ink-muted": "#525252",
+      "ink-subtle": "#8c8c8c",
+      "canvas": "#ffffff",
+      "surface-1": "#f4f4f4",
+      "surface-2": "#e0e0e0",
+      "inverse-canvas": "#161616",
+      "inverse-surface-1": "#262626",
+      "inverse-ink": "#ffffff",
+      "inverse-ink-muted": "#c6c6c6",
+      "hairline": "#e0e0e0",
+      "hairline-strong": "#161616",
+      "blue-60": "#0043ce",
+      "blue-80": "#002d9c",
+      "blue-hover": "#0050e6",
+      "semantic-success": "#24a148",
+      "semantic-warning": "#f1c21b",
+      "semantic-error": "#da1e28",
+      "semantic-info": "#0f62fe"
+    },
+    "fontFamilies": [
+      "IBM Plex Sans"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      32,
+      42,
+      60,
+      76
+    ],
+    "fontWeights": [
+      300,
+      400,
+      600
+    ],
+    "lineHeights": [
+      1.17,
+      1.2,
+      1.25,
+      1.29,
+      1.33,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      9999
+    ],
+    "shadows": [
+      "description: \"An enterprise-marketing canvas faithful to Carbon Design System: white surfaces, charcoal type, IBM Blue (#0f62fe) as the single confident accent, and a deliberately flat-square aesthetic where corners stay at 0–4px. Type runs"
+    ]
+  }
+}

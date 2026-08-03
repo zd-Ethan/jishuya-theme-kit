@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-posthog",
+  "source": "inspired",
+  "sourceKey": "posthog",
+  "sourcePath": "design-md/posthog/DESIGN.md",
+  "sourceHash": "bdca3f2977c0fe7120f17b0539dec6ce4e83617c823d9a0f7439acca1f0d312d",
+  "importedAt": "2026-08-03T07:19:48.510Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "posthog",
+    "description": "PostHog's marketing system is built on the visual contradiction at the heart of the brand: a serious open-source product analytics platform rendered as if it were a friendly engineering sketchbook. The chrome runs on a warm cream canvas (`{colors.canvas}` — `#eeefe9`) — not white — and every page is dotted with hand-dr",
+    "colors": {
+      "primary": "#f7a501",
+      "primary-pressed": "#dd9001",
+      "primary-active": "#b17816",
+      "on-primary": "#23251d",
+      "ink": "#23251d",
+      "body": "#4d4f46",
+      "charcoal": "#33342d",
+      "mute": "#6c6e63",
+      "ash": "#9b9c92",
+      "stone": "#b6b7af",
+      "hairline": "#bfc1b7",
+      "hairline-soft": "#dcdfd2",
+      "on-dark": "#ffffff",
+      "canvas": "#eeefe9",
+      "surface-soft": "#e5e7e0",
+      "surface-card": "#ffffff",
+      "surface-doc": "#fcfcfa",
+      "surface-dark": "#23251d",
+      "link-blue": "#1d4ed8",
+      "link-teal": "#1078a3",
+      "accent-blue": "#2c84e0",
+      "accent-blue-soft": "#dceaf6",
+      "accent-red": "#cd4239",
+      "accent-red-soft": "#f7d6d3",
+      "accent-green": "#2c8c66",
+      "accent-green-soft": "#d9eddf",
+      "accent-purple": "#7c44a6",
+      "accent-purple-soft": "#e7d8ee"
+    },
+    "fontFamilies": [
+      "IBM Plex Sans Variable",
+      "ui-monospace",
+      "Source Code Pro"
+    ],
+    "fontSizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      24,
+      36
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "lineHeights": [
+      1,
+      1.33,
+      1.4,
+      1.43,
+      1.5,
+      1.56,
+      1.71
+    ],
+    "radii": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      9999
+    ],
+    "shadows": []
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-ollama",
+  "source": "inspired",
+  "sourceKey": "ollama",
+  "sourcePath": "design-md/ollama/DESIGN.md",
+  "sourceHash": "a6f825214e49adbba75fa5be4d130a3c3662142958e7e3990037ece629ce5040",
+  "importedAt": "2026-08-03T07:19:48.488Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Ollama-design-analysis",
+    "description": "An almost defiantly minimal documentation-first system that treats the home page like a Markdown README — paper-white canvas, 36px center-aligned heading, a single black pill CTA, an inline terminal install snippet, and a hand-drawn llama mascot as the only ornamental element. No gradient, no hero photography, no marketing pyrotechnics. The chrome is a tiny utility palette of pure black, pure white, and three neutral grays; every interactive element is fully rounded into a pill (`{rounded.full}`); typography is SF Pro Rounded for headings paired with system sans for body and ui-monospace for code. Pricing tiers, FAQs, and \"your data stays yours\" guarantees all sit on the same flat canvas inside thin-border cards — the system is the documentation, and the documentation is the system.\n",
+    "colors": {
+      "primary": "#000000",
+      "on-primary": "#ffffff",
+      "ink": "#000000",
+      "ink-deep": "#090909",
+      "charcoal": "#525252",
+      "body": "#737373",
+      "mute": "#a3a3a3",
+      "canvas": "#ffffff",
+      "surface-soft": "#fafafa",
+      "surface-card": "#ffffff",
+      "hairline": "#e5e5e5",
+      "hairline-strong": "#d4d4d4",
+      "on-dark": "#ffffff",
+      "surface-dark": "#171717",
+      "link": "#000000",
+      "link-mute": "#737373",
+      "terminal-red": "#ff5f56",
+      "terminal-yellow": "#ffbd2e",
+      "terminal-green": "#27c93f"
+    },
+    "fontFamilies": [
+      "SF Pro Rounded",
+      "ui-sans-serif",
+      "ui-monospace"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      30,
+      36
+    ],
+    "fontWeights": [
+      400,
+      500,
+      600
+    ],
+    "lineHeights": [
+      1,
+      1.11,
+      1.2,
+      1.33,
+      1.4,
+      1.43,
+      1.5,
+      1.56
+    ],
+    "radii": [
+      0,
+      6,
+      8,
+      12,
+      9999
+    ],
+    "shadows": []
+  }
+}

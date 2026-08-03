@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-kraken",
+  "source": "inspired",
+  "sourceKey": "kraken",
+  "sourcePath": "design-md/kraken/DESIGN.md",
+  "sourceHash": "935b1c8cad0bebe2c357d0004cb58db7b25aad15e6e489cbeb65af8b4f65f1b4",
+  "importedAt": "2026-08-03T07:19:48.395Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Kraken",
+    "description": "Kraken's website is a clean, trustworthy crypto exchange that uses purple as its commanding brand color. The design operates on white backgrounds with Kraken Purple (`#7132f5`, `#5741d8`, `#5b1ecf`) creating a distinctive, professional crypto identity. The proprietary Kraken-Brand font handles display headings with bol",
+    "colors": {
+      "background": "#7132f5",
+      "text": "#ffffff",
+      "dark-variant": "#5741d8",
+      "secondary-text": "#9497a9",
+      "kraken-purple": "#7132f5",
+      "purple-dark": "#5741d8",
+      "purple-deep": "#5b1ecf",
+      "near-black": "#101114",
+      "cool-gray": "#686b82",
+      "silver-blue": "#9497a9",
+      "white": "#ffffff",
+      "border-gray": "#dedee5",
+      "green": "#149e61",
+      "green-dark": "#026b3f",
+      "color-1": "#484b5e"
+    },
+    "fontFamilies": [],
+    "fontSizes": [],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      3,
+      10,
+      12,
+      13
+    ],
+    "shadows": [
+      "Subtle shadows (`rgba(0,0,0,0.03) 0px 4px 24px`) — whisper-level",
+      "Shadow: `rgba(0,0,0,0.03) 0px 4px 24px`"
+    ]
+  }
+}

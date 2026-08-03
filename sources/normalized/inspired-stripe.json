@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-stripe",
+  "source": "inspired",
+  "sourceKey": "stripe",
+  "sourcePath": "design-md/stripe/DESIGN.md",
+  "sourceHash": "bfa168997e37c23571aeaeb8ace2deb4ff19c5d84c6b28897d0d976292556039",
+  "importedAt": "2026-08-03T07:19:48.570Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Stripi-Inspired-design-analysis",
+    "description": "An inspired interpretation of Stripi's design language — a financial-infrastructure brand built on a deep navy ink, an electric indigo primary, and a recurring atmospheric gradient mesh that occupies the upper third of nearly every marketing page. The system pairs the proprietary Sohne family at thin (300) weights with negative letter-spacing for editorial-density display headlines, and uses tabular-figure body type where money and numerics matter. Buttons are tight-radius pills, cards live on near-white surfaces, and the dashboard track flips polarity to a familiar dark-app shell.",
+    "colors": {
+      "primary": "#533afd",
+      "primary-deep": "#4434d4",
+      "primary-press": "#2e2b8c",
+      "primary-soft": "#665efd",
+      "primary-bg-subdued-hover": "#b9b9f9",
+      "brand-dark-900": "#1c1e54",
+      "ink": "#0d253d",
+      "ink-secondary": "#273951",
+      "ink-mute": "#64748d",
+      "ink-mute-2": "#61718a",
+      "on-primary": "#ffffff",
+      "canvas": "#ffffff",
+      "canvas-soft": "#f6f9fc",
+      "canvas-cream": "#f5e9d4",
+      "hairline": "#e3e8ee",
+      "hairline-input": "#a8c3de",
+      "ruby": "#ea2261",
+      "magenta": "#f96bee",
+      "lemon": "#9b6829",
+      "shadow-blue": "#003770"
+    },
+    "fontFamilies": [
+      "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
+    ],
+    "fontSizes": [
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      26,
+      32,
+      48,
+      56
+    ],
+    "fontWeights": [
+      300,
+      400
+    ],
+    "lineHeights": [
+      1,
+      1.03,
+      1.1,
+      1.12,
+      1.15,
+      1.4
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      9999
+    ],
+    "shadows": [
+      "shadow-blue: \"#003770\"",
+      "| 1 | `box-shadow: rgba(0,55,112,0.08) 0 1px 3px` | Card lift on white |",
+      "| 2 | `box-shadow: rgba(0,55,112,0.08) 0 8px 24px, rgba(0,55,112,0.04) 0 2px 6px` | Floating panels, dashboard mockup chrome |"
+    ]
+  }
+}

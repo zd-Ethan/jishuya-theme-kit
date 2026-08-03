@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-starbucks",
+  "source": "inspired",
+  "sourceKey": "starbucks",
+  "sourcePath": "design-md/starbucks/DESIGN.md",
+  "sourceHash": "945ec3083aec2c710c70d5c8b3db68b0ceb6dc4e5e80887a70de25e697b45280",
+  "importedAt": "2026-08-03T07:19:48.568Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Starbucks",
+    "description": "Starbucks' design system is a **warm, confident retail flagship** wearing the green of their storefront apron across every surface. The canvas alternates between a neutral-warm cream (`#f2f0eb`) and a ceramic off-white (`#edebe9`) — colors that reference actual store materials: the paper napkins, the café walls, the wo",
+    "colors": {
+      "background": "#00754a",
+      "text": "#ffffff",
+      "icon": "#ffffff",
+      "starbucks-green": "#006241",
+      "green-accent": "#00754a",
+      "house-green": "#1e3932",
+      "green-uplift": "#2b5148",
+      "green-light": "#d4e9e2",
+      "gold": "#cba258",
+      "gold-light": "#dfc49d",
+      "gold-lightest": "#faf6ee",
+      "white": "#ffffff",
+      "neutral-cool": "#f9f9f9",
+      "neutral-warm": "#f2f0eb",
+      "ceramic": "#edebe9",
+      "black": "#000000",
+      "rewards-green": "#33433d",
+      "red": "#c82014",
+      "yellow": "#fbbc05",
+      "color-1": "#d6dbde",
+      "color-2": "#e7e7e7"
+    },
+    "fontFamilies": [],
+    "fontSizes": [],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      4,
+      7,
+      12,
+      14,
+      50
+    ],
+    "shadows": [
+      "The surfaces breathe through rounded geometry. Every button is a 50px full-pill. Cards take a 12px rounded-rectangle. The \"Frap\" floating CTA — a 56px circular order button in Green Accent (`#00754A`) — is the product's signature depth move",
+      "Shadow stack: base `0 0 6px rgba(0,0,0,0.24)` + ambient `0 8px 12px rgba(0,0,0,0.14)`",
+      "Active state: ambient shadow fades to `0 8px 12px rgba(0,0,0,0)`",
+      "Shadow: `0px 0px .5px 0px rgba(0,0,0,0.14), 0px 1px 1px 0px rgba(0,0,0,0.24)` (`--cardBoxShadow`)",
+      "Shadow stack: `0 1px 3px rgba(0,0,0,0.1), 0 2px 2px rgba(0,0,0,0.06), 0 0 2px rgba(0,0,0,0.07)` — three-layer soft lift",
+      "| Card | `0 0 0.5px rgba(0,0,0,0.14), 0 1px 1px rgba(0,0,0,0.24)` | Default content cards — a whisper-soft dual-shadow |",
+      "| Starbucks Card (SVC) | `drop-shadow(0 4px 1px rgba(0,0,0,0.11)) drop-shadow(0 0 2px rgba(0,0,0,0.24))` | Stacked SVG drop shadows for Starbucks Card visuals |",
+      "2. \"Design a content card with White (`#ffffff`) background at `12px` border-radius, layered shadow `0 0 0.5px rgba(0,0,0,0.14), 0 1px 1px rgba(0,0,0,0.24)`. Pad contents `16–24px` (`--space-3` to `--space-4`). Place on a Neutral Warm (`#f2",
+      "3. \"Build the Frap floating circular order button — `56px` diameter, Green Accent (`#00754A`) fill, white shopping-bag icon centered. Layered shadow: `0 0 6px rgba(0,0,0,0.24)` + `0 8px 12px rgba(0,0,0,0.14)`. Fixed position bottom-right wi"
+    ]
+  }
+}

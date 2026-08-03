@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-spacex",
+  "source": "inspired",
+  "sourceKey": "spacex",
+  "sourcePath": "design-md/spacex/DESIGN.md",
+  "sourceHash": "130cad7b7c858137e4bbcf3d0649cb06bbddfd954a9ad647eda67ab547a732fa",
+  "importedAt": "2026-08-03T07:19:48.564Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Spacex-Inspired-design-analysis",
+    "description": "An inspired interpretation of Spasex's design language — a mission-oriented aerospace brand built on pure black canvas, full-bleed photographic and video heroes of rockets and Mars landscapes, and uppercase D-DIN display type set in tight vertical leading. UI chrome is intentionally minimal a single ghost outlined pill button per band, all-caps eyebrow microtext, and a fixed top nav over photography. The system is unapologetically austere — black, white, and the imagery itself.",
+    "colors": {
+      "primary": "#000000",
+      "ink": "#000000",
+      "on-primary": "#ffffff",
+      "on-primary-mute": "#f0f0fa",
+      "canvas-night": "#000000",
+      "canvas-night-soft": "#0a0a0a",
+      "canvas-light": "#ffffff",
+      "canvas-cool": "#f0f0fa",
+      "hairline-on-dark": "#3a3a3f",
+      "hairline-on-light": "#e0e0e8",
+      "link-on-dark": "#ffffff",
+      "link-blue-fallback": "#0000ee",
+      "ink-mute": "#5a5a5f"
+    },
+    "fontFamilies": [
+      "D-DIN-Bold, Arial Narrow, Arial, Verdana, sans-serif",
+      "D-DIN, Arial, Verdana, sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      13.008,
+      16,
+      48,
+      60,
+      80
+    ],
+    "fontWeights": [
+      400,
+      700
+    ],
+    "lineHeights": [
+      0.94,
+      0.95,
+      1.2,
+      1.25,
+      1.5,
+      1.7,
+      2
+    ],
+    "radii": [
+      4,
+      8,
+      16,
+      32,
+      9999
+    ],
+    "shadows": []
+  }
+}

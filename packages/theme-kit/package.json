@@ -1,0 +1,46 @@
+{
+  "name": "@jishuya/theme-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reusable theme recipes and adapters for Arco, Naive UI and VXETable.",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./arco": {
+      "types": "./dist/arco.d.ts",
+      "import": "./dist/arco.js"
+    },
+    "./naive": {
+      "types": "./dist/naive.d.ts",
+      "import": "./dist/naive.js"
+    },
+    "./vxe": {
+      "types": "./dist/vxe.d.ts",
+      "import": "./dist/vxe.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "type-check": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@arco-design/web-vue": "^2.58.0",
+    "naive-ui": "^2.44.0",
+    "vue": ">=3.5.0 <4",
+    "vxe-pc-ui": ">=4.13.0 <5",
+    "vxe-table": ">=4.18.0 <5"
+  },
+  "peerDependenciesMeta": {
+    "@arco-design/web-vue": { "optional": true },
+    "naive-ui": { "optional": true },
+    "vxe-pc-ui": { "optional": true },
+    "vxe-table": { "optional": true }
+  }
+}

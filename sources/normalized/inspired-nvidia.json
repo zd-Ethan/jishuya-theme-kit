@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-nvidia",
+  "source": "inspired",
+  "sourceKey": "nvidia",
+  "sourcePath": "design-md/nvidia/DESIGN.md",
+  "sourceHash": "019a8832676046d51c5700e576f3eaaff8f1c540f47c9acf19e2e28143bd843d",
+  "importedAt": "2026-08-03T07:19:48.481Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "NVIDIA-design-analysis",
+    "description": "An engineering-grade marketing system organized around two surface modes — a deep black canvas for hero and footer chapters and a flat paper-white canvas for body content — connected by a single, almost violently saturated NVIDIA Green accent that carries every CTA, every active tab, and the small decorative corner squares that mark out cards. The system is unapologetically angular: 2px radius across every surface, tight bold sans-serif typography in NVIDIA's proprietary EMEA cut, and a hairline gray rule that separates dense multi-column technical content. There is no decorative gradient, no atmospheric mesh, no soft drop shadow — just black, white, gray, and green stacked into a structured editorial grid that scales from product cards to massive industry landing pages without bending its rules.\n",
+    "colors": {
+      "primary": "#76b900",
+      "on-primary": "#000000",
+      "primary-dark": "#5a8d00",
+      "ink": "#000000",
+      "canvas": "#ffffff",
+      "surface-dark": "#000000",
+      "surface-soft": "#f7f7f7",
+      "surface-elevated": "#1a1a1a",
+      "hairline": "#cccccc",
+      "hairline-strong": "#5e5e5e",
+      "body": "#1a1a1a",
+      "mute": "#757575",
+      "stone": "#898989",
+      "ash": "#a7a7a7",
+      "on-dark": "#ffffff",
+      "link-blue": "#0046a4",
+      "blue-700": "#0046a4",
+      "error": "#e52020",
+      "error-deep": "#650b0b",
+      "warning": "#df6500",
+      "warning-bright": "#ef9100",
+      "success-deep": "#3f8500",
+      "accent-yellow-pale": "#feeeb2",
+      "accent-purple": "#952fc6",
+      "accent-purple-deep": "#4d1368",
+      "accent-purple-pale": "#f9d4ff",
+      "accent-green-pale": "#bff230"
+    },
+    "fontFamilies": [
+      "NVIDIA-EMEA"
+    ],
+    "fontSizes": [
+      10,
+      11,
+      12,
+      14,
+      14.4,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      36,
+      48
+    ],
+    "fontWeights": [
+      400,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.25,
+      1.4,
+      1.43,
+      1.47,
+      1.5,
+      1.67,
+      1.75
+    ],
+    "radii": [
+      0,
+      1,
+      2,
+      9999
+    ],
+    "shadows": [
+      "| 3 — Soft shadow | `0 0 5px 0 rgba(0,0,0,0.3)` | Sticky nav bottom edge when scrolled, sticky CTA bar — used very sparingly |"
+    ]
+  }
+}

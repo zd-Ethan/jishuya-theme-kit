@@ -1,0 +1,206 @@
+import type { GlobalThemeOverrides } from 'naive-ui';
+
+import { chooseReadableColor, withAlpha } from '../color';
+import type { ThemeRecipe } from '../types';
+
+export interface NaiveTokenReport {
+  appearance: ThemeRecipe['appearance'];
+  commonTokenCount: number;
+  componentTokenCount: number;
+  components: string[];
+  overrides: GlobalThemeOverrides;
+}
+
+/** 将 Theme Recipe 映射为 Naive UI GlobalThemeOverrides。 */
+export function createNaiveThemeOverrides(theme: ThemeRecipe): GlobalThemeOverrides {
+  const { colors, components, density, elevation, shape, typography } = theme;
+  const border = `${shape.borderWidth}px solid ${colors.border}`;
+  const borderHover = `${shape.borderWidth}px solid ${colors.borderStrong}`;
+  const borderFocus = `${shape.borderWidth}px solid ${colors.focus}`;
+  const segmentTextColor = chooseReadableColor(colors.surfaceMuted, colors.textSecondary, [
+    colors.textPrimary,
+  ]);
+  const segmentActiveTextColor = chooseReadableColor(colors.surface, colors.textPrimary, [
+    colors.textSecondary,
+    colors.primary,
+  ]);
+
+  return {
+    common: {
+      fontFamily: typography.fontFamily,
+      fontFamilyMono: typography.monoFontFamily,
+      fontWeight: `${typography.regularWeight}`,
+      fontWeightStrong: `${typography.strongWeight}`,
+      fontSize: `${typography.baseFontSize}px`,
+      lineHeight: `${typography.lineHeight}`,
+      borderRadius: `${shape.radiusMedium}px`,
+      borderRadiusSmall: `${shape.radiusSmall}px`,
+      heightMini: `${density.controlHeightMini}px`,
+      heightTiny: `${density.controlHeightMini}px`,
+      heightSmall: `${density.controlHeightSmall}px`,
+      heightMedium: `${density.controlHeightMedium}px`,
+      heightLarge: `${density.controlHeightLarge}px`,
+      heightHuge: `${Math.min(44, density.controlHeightLarge + 4)}px`,
+      baseColor: theme.appearance === 'dark' ? '#000000' : '#ffffff',
+      textColorBase: theme.appearance === 'dark' ? '#ffffff' : '#000000',
+      primaryColor: colors.primary,
+      primaryColorHover: colors.primaryHover,
+      primaryColorPressed: colors.primaryPressed,
+      primaryColorSuppl: colors.primaryHover,
+      infoColor: colors.info,
+      infoColorHover: colors.info,
+      infoColorPressed: colors.info,
+      infoColorSuppl: colors.info,
+      successColor: colors.success,
+      successColorHover: colors.success,
+      successColorPressed: colors.success,
+      successColorSuppl: colors.success,
+      warningColor: colors.warning,
+      warningColorHover: colors.warning,
+      warningColorPressed: colors.warning,
+      warningColorSuppl: colors.warning,
+      errorColor: colors.error,
+      errorColorHover: colors.error,
+      errorColorPressed: colors.error,
+      errorColorSuppl: colors.error,
+      textColor1: colors.textPrimary,
+      textColor2: colors.textSecondary,
+      textColor3: colors.textMuted,
+      textColorDisabled: withAlpha(colors.textMuted, 0.68),
+      placeholderColor: colors.textMuted,
+      placeholderColorDisabled: withAlpha(colors.textMuted, 0.62),
+      iconColor: colors.textMuted,
+      iconColorHover: colors.textSecondary,
+      iconColorPressed: colors.textPrimary,
+      iconColorDisabled: withAlpha(colors.textMuted, 0.62),
+      dividerColor: colors.border,
+      borderColor: colors.borderStrong,
+      popoverColor: colors.surfaceRaised,
+      tableColor: colors.surface,
+      cardColor: colors.surface,
+      modalColor: colors.surfaceRaised,
+      bodyColor: colors.canvas,
+      tagColor: colors.surfaceMuted,
+      avatarColor: colors.surfaceMuted,
+      invertedColor: theme.appearance === 'dark' ? '#000000' : colors.textPrimary,
+      inputColor: colors.surface,
+      codeColor: colors.surfaceMuted,
+      tabColor: colors.surfaceMuted,
+      actionColor: colors.surfaceMuted,
+      tableHeaderColor: colors.surfaceMuted,
+      hoverColor: withAlpha(colors.textPrimary, theme.appearance === 'dark' ? 0.08 : 0.05),
+      tableColorHover: withAlpha(colors.primary, theme.appearance === 'dark' ? 0.14 : 0.06),
+      tableColorStriped: withAlpha(colors.textPrimary, theme.appearance === 'dark' ? 0.04 : 0.025),
+      pressedColor: withAlpha(colors.textPrimary, theme.appearance === 'dark' ? 0.12 : 0.08),
+      inputColorDisabled: colors.surfaceMuted,
+      buttonColor2: colors.surfaceMuted,
+      buttonColor2Hover: withAlpha(colors.textPrimary, theme.appearance === 'dark' ? 0.12 : 0.08),
+      buttonColor2Pressed: withAlpha(colors.textPrimary, theme.appearance === 'dark' ? 0.16 : 0.12),
+      boxShadow1: elevation.low,
+      boxShadow2: elevation.medium,
+      boxShadow3: elevation.high,
+    },
+    Button: {
+      borderRadiusTiny: `${components.buttonRadius}px`,
+      borderRadiusSmall: `${components.buttonRadius}px`,
+      borderRadiusMedium: `${components.buttonRadius}px`,
+      borderRadiusLarge: `${components.buttonRadius}px`,
+      heightTiny: `${density.controlHeightMini}px`,
+      heightSmall: `${density.controlHeightSmall}px`,
+      heightMedium: `${density.controlHeightMedium}px`,
+      heightLarge: `${density.controlHeightLarge}px`,
+      colorPrimary: colors.primary,
+      colorHoverPrimary: colors.primaryHover,
+      colorPressedPrimary: colors.primaryPressed,
+      colorFocusPrimary: colors.primaryHover,
+      textColorPrimary: colors.onPrimary,
+      textColorHoverPrimary: colors.onPrimary,
+      textColorPressedPrimary: colors.onPrimary,
+      textColorFocusPrimary: colors.onPrimary,
+      fontWeight: `${typography.strongWeight}`,
+      fontWeightStrong: `${typography.strongWeight}`,
+    },
+    Input: {
+      borderRadius: `${components.inputRadius}px`,
+      heightTiny: `${density.controlHeightMini}px`,
+      heightSmall: `${density.controlHeightSmall}px`,
+      heightMedium: `${density.controlHeightMedium}px`,
+      heightLarge: `${density.controlHeightLarge}px`,
+      color: colors.surface,
+      colorFocus: colors.surface,
+      colorDisabled: colors.surfaceMuted,
+      border,
+      borderHover,
+      borderFocus,
+      boxShadowFocus: `0 0 0 2px ${withAlpha(colors.focus, 0.22)}`,
+      textColor: colors.textPrimary,
+      placeholderColor: colors.textMuted,
+    },
+    Card: {
+      color: colors.surface,
+      colorModal: colors.surfaceRaised,
+      colorPopover: colors.surfaceRaised,
+      textColor: colors.textPrimary,
+      titleTextColor: colors.textPrimary,
+      borderColor: colors.border,
+      actionColor: colors.surfaceMuted,
+      borderRadius: `${components.cardRadius}px`,
+      boxShadow: elevation.low,
+    },
+    Popover: {
+      color: colors.surfaceRaised,
+      textColor: colors.textPrimary,
+      dividerColor: colors.border,
+      borderRadius: `${components.popupRadius}px`,
+      boxShadow: elevation.medium,
+    },
+    Menu: {
+      color: colors.surface,
+      borderRadius: `${components.popupRadius}px`,
+      itemColorHover: colors.surfaceMuted,
+      itemColorActive: colors.primarySoft,
+      itemColorActiveHover: colors.primarySoft,
+      itemTextColor: colors.textSecondary,
+      itemTextColorHover: colors.textPrimary,
+      itemTextColorActive: colors.primary,
+      itemTextColorActiveHover: colors.primary,
+      itemIconColor: colors.textMuted,
+      itemIconColorHover: colors.textPrimary,
+      itemIconColorActive: colors.primary,
+      dividerColor: colors.border,
+    },
+    Tabs: {
+      colorSegment: colors.surfaceMuted,
+      tabColor: colors.surface,
+      tabColorSegment: colors.surface,
+      tabBorderColor: colors.border,
+      tabBorderRadius: `${components.buttonRadius}px`,
+      tabTextColorSegment: segmentTextColor,
+      tabTextColorHoverSegment: segmentTextColor,
+      tabTextColorActiveSegment: segmentActiveTextColor,
+      tabTextColorDisabledSegment: segmentTextColor,
+      tabTextColorLine: colors.textSecondary,
+      tabTextColorHoverLine: colors.textPrimary,
+      tabTextColorActiveLine: colors.primary,
+      barColor: colors.primary,
+      paneTextColor: colors.textPrimary,
+    },
+  };
+}
+
+/** 生成 Naive UI 覆盖范围审计报告。 */
+export function createNaiveTokenReport(theme: ThemeRecipe): NaiveTokenReport {
+  const overrides = createNaiveThemeOverrides(theme);
+  const components = Object.keys(overrides).filter((name) => name !== 'common');
+  const componentTokenCount = components.reduce(
+    (count, name) => count + Object.keys(overrides[name as keyof GlobalThemeOverrides] ?? {}).length,
+    0,
+  );
+  return {
+    appearance: theme.appearance,
+    commonTokenCount: Object.keys(overrides.common ?? {}).length,
+    componentTokenCount,
+    components,
+    overrides,
+  };
+}

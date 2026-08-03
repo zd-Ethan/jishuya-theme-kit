@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-opencode-ai",
+  "source": "inspired",
+  "sourceKey": "opencode.ai",
+  "sourcePath": "design-md/opencode.ai/DESIGN.md",
+  "sourceHash": "faaec3b3467aa495987d426ca5492cc06d56b27a4a5c79304732e9e018f57eec",
+  "importedAt": "2026-08-03T07:19:48.493Z",
+  "sourceFacts": {
+    "sourceFormat": "invalid-yaml-frontmatter",
+    "name": "opencode.ai",
+    "description": "OpenCode's marketing site is rendered entirely in Berkeley Mono — every word on the page, from the 38px hero headline down to the 14px footer fine print, sits in the same monospaced face. The visual identity comes from that single typographic decision: the page reads like a manpage or a static-site README, complete wit",
+    "colors": {
+      "primary": "#201d1d",
+      "on-primary": "#fdfcfc",
+      "ink": "#201d1d",
+      "ink-deep": "#0f0000",
+      "charcoal": "#302c2c",
+      "body": "#424245",
+      "mute": "#646262",
+      "stone": "#6e6e73",
+      "ash": "#9a9898",
+      "canvas": "#fdfcfc",
+      "surface-soft": "#f8f7f7",
+      "surface-card": "#f1eeee",
+      "surface-dark": "#201d1d",
+      "surface-dark-elevated": "#302c2c",
+      "hairline-strong": "#646262",
+      "on-dark": "#fdfcfc",
+      "on-dark-mute": "#9a9898",
+      "accent": "#007aff",
+      "accent-hover": "#0056b3",
+      "accent-active": "#004085",
+      "warning": "#ff9f0a",
+      "warning-hover": "#cc7f08",
+      "warning-active": "#995f06",
+      "danger": "#ff3b30",
+      "danger-hover": "#d70015",
+      "danger-active": "#a50011",
+      "success": "#30d158"
+    },
+    "fontFamilies": [
+      "Berkeley Mono"
+    ],
+    "fontSizes": [
+      14,
+      16,
+      38
+    ],
+    "fontWeights": [
+      400,
+      500,
+      700
+    ],
+    "lineHeights": [
+      1,
+      1.5,
+      2
+    ],
+    "radii": [
+      0,
+      4,
+      9999
+    ],
+    "shadows": [
+      "A terminal-native marketing system rendered entirely in Berkeley Mono — every word on the page, from the hero headline down to the footer fine print, is monospaced. The page itself reads like a manpage or a static-site README: warm cream ca"
+    ]
+  }
+}

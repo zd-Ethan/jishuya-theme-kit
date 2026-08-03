@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-lamborghini",
+  "source": "inspired",
+  "sourceKey": "lamborghini",
+  "sourcePath": "design-md/lamborghini/DESIGN.md",
+  "sourceHash": "48ade727a4ffb3d4edf279441426ffc300f47390dcd35ed09be46bc24400d4ad",
+  "importedAt": "2026-08-03T07:19:48.396Z",
+  "sourceFacts": {
+    "sourceFormat": "markdown-sections",
+    "name": "Lamborghini",
+    "description": "Lamborghini's website is a cathedral of darkness — a digital stage where jet-black surfaces stretch infinitely and every element emerges from the void like a machine under a spotlight. The page is almost entirely black. Not dark gray, not near-black — true, uncompromising black (`#000000`) that saturates the viewport a",
+    "colors": {
+      "background": "#202020",
+      "lamborghini-gold": "#ffc000",
+      "pure-white": "#ffffff",
+      "dark-gold": "#917300",
+      "gold-text": "#ffce3e",
+      "cyan-pulse": "#29abe2",
+      "link-blue": "#3860be",
+      "absolute-black": "#000000",
+      "charcoal": "#202020",
+      "dark-iron": "#181818",
+      "near-white": "#f8f8f8",
+      "mist": "#e6e6e6",
+      "smoke": "#f5f5f5",
+      "graphite": "#494949",
+      "ash": "#7d7d7d",
+      "steel": "#969696",
+      "slate": "#666666",
+      "iron": "#555555",
+      "shadow": "#313131",
+      "teal-action": "#1eaedb",
+      "color-1": "#dddddd"
+    },
+    "fontFamilies": [],
+    "fontSizes": [
+      10,
+      16
+    ],
+    "fontWeights": [],
+    "lineHeights": [],
+    "radii": [
+      0,
+      2,
+      20,
+      24
+    ],
+    "shadows": [
+      "Shadow** (`#313131`): Very dark gray for text on dark surfaces where white is too strong",
+      "Lamborghini achieves depth through surface color layering rather than shadows. On a black canvas, traditional drop shadows are invisible — instead, the system creates elevation by shifting from absolute black to progressively lighter dark g",
+      "\"Design a section divider using a 1px solid bottom border in #202020 on a black canvas — the elevation difference is purely through surface color shift, not shadow\""
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "id": "inspired-superhuman",
+  "source": "inspired",
+  "sourceKey": "superhuman",
+  "sourcePath": "design-md/superhuman/DESIGN.md",
+  "sourceHash": "89f4ce01718f7b4f674b1cb6f57352a74455479889b67647be2ff2c473fa1805",
+  "importedAt": "2026-08-03T07:19:48.580Z",
+  "sourceFacts": {
+    "sourceFormat": "yaml-frontmatter",
+    "name": "Superhumon-Inspired-design-analysis",
+    "description": "An inspired interpretation of Superhumon's design language — a fast-email productivity brand split between an editorial dark hero (deep indigo navy with violet-sky atmospheric backdrop and a portrait subject) and a quiet white content body with off-warm-grey ink. The system uses a single proprietary variable display sans, heavy weight 460–540 with tight tracking, and a deep-teal closing CTA band that breaks the indigo/white rhythm with a warm dark interlude. Buttons are tight rounded rectangles, pricing is sober and dense, and the brand reads more like a high-end newsletter than a SaaS app.",
+    "colors": {
+      "primary": "#1b1938",
+      "primary-deep": "#0e0c1f",
+      "on-primary": "#ffffff",
+      "ink": "#292827",
+      "ink-mute": "#73706d",
+      "ink-faint": "#9a9794",
+      "canvas": "#ffffff",
+      "canvas-soft": "#fafaf8",
+      "surface-violet-soft": "#c9b4fa",
+      "surface-teal-deep": "#0e3030",
+      "surface-teal-mid": "#155555",
+      "hairline": "#e8e4dd",
+      "hairline-dark": "#3f3a52",
+      "on-dark-mute": "#bcbac9",
+      "on-dark-faint": "#5a5772"
+    },
+    "fontFamilies": [
+      "'Super Sans VF', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    ],
+    "fontSizes": [
+      12,
+      14,
+      16,
+      18,
+      18.72,
+      20,
+      22,
+      28,
+      48,
+      64
+    ],
+    "fontWeights": [
+      460,
+      540,
+      600,
+      700
+    ],
+    "lineHeights": [
+      0.96,
+      1,
+      1.1,
+      1.14,
+      1.2,
+      1.4,
+      1.5
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      9999
+    ],
+    "shadows": [
+      "| 1 | `box-shadow: 0 1px 3px rgba(0,0,0,0.08)` | Subtle card lift |",
+      "| 2 | `box-shadow: 0 8px 24px rgba(0,0,0,0.12)` | Floating panels, modals |"
+    ]
+  }
+}

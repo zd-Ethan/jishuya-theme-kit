@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/generated-themes/
+generated/release/
+.theme-cache/
+*.tsbuildinfo
+.codegraph/
+.impeccable/
+*.log
+.DS_Store
