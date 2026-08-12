@@ -1,7 +1,10 @@
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { createArcoLessVariables } from '../packages/theme-kit/src/adapters/arco';
+import {
+  createArcoComponentCss,
+  createArcoLessVariables,
+} from '../packages/theme-kit/src/adapters/arco';
 import { contrastRatio } from '../packages/theme-kit/src/color';
 import { createNaiveThemeOverrides } from '../packages/theme-kit/src/adapters/naive';
 import {
@@ -215,6 +218,11 @@ async function validateArtifacts(): Promise<void> {
     }
     const vxeCss = await readFile(path.join(outputRoot, theme.id, manifest.assets.vxe), 'utf8');
     assert(!/--vxe-[^:]*?(radius|height|width|size|padding|margin|shadow)/.test(vxeCss), `${theme.id}: VXE 产物包含结构变量。`);
+    const arcoCss = await readFile(path.join(outputRoot, theme.id, manifest.assets.arco), 'utf8');
+    assert(
+      arcoCss.endsWith(createArcoComponentCss(theme)),
+      `${theme.id}: Arco 多行输入框圆角覆盖缺失。`,
+    );
   }
 }
 

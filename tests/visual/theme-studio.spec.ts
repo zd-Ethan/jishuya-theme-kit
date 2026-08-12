@@ -59,3 +59,18 @@ test('关键浮层和表格交互保留在主题预览中', async ({ page }) => 
   await expect(vxeSection.locator('.vxe-body--row')).toHaveCount(6);
   await expect(vxeSection.getByText('已通过').first()).toBeVisible();
 });
+
+test('胶囊输入框不会影响多行输入框圆角', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openThemePreview(page, 'inspired-apple');
+
+  const inputRadius = await page.locator('.arco-input-wrapper').first().evaluate((element) =>
+    getComputedStyle(element).borderRadius,
+  );
+  const textareaRadius = await page.getByTestId('arco-textarea').evaluate((element) =>
+    getComputedStyle(element).borderRadius,
+  );
+
+  expect(inputRadius).toBe('9999px');
+  expect(textareaRadius).toBe('8px');
+});

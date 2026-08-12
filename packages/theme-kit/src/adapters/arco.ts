@@ -3,6 +3,11 @@ import type { ThemeRecipe } from '../types';
 
 export type ArcoLessVariables = Record<string, string>;
 
+/** 生成无法通过 Arco Less 变量独立表达的组件样式。 */
+export function createArcoComponentCss(theme: ThemeRecipe): string {
+  return `.arco-textarea-wrapper { border-radius: ${theme.shape.radiusMedium}px; }\n`;
+}
+
 function addScale(
   variables: ArcoLessVariables,
   name: 'primary' | 'link' | 'success' | 'warning' | 'danger',

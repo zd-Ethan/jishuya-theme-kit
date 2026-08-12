@@ -5,7 +5,11 @@ import { performance } from 'node:perf_hooks';
 
 import less from 'less';
 
-import { createArcoLessVariables, createArcoVariablesLess } from '../packages/theme-kit/src/adapters/arco';
+import {
+  createArcoComponentCss,
+  createArcoLessVariables,
+  createArcoVariablesLess,
+} from '../packages/theme-kit/src/adapters/arco';
 import { createNaiveThemeOverrides, createNaiveTokenReport } from '../packages/theme-kit/src/adapters/naive';
 import { createSemanticCss } from '../packages/theme-kit/src/adapters/semantic';
 import { createVxeColorsCss } from '../packages/theme-kit/src/adapters/vxe';
@@ -79,7 +83,7 @@ async function compileArcoCss(theme: ThemeRecipe): Promise<string> {
     paths: [path.join(WORKSPACE_ROOT, 'node_modules'), ARCO_ROOT],
     modifyVars: createArcoLessVariables(theme),
   });
-  return result.css;
+  return `${result.css}\n${createArcoComponentCss(theme)}`;
 }
 
 function collectChangedKeys(

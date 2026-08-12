@@ -1,6 +1,6 @@
 {
   "name": "@jishuya-ui/theme-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Reusable theme recipes and adapters for Arco, Naive UI and VXETable.",
   "repository": {

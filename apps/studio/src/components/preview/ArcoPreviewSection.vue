@@ -130,6 +130,11 @@ function showMessage(): void {
           data-surface-contrast-check
         />
         <a-input-password default-value="theme-preview" allow-clear data-surface-contrast-check />
+        <a-textarea
+          model-value="Theme Recipe"
+          data-testid="arco-textarea"
+          data-surface-contrast-check
+        />
       </div>
       <div class="choice-grid sample-secondary-row">
         <a-checkbox v-model="checkboxValue">

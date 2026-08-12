@@ -16,7 +16,7 @@ export interface ThemeRuntimeOptions {
 }
 
 interface LoadedThemeAssets {
-  links: HTMLLinkElement[];
+  styles: HTMLStyleElement[];
   manifest: ThemeAssetManifest;
   naive: NaiveThemeModule;
 }
@@ -48,20 +48,20 @@ export class ThemeRuntime {
     const assets = await this.loadAssets(themeId);
 
     if (currentRequestId !== this.requestId) {
-      this.removeLinks(assets.links);
+      this.removeStyles(assets.styles);
       throw new Error(`主题 ${themeId} 的加载请求已被更新请求替代。`);
     }
 
     await this.onNaiveThemeChange?.(assets.naive.default, assets.naive.appearance);
     const previousAssets = this.activeAssets;
     this.commitAttributes(assets.manifest);
-    assets.links.forEach((link) => {
-      link.media = 'all';
+    assets.styles.forEach((style) => {
+      style.media = 'all';
     });
     this.activeAssets = assets;
 
     this.document.defaultView?.requestAnimationFrame(() => {
-      if (previousAssets) this.removeLinks(previousAssets.links);
+      if (previousAssets) this.removeStyles(previousAssets.styles);
     });
 
     if (this.storageKey) {
@@ -79,7 +79,7 @@ export class ThemeRuntime {
   /** 卸载已提交资源并取消未完成请求，供宿主项目切回旧主题实现。 */
   reset(): void {
     this.requestId += 1;
-    if (this.activeAssets) this.removeLinks(this.activeAssets.links);
+    if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
     this.activeAssets = undefined;
 
     const root = this.document.documentElement;
@@ -113,40 +113,36 @@ export class ThemeRuntime {
           return { appearance: payload.appearance, default: payload.overrides };
         })
       : (import(/* @vite-ignore */ `${base}/${assetNames.naive}`) as Promise<NaiveThemeModule>);
-    const links = [
-      this.createPendingLink(`${base}/${assetNames.arco}`),
-      this.createPendingLink(`${base}/${assetNames.semantic}`),
-      this.createPendingLink(`${base}/${assetNames.vxe}`),
+    const styleUrls = [
+      `${base}/${assetNames.arco}`,
+      `${base}/${assetNames.semantic}`,
+      `${base}/${assetNames.vxe}`,
     ];
 
+    const styles: HTMLStyleElement[] = [];
     try {
-      const [naive] = await Promise.all([naivePromise, ...links.map((link) => this.waitForLink(link))]);
-      return { manifest, naive, links };
+      const naive = await naivePromise;
+      for (const url of styleUrls) styles.push(await this.loadStyle(url));
+      return { manifest, naive, styles };
     } catch (error) {
-      this.removeLinks(links);
+      this.removeStyles(styles);
       throw error;
     }
   }
 
-  private createPendingLink(href: string): HTMLLinkElement {
-    const link = this.document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    link.media = 'not all';
-    link.dataset.jishuyaThemeAsset = 'true';
-    this.document.head.append(link);
-    return link;
+  private async loadStyle(url: string): Promise<HTMLStyleElement> {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`主题样式加载失败：${response.status} ${url}`);
+    const style = this.document.createElement('style');
+    style.media = 'not all';
+    style.dataset.jishuyaThemeAsset = 'true';
+    style.textContent = await response.text();
+    this.document.head.append(style);
+    return style;
   }
 
-  private waitForLink(link: HTMLLinkElement): Promise<void> {
-    return new Promise((resolve, reject) => {
-      link.addEventListener('load', () => resolve(), { once: true });
-      link.addEventListener(
-        'error',
-        () => reject(new Error(`主题样式加载失败：${link.href}`)),
-        { once: true },
-      );
-    });
+  private removeStyles(styles: HTMLStyleElement[]): void {
+    styles.forEach((style) => style.remove());
   }
 
   private commitAttributes(manifest: ThemeAssetManifest): void {
@@ -155,9 +151,5 @@ export class ThemeRuntime {
     root.dataset.vxeUiTheme = manifest.appearance;
     root.style.colorScheme = manifest.appearance;
     this.document.body.setAttribute('arco-theme', manifest.appearance === 'dark' ? 'dark' : 'light');
-  }
-
-  private removeLinks(links: HTMLLinkElement[]): void {
-    links.forEach((link) => link.remove());
   }
 }
