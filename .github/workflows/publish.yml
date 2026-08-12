@@ -1,0 +1,41 @@
+name: Publish npm package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify release version
+        shell: bash
+        run: |
+          package_version=$(node -p "require('./packages/theme-kit/package.json').version")
+          test "${GITHUB_REF_NAME}" = "v${package_version}"
+          echo "PACKAGE_VERSION=${package_version}" >> "${GITHUB_ENV}"
+
+      - name: Build and validate package
+        run: |
+          npm run pack:theme-kit
+          npm run validate:packed-theme-package
+
+      - name: Publish to npm
+        run: npm publish "artifacts/npm/jishuya-ui-theme-kit-${PACKAGE_VERSION}.tgz" --access public
