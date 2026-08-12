@@ -3,6 +3,11 @@ name: Publish npm package
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version to publish
+        required: true
 
 permissions:
   contents: read
@@ -29,7 +34,8 @@ jobs:
         shell: bash
         run: |
           package_version=$(node -p "require('./packages/theme-kit/package.json').version")
-          test "${GITHUB_REF_NAME}" = "v${package_version}"
+          requested_version="${{ github.event_name == 'release' && github.event.release.tag_name || inputs.version }}"
+          test "${requested_version#v}" = "${package_version}"
           echo "PACKAGE_VERSION=${package_version}" >> "${GITHUB_ENV}"
 
       - name: Build and validate package
