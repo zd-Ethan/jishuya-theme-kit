@@ -3,36 +3,26 @@
 [![npm version](https://img.shields.io/npm/v/@jishuya-ui/theme-kit.svg)](https://www.npmjs.com/package/@jishuya-ui/theme-kit)
 [![npm downloads](https://img.shields.io/npm/dm/@jishuya-ui/theme-kit.svg)](https://www.npmjs.com/package/@jishuya-ui/theme-kit)
 
-面向 Vue 3 项目的可复用主题包与 Theme Studio。它用同一份主题定义，为 **Arco Design Vue、Naive UI、VXETable / VXE PC UI 和项目自有组件**生成一致的主题资源，并提供运行时切换、按需同步、失败回退和资源完整性校验。
+为 Vue 3 项目提供 872 套可切换的主题。**Arco Design Vue、Naive UI、VXETable / VXE PC UI 都可以单独使用，也可以混用。** 只用自有组件的项目也可以直接使用 `--theme-*` CSS 变量，无需安装这些组件库。
+
+## 按项目选接入方式
+
+| 项目用什么 | 如何接入 | 适配范围 |
+|---|---|---|
+| 只用 Arco Design Vue | 完成下方第 1–5 步，无需 Provider | 完整主题 CSS，含颜色、字体、密度、圆角、边框和阴影 |
+| 只用 VXETable / VXE PC UI | 完成第 1–5 步，保留所用 VXE 组件的基础样式 | 只覆盖颜色，保留原有表格尺寸、间距和形状 |
+| 只用 Naive UI | 完成第 1–5 步，按第 6 步绑定 `NConfigProvider` | 通过 `theme` 和 `theme-overrides` 切换明暗、配色和组件样式 |
+| 只用自有组件 | 完成第 1–5 步，按第 7 步使用语义变量 | 页面背景、文字、边框、状态色、圆角、密度和阴影 |
+
+混用多个库时，共用一个 `ThemeRuntime`，一次 `apply(id)` 就能切换整页。只有使用 Naive UI 时才需要第 6 步。
+
+[查看接入指南](docs/USING-THEMES.md) · [复制运行时模板](templates/theme-consumer/README.md)
 
 ## 0.2.0 版本说明
 
 相较于 [`@jishuya-ui/theme-kit@0.1.1`](https://www.npmjs.com/package/@jishuya-ui/theme-kit)，0.2.0 保留原有 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 **872 套**。其中浅色 452 套、深色 420 套，189 套带有“精选”标签。
 
 Studio 和同步配置共用 40 个分类。已有的主题 ID 列表可以继续使用。要让用户从完整目录中选择，请用 `themes: 'all'` 同步静态资源，选择器读取 `catalog.json`，浏览器只加载选中主题的资源。参见[全量接入模板](templates/theme-consumer/README.md)。
-
-## 这是什么
-
-同时使用 Arco、Naive UI 和 VXETable 时，三个组件库的主题变量、暗色机制和组件前缀都不同。业务项目如果分别维护三套变量，很容易出现按钮、弹窗、表格和自有组件视觉不一致的问题。
-
-Jishuya Theme Kit 将这些差异收敛到一套主题 Recipe：
-
-- Arco Design Vue 使用编译后的完整主题 CSS，覆盖颜色、字体、密度、边框、圆角、阴影和关键组件变量。
-- Naive UI 使用 `GlobalThemeOverrides`，由宿主项目的 `NConfigProvider` 接收。
-- VXETable / VXE PC UI 只覆盖颜色变量，不改变表格尺寸、间距、圆角、边框宽度或阴影。
-- 项目自有组件使用稳定的 `--theme-*` 语义 CSS 变量，不依赖组件库私有变量。
-- npm 包携带全部主题，但业务项目可以只同步需要的主题，浏览器也只加载当前生效的一套。
-
-主题切换不是简单替换主色。每套主题还可以表达排版、控件密度、形状、边界、层级阴影和少量组件特征，因此不同主题能够呈现中性、柔和、企业、终端、沉浸、精密或复古等不同视觉语言。
-
-## 适配范围
-
-| 消费方 | 适配方式 | 主题范围 |
-|---|---|---|
-| Arco Design Vue | Less 变量编译为完整 CSS | 颜色、字体、字号、密度、边框、圆角、阴影和关键组件变量 |
-| Naive UI | `GlobalThemeOverrides` | 与 Arco 对齐的颜色、排版、形状、密度和组件变量 |
-| VXETable / VXE PC UI | CSS 颜色变量 | 只适配颜色，不改变尺寸、间距、圆角、边框宽度或阴影 |
-| 项目自有组件 | `--theme-*` 语义 CSS 变量 | 页面背景、表面、文字、边框、状态、圆角、密度和阴影 |
 
 ## 五分钟接入
 
@@ -41,13 +31,11 @@ Jishuya Theme Kit 将这些差异收敛到一套主题 Recipe：
 - Node.js `^20.19.0` 或 `>=22.12.0`
 - Vue `>=3.5.0 <4`
 - 业务项目使用 `public` 或其他可公开访问的静态资源目录
-- Arco、Naive UI、VXETable 和 VXE PC UI 由业务项目按实际需要安装
-
-组件库都是可选 peer dependency。项目没有使用 Naive UI 或 VXETable 时，不需要为了 Theme Kit 额外安装它们。
+- 组件库都是可选依赖，保留项目实际使用的库及其自身要求的依赖即可
 
 ### 2. 安装 npm 包
 
-在业务项目中安装指定版本。
+顶部 npm 徽章显示 npm 的 `latest` 版本。本页示例使用 0.2.0，可先用 `npm view @jishuya-ui/theme-kit version` 查看当前源的默认版本。
 
 ```bash
 npm install @jishuya-ui/theme-kit@0.2.0
@@ -137,30 +125,17 @@ public/generated-themes/
 
 不要手动改写 manifest 或内容哈希文件名。运行时会先读取 manifest，再定位该版本的真实资源文件。
 
-### 5. 创建主题运行时
+### 5. 创建通用主题运行时
 
 在浏览器端创建 `src/theme/theme-runtime.ts`。主题选择器只需请求一次同步生成的 `catalog.json`，用其中的 `themes` 列表展示名称和 ID。请从 `/runtime` 子入口引入运行时，避免从包根入口导入 `themeCatalog` 或 `allThemes`，把全量配方带进业务前端。
 
 ```ts
-import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
-import { computed, ref } from 'vue';
-
 import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
-
-export const themeAppearance = ref<'light' | 'dark'>('light');
-export const naiveThemeOverrides = ref<GlobalThemeOverrides>({});
-export const naiveTheme = computed(() =>
-  themeAppearance.value === 'dark' ? darkTheme : null,
-);
 
 const assetBaseUrl = '/generated-themes';
 export const themeRuntime = new ThemeRuntime({
   assetBaseUrl,
   storageKey: 'my-project-theme',
-  onNaiveThemeChange(overrides, appearance) {
-    naiveThemeOverrides.value = overrides as GlobalThemeOverrides;
-    themeAppearance.value = appearance;
-  },
 });
 
 /** 切换并持久化业务项目主题。 */
@@ -192,22 +167,34 @@ const themes = await restoreProjectTheme();
 await applyProjectTheme('inspired-linear');
 ```
 
-没有使用 Naive UI 的项目可以删除 Naive 相关状态和 `onNaiveThemeChange`，保留最小运行时：
+Arco 项目到这里即可切换主题，运行时会加载完整 CSS 并设置 `body[arco-theme]`。VXE 项目保留已有的组件注册和基础样式，运行时会在根元素上设置 `data-vxe-ui-theme` 并覆盖颜色。
+
+### 6. 可选配置（Naive UI）
+
+项目中用到了 Naive UI 时，用下面的代码替换第 5 步文件开头到 `new ThemeRuntime(...)` 结束的部分，保留后面的切换与恢复函数。
 
 ```ts
+import { computed, shallowRef } from 'vue';
+import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
+
 import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
-const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/generated-themes',
-  storageKey: 'my-project-theme',
-});
+const isDark = shallowRef(false);
+export const naiveThemeOverrides = shallowRef<GlobalThemeOverrides>({});
+export const naiveTheme = computed(() => (isDark.value ? darkTheme : null));
 
-await themeRuntime.apply('light');
+const assetBaseUrl = '/generated-themes';
+export const themeRuntime = new ThemeRuntime({
+  assetBaseUrl,
+  storageKey: 'my-project-theme',
+  onNaiveThemeChange(overrides, appearance) {
+    naiveThemeOverrides.value = overrides as GlobalThemeOverrides;
+    isDark.value = appearance === 'dark';
+  },
+});
 ```
 
-### 6. 绑定 Naive UI Provider
-
-在 Vue 根组件中绑定运行时提供的明暗主题和 overrides：
+在 Vue 根组件中绑定两个属性。如果已有 `NConfigProvider`，直接在它上面绑定即可。
 
 ```vue
 <script setup lang="ts">
@@ -228,8 +215,6 @@ import {
   </NConfigProvider>
 </template>
 ```
-
-Arco 不需要额外 Provider：运行时会加载编译后的 Arco CSS，并同步 `body[arco-theme]`。VXE 颜色 CSS 也会同时加载，并在根元素同步 `data-vxe-ui-theme="light | dark"`。
 
 ### 7. 让自有组件使用语义变量
 
@@ -462,6 +447,10 @@ jishuya-theme-kit --version
 组件库升级后应重新提取官方变量目录、审查变量 diff 并运行完整主题校验，不能只修改依赖版本号。
 
 ## 常见问题
+
+### 只用一个组件库，为什么还能看到其他库的主题请求？
+
+组件库按需安装。0.2.0 的运行时按主题 ID 加载资源，即使只用一个库，也会请求该主题的清单、三份 CSS 和一份 Naive 配色 JSON。它们不包含其他组件库的 JavaScript。请保留同步生成的文件，缺少任一必需资源都会导致切换失败。
 
 ### 安装包包含多套主题，会不会全部进入浏览器？
 

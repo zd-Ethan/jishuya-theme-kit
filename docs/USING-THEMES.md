@@ -4,11 +4,13 @@
 
 本文适用于 `@jishuya-ui/theme-kit` 0.2.0。相较 0.1.1 的 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 872 套。可以让用户选择全部主题，也可以只部署部分主题。
 
-发布前可在仓库根目录执行 `npm run pack:theme-kit`，再从业务项目安装生成的 `artifacts/npm/jishuya-ui-theme-kit-0.2.0.tgz`。也可以直接安装指定版本。
+**只用 Arco、只用 Naive UI、只用 VXE 或只用自有组件都可以。** Vue 是必需依赖，组件库按项目需要安装。已有 Vue 3.5 项目只需加装主题包。
 
 ```powershell
 npm install @jishuya-ui/theme-kit@0.2.0
 ```
+
+本地验证时，可在仓库根目录执行 `npm run pack:theme-kit`，再从业务项目安装生成的 `artifacts/npm/jishuya-ui-theme-kit-0.2.0.tgz`。
 
 ### 全量同步
 
@@ -78,26 +80,17 @@ export default defineThemeKitConfig({
 
 选择器只需读取同步后的 `catalog.json`，用 `themes` 中的 `id` 和 `name` 生成选项，按 `appearance` 和 `tags` 筛选。避免从包根入口导入 `themeCatalog` 或 `allThemes`，以免打包全量配方。
 
-以下代码在浏览器中初始化一次。使用 Naive UI 时保留响应式 overrides 和明暗主题。
+### 通用接入
+
+以下代码在浏览器中初始化一次，不导入任何组件库。只用 Arco、VXE 或自有组件时，可以直接使用这段代码。使用 Naive UI 时，按下文补充回调和 Provider。
 
 ```ts
-import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
-import { computed, ref } from 'vue';
-
 import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
-
-const appearance = ref<'light' | 'dark'>('light');
-const naiveOverrides = ref<GlobalThemeOverrides>({});
-const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
 
 const assetBaseUrl = '/generated-themes';
 const themeRuntime = new ThemeRuntime({
   assetBaseUrl,
   storageKey: 'my-project-theme',
-  onNaiveThemeChange(overrides, nextAppearance) {
-    naiveOverrides.value = overrides as GlobalThemeOverrides;
-    appearance.value = nextAppearance;
-  },
 });
 
 const response = await fetch(`${assetBaseUrl}/catalog.json`);
@@ -108,17 +101,57 @@ const initial = themes.find(({ id }) => id === storedId) ?? themes[0];
 if (initial) await themeRuntime.apply(initial.id);
 ```
 
-用户切换时调用 `await themeRuntime.apply(themeId)`。运行时读取所选主题的 `manifest.json` 后，并行请求 Arco、语义和 VXE 三份 CSS 及 Naive overrides JSON，全部就绪后再应用。切换无需重复请求目录。
+用户切换时调用 `await themeRuntime.apply(themeId)`。混用多个库时复用同一个运行时。切换无需重复请求目录。
 
-在 Vue 模板中绑定 `NConfigProvider` 的两个属性。
+**0.2.0 按主题 ID 加载资源。** 即使项目只用一个库，运行时也会读取所选主题的 `manifest.json`，再并行加载 Arco、语义和 VXE 三份 CSS 及 Naive 配色 JSON。无须安装其他库，部署时请保留这些文件。
+
+### 只用 Arco Design Vue
+
+保留已有的 Arco 组件注册。运行时注入完整 Arco CSS 并同步 `body[arco-theme]`，无须添加 Provider 或导入其他适配器。
+
+### 只用 VXETable / VXE PC UI
+
+保留 VXE 组件注册和基础样式。运行时同步根元素的 `data-vxe-ui-theme` 并覆盖颜色。使用 VXETable 和 VXE PC UI 的项目保留以下导入，只有 VXE PC UI 时只需第一行。
+
+```ts
+import 'vxe-pc-ui/lib/style.css';
+import 'vxe-table/lib/style.css';
+```
+
+### 使用 Naive UI（单独使用或混用）
+
+将通用示例中 `const response` 之前的部分替换为以下代码。只需创建一个运行时。
+
+```ts
+import { computed, shallowRef } from 'vue';
+import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
+
+import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
+
+const isDark = shallowRef(false);
+const naiveOverrides = shallowRef<GlobalThemeOverrides>({});
+const naiveTheme = computed(() => (isDark.value ? darkTheme : null));
+
+const assetBaseUrl = '/generated-themes';
+const themeRuntime = new ThemeRuntime({
+  assetBaseUrl,
+  storageKey: 'my-project-theme',
+  onNaiveThemeChange(overrides, appearance) {
+    naiveOverrides.value = overrides as GlobalThemeOverrides;
+    isDark.value = appearance === 'dark';
+  },
+});
+```
+
+在根组件中从 `naive-ui` 导入 `NConfigProvider`，用它包住需要换肤的组件。已有 Provider 的项目直接绑定两个属性。
 
 ```vue
 <NConfigProvider :theme="naiveTheme" :theme-overrides="naiveOverrides">
-  <App />
+  <RouterView />
 </NConfigProvider>
 ```
 
-未使用 Naive UI 的项目可以省略 Provider 和 `onNaiveThemeChange`。包的 Naive 入口是可选的，不应为了主题运行时强制安装 Naive UI。
+如果使用 Naive UI 2.44.1 并开启依赖声明文件检查时出现 `Cannot find module 'katex'`，可执行 `npm install -D @types/katex` 补齐类型。主题切换本身无需加载公式渲染器。
 
 ## 3. 与旧主题并行试用
 
@@ -138,7 +171,7 @@ try {
 
 连续切换时，新请求会取消上一次未完成的加载。重复选择当前主题会复用已生效的资源。`apply()` 加载失败时会保留原主题。如果产品策略要求明确退出 Theme Kit 并切回旧实现，再调用 `reset()`，由宿主清空 Naive overrides，然后让旧实现恢复自身的 CSS 变量、Arco 明暗属性、VXE 明暗和桌面窗口主题。
 
-灰度期至少验证：启动恢复、URL 与本地存储优先级、浅深切换、连续快速切换、资源 404、Naive Provider、Arco 弹层和 VXE 表格状态。
+灰度期验证启动恢复、URL 与本地存储优先级、浅深切换、连续快速切换和资源 404。按项目实际使用的库检查 Naive Provider、Arco 弹层或 VXE 表格状态。
 
 ## 4. 固定单主题
 

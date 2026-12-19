@@ -1,5 +1,7 @@
 # @jishuya-ui/theme-kit
 
+Vue 3 主题包。**可以只用 Arco Design Vue、只用 Naive UI 或只用 VXETable / VXE PC UI。** 也支持混用多个库，或直接在自有组件中使用 `--theme-*` CSS 变量。各组件库均为可选依赖。
+
 0.2.0 包含 872 套主题。除 0.1.1 的 82 套外，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题。可按 ID 或 40 个分类同步，也可以部署全部主题供用户选择。
 
 ## 安装
@@ -41,6 +43,15 @@ npx jishuya-theme-kit sync
 
 同步后部署 `public/generated-themes/`。在浏览器端读取一次 `catalog.json` 生成选项，直接从 `/runtime` 子入口创建运行时，避免从包根入口引入全部配方。
 
+## 按项目接入
+
+- **Arco** 使用下面的通用示例即可，运行时会注入完整主题 CSS。
+- **VXE** 同样使用通用示例，保留 VXE 组件的基础样式。主题只覆盖颜色。
+- **Naive UI** 在通用示例中加入下文的回调并绑定 `NConfigProvider`。
+- **自有组件** 可直接读取 `var(--theme-text-primary)` 等语义变量。
+
+混用多个库时，共用一个 `ThemeRuntime` 实例。
+
 ```ts
 import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
@@ -53,10 +64,12 @@ const themeRuntime = new ThemeRuntime({ assetBaseUrl });
 if (themes.length) await themeRuntime.apply(themes[0].id);
 ```
 
-选择器显示 `themes` 中的 `name`，切换时调用 `themeRuntime.apply(id)`。运行时先取所选主题的清单，再并行加载三份 CSS 和 Naive overrides。资源加载失败时保留上一个已生效主题。只有明确退出 Theme Kit、切回宿主项目旧主题实现时才调用 `reset()`。
+选择器显示 `themes` 中的 `name`，切换时调用 `themeRuntime.apply(id)`。0.2.0 按主题 ID 加载资源。即使只用一个库，运行时也会请求所选主题的清单、三份 CSS 和一份 Naive 配色 JSON，无须安装其他组件库。请保留同步生成的文件，加载失败时会保留上一个已生效主题。只有明确退出 Theme Kit、切回宿主项目旧主题实现时才调用 `reset()`。
+
+### Naive UI 的额外配置
 
 异步回调可通过第三个参数 `signal` 感知切换取消或重置。等待异步操作后，在写入状态前调用 `signal.throwIfAborted()`。
 
 使用 Naive UI 时，给 `ThemeRuntime` 配置 `onNaiveThemeChange(overrides, appearance)` 回调。在回调中将 `overrides` 绑定到 `NConfigProvider` 的 `theme-overrides`，将 `theme` 设为深色时的 `darkTheme` 或浅色时的 `null`。
 
-有[项目仓库](https://github.com/zd-Ethan/jishuya-theme-kit)访问权限时，可在 `templates/theme-consumer/` 中查看 Vue 模板。
+查看[分组件库接入示例](https://github.com/zd-Ethan/jishuya-theme-kit/blob/main/docs/USING-THEMES.md)和[Vue 模板](https://github.com/zd-Ethan/jishuya-theme-kit/tree/main/templates/theme-consumer)。

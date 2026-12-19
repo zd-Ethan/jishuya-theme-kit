@@ -1,6 +1,3 @@
-import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
-import { computed, ref } from 'vue';
-
 import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
 interface ThemeOption {
@@ -11,20 +8,11 @@ interface ThemeOption {
 }
 
 const ASSET_BASE_URL = '/generated-themes';
-const appearance = ref<'light' | 'dark'>('light');
-const naiveOverrides = ref<GlobalThemeOverrides>({});
-const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
 
 export const themeRuntime = new ThemeRuntime({
   assetBaseUrl: ASSET_BASE_URL,
   storageKey: 'project-theme-preference',
-  onNaiveThemeChange(overrides, nextAppearance) {
-    naiveOverrides.value = overrides as GlobalThemeOverrides;
-    appearance.value = nextAppearance;
-  },
 });
-
-export { appearance, naiveOverrides, naiveTheme };
 
 /** 启动时读取已部署的主题目录，恢复有效偏好并返回选择器选项。 */
 export async function initializeProjectThemes(): Promise<ThemeOption[]> {
