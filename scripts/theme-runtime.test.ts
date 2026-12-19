@@ -84,6 +84,41 @@ test('15 种资源组合只请求所选资源，并保留未使用库的宿主�
   await assert.rejects(createFixture({}).runtime.apply('light'), /缺少可加载/);
 });
 
+test('共享样式更新失败保留原节点，切换库和重置时卸载基底', async () => {
+  const { runtime, styles } = createFixture();
+  let requests = 0;
+  globalThis.fetch = async (url) => {
+    const [, id, file] = String(url).split('/');
+    if (file === 'manifest.json') {
+      const hash = id === 'light' || id === 'dark' ? 'first' : id;
+      return Response.json({
+        id, appearance: 'light',
+        assets: id === 'only-vxe' ? { vxe: 'vxe.css' } : { arco: 'arco.css' },
+        arcoBase: id === 'only-vxe' ? undefined : { file: hash + '.css', hash },
+      });
+    }
+    if (!file) requests++;
+    return new Response('body{}', { status: id === 'missing.css' ? 404 : 200 });
+  };
+  await runtime.apply('light');
+  const [first] = styles;
+  await runtime.apply('dark');
+  assert.equal(requests, 1);
+  assert(styles.has(first));
+  await assert.rejects(runtime.apply('missing'), /404/);
+  assert.equal(runtime.activeThemeId, 'dark');
+  assert(styles.has(first));
+  assert.equal(styles.size, 2);
+  await runtime.apply('second');
+  assert(!styles.has(first));
+  assert.equal(styles.size, 2);
+  await runtime.apply('only-vxe');
+  assert.equal(styles.size, 1);
+  await runtime.apply('light');
+  runtime.reset();
+  assert.equal(styles.size, 0);
+});
+
 for (const target of ['light', 'third']) {
   test('异步回调完成后保留最后选择的 ' + target, async () => {
     const fixture = createFixture();

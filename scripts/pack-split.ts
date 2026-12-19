@@ -27,7 +27,15 @@ async function stageRuntime(name: Library): Promise<void> {
     await copyFile(path.join(KIT, 'dist', file), path.join(root, 'dist', file));
   }
   await mkdir(path.join(root, 'themes'));
-  await copyFile(path.join(KIT, 'themes/catalog.json'), path.join(root, 'themes/catalog.json'));
+  const selected = { ...catalog };
+  if (name === 'arco') {
+    const { file } = catalog.arcoBase;
+    assert.match(file, /^arco-base\.[a-f0-9]{12}\.css$/);
+    await copyFile(path.join(KIT, 'themes', file), path.join(root, 'themes', file));
+  } else {
+    delete selected.arcoBase;
+  }
+  await writeFile(path.join(root, 'themes/catalog.json'), JSON.stringify(selected) + '\n');
 }
 
 /** 从同一份清单裁剪单库资源和可选的自有组件样式。 */
@@ -41,6 +49,7 @@ async function stageAssets(id: string): Promise<void> {
     const target = path.join(STAGE, name, 'themes', id);
     await mkdir(target);
     const selected: RuntimeThemeManifest = { ...manifest, assets: {}, assetHashes: {} };
+    if (name !== 'arco') delete selected.arcoBase;
     for (const key of [ADAPTER_ASSETS[name], 'semantic'] as const) {
       const file = manifest.assets[key];
       assert.equal(path.basename(file), file);
@@ -71,6 +80,7 @@ async function pack(name: Library): Promise<void> {
     "export default defineThemeKitConfig({ themes: 'all' });", '```', '',
     '执行 `npx jishuya-theme-kit sync`，从 `' + meta.name + '/runtime` 引入 `ThemeRuntime`。', '',
     '默认仅同步 ' + label + ' 主题。多个组件库共用主题时请选用完整版 `@jishuya-ui/theme-kit`。', '',
+    ...(name === 'arco' ? ['首次加载共享 CSS 和当前主题变量，切换时复用共享样式。升级后重新执行同步并同时部署运行时和静态资源。', ''] : []),
     '[接入指南](https://github.com/zd-Ethan/jishuya-theme-kit/blob/main/docs/USING-THEMES.md)', ''];
   await writeFile(path.join(root, 'README.md'), readme.join('\n'));
   await writeFile(path.join(root, 'package.json'), JSON.stringify(meta, null, 2) + '\n');

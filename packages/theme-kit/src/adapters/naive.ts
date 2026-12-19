@@ -32,6 +32,7 @@ export function createNaiveThemeOverrides(theme: ThemeRecipe): GlobalThemeOverri
       fontWeight: `${typography.regularWeight}`,
       fontWeightStrong: `${typography.strongWeight}`,
       fontSize: `${typography.baseFontSize}px`,
+      fontSizeMedium: `${typography.baseFontSize}px`,
       lineHeight: `${typography.lineHeight}`,
       borderRadius: `${shape.radiusMedium}px`,
       borderRadiusSmall: `${shape.radiusSmall}px`,

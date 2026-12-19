@@ -1,6 +1,6 @@
 # Theme Kit 消费模板
 
-模板默认使用 Arco，运行 `npm install @jishuya-ui/theme-arco@0.3.0` 即可。只用 Naive UI 或 VXE 时，改装 `@jishuya-ui/theme-naive` 或 `@jishuya-ui/theme-vxe`。混用多个库时安装完整版 `@jishuya-ui/theme-kit`。四选一，并将配置和运行时示例中的包名一起换成所选包名。详见[接入指南](../../docs/USING-THEMES.md)。
+模板默认使用 Arco，运行 `npm install @jishuya-ui/theme-arco@0.4.0` 即可。只用 Naive UI 或 VXE 时，改装 `@jishuya-ui/theme-naive` 或 `@jishuya-ui/theme-vxe`。混用多个库时安装完整版 `@jishuya-ui/theme-kit`。四选一，并将配置和运行时示例中的包名一起换成所选包名。详见[接入指南](../../docs/USING-THEMES.md)。
 
 1. 将 [theme-kit.config.ts](theme-kit.config.ts) 放到业务项目根目录。默认 `themes: 'all'` 同步全部主题，也可以改为 `themes: ['light', 'dark']`。
 2. 执行 `npx jishuya-theme-kit sync`，将 `public/generated-themes/` 随应用部署。升级包或调整配置后重新同步。
@@ -10,7 +10,7 @@
 
 ## 组件库配置
 
-Arco 的完整主题 CSS 由运行时加载。VXE 项目保留原有基础样式，主题只覆盖颜色。两者都无需引入 Naive UI。
+Arco 的共享样式与当前主题变量由运行时加载。升级后重新同步资源并与运行时一起部署。VXE 项目保留原有基础样式，主题只覆盖颜色。两者都无需引入 Naive UI。
 
 项目使用 Naive UI 时，在 `src/theme-runtime.ts` 顶部补充以下导入和状态。
 
@@ -41,6 +41,7 @@ onNaiveThemeChange(overrides, appearance) {
 ```text
 /generated-themes/catalog.json
 /generated-themes/{theme-id}/manifest.json
+/generated-themes/arco-base.[hash].css    # 同一运行时复用
 /generated-themes/{theme-id}/arco.[hash].css
 ```
 

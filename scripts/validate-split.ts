@@ -15,6 +15,19 @@ const adapters = Object.keys(ADAPTER_ASSETS) as ThemeAdapter[];
 const kitRoot = path.join(WORKSPACE_ROOT, 'packages/theme-kit/themes');
 const ids: string[] = JSON.parse(await readFile(path.join(kitRoot, 'catalog.json'), 'utf8')).themes.map(({ id }: { id: string }) => id);
 
+/** 只有包含 Arco 的目录才能引用共享样式，且磁盘中仅保留一份。 */
+async function verifyBase(directory: string, hasArco: boolean, themes: string[]): Promise<void> {
+  const { arcoBase } = JSON.parse(await readFile(path.join(directory, 'catalog.json'), 'utf8'));
+  const files = ['catalog.json', ...themes];
+  if (hasArco) {
+    assert.match(arcoBase.file, /^arco-base\.[a-f0-9]{12}\.css$/);
+    const css = await readFile(path.join(directory, arcoBase.file));
+    assert.equal(createHash('sha256').update(css).digest('hex'), arcoBase.hash);
+    files.push(arcoBase.file);
+  } else assert.equal(arcoBase, undefined);
+  assert.deepEqual((await readdir(directory)).sort(), files.sort());
+}
+
 /** 对照完整包逐文件检查，防止未选资源、配方或错误哈希进入部署目录。 */
 async function verifyTheme(directory: string, id: string, selection: ThemeAdapter[]): Promise<void> {
   const root = path.join(directory, id);
@@ -22,6 +35,7 @@ async function verifyTheme(directory: string, id: string, selection: ThemeAdapte
   const original: RuntimeThemeManifest = JSON.parse(await readFile(path.join(kitRoot, id, 'manifest.json'), 'utf8'));
   const keys = selection.map((name) => ADAPTER_ASSETS[name]).sort();
   assert.equal(manifest.id, id);
+  assert.deepEqual(manifest.arcoBase, selection.includes('arco') ? original.arcoBase : undefined);
   assert.equal(manifest.packageVersion, version);
   assert.deepEqual(Object.keys(manifest.assets).sort(), keys);
   assert.deepEqual(Object.keys(manifest.assetHashes).sort(), keys);
@@ -78,6 +92,7 @@ export default defineThemeKitConfig({ themes: ['light', 'dark'] });`);
       for (let mask = 1; mask < 1 << adapters.length; mask++) {
         const selection = adapters.filter((_, index) => mask & (1 << index));
         await sync(selection);
+        await verifyBase(output, selection.includes('arco'), ['light', 'dark']);
         await verifyTheme(output, 'light', selection);
         await verifyTheme(output, 'dark', selection);
       }
@@ -88,7 +103,7 @@ export default defineThemeKitConfig({ themes: ['light', 'dark'] });`);
     await sync(undefined, undefined, false, 'all');
     const packaged = path.join(root, 'themes');
     for (const dir of [packaged, output]) {
-      assert.deepEqual((await readdir(dir)).sort(), ['catalog.json', ...ids].sort());
+      await verifyBase(dir, name === 'arco', ids);
     }
     for (let index = 0; index < ids.length; index += 16) {
       await Promise.all(ids.slice(index, index + 16).map(async (id) => {
@@ -100,7 +115,7 @@ export default defineThemeKitConfig({ themes: ['light', 'dark'] });`);
     await writeFile(keep, 'user');
     await sync([name, name, 'semantic']);
     await verifyTheme(output, 'dark', [name, 'semantic']);
-    assert.deepEqual((await readdir(output)).sort(), ['catalog.json', 'dark', 'light']);
+    await verifyBase(output, name === 'arco', ['dark', 'light']);
     await sync();
     assert.equal((await readdir(path.join(output, 'light'))).length, 3);
     await verifyTheme(output, 'dark', [name]);
@@ -121,6 +136,17 @@ export default defineThemeKitConfig({ themes: ['light', 'dark'] });`);
     await sync(undefined, /版本不一致/);
     await writeFile(info, JSON.stringify(meta));
     const manifest = JSON.parse(await readFile(path.join(packaged, 'light/manifest.json'), 'utf8'));
+    if (name === 'arco') {
+      const base = path.join(packaged, manifest.arcoBase.file);
+      const saved = await readFile(base);
+      await writeFile(base, 'invalid');
+      await sync(undefined, /共享样式哈希不一致/);
+      await verifyBase(output, true, ['light', 'dark']);
+      await writeFile(base, saved);
+      await writeFile(path.join(packaged, 'light/manifest.json'), JSON.stringify({ ...manifest, arcoBase: null }));
+      await sync(undefined, /共享样式与目录不一致/, true);
+      await writeFile(path.join(packaged, 'light/manifest.json'), JSON.stringify(manifest));
+    }
     await writeFile(path.join(packaged, 'light', manifest.assets[ADAPTER_ASSETS[name]]), 'invalid');
     await sync(undefined, /哈希不一致/);
     assert.equal(await readFile(keep, 'utf8'), 'user');

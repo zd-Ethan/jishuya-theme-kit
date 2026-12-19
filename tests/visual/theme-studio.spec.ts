@@ -89,7 +89,7 @@ for (const viewport of PREVIEW_VIEWPORTS) {
       const audit = await readPreviewAudit(page);
       results.push({ id: theme.id, ...audit });
       expect(audit.appearance, `${theme.id} 深浅色状态不一致`).toEqual(Array(4).fill(theme.appearance));
-      expect(audit.activeStyles, `${theme.id} 样式缺失或残留`).toBe(3);
+      expect(audit.activeStyles, `${theme.id} 样式缺失或残留`).toBe(4);
       expect(audit.tableRows, `${theme.id} 表格渲染异常`).toBe(6);
       expect(audit.checkedControls, `${theme.id} 对比度检查控件缺失`).toBeGreaterThanOrEqual(22);
       expect(audit.missingSections, `${theme.id} 缺少组件预览区`).toEqual([]);

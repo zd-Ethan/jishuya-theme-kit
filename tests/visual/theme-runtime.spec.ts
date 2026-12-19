@@ -23,10 +23,12 @@ test('首屏只请求当前主题，重复选择零请求，四个资源可并�
     if (path.startsWith('/generated-themes/')) assets.push(path);
   });
   await openThemePreview(page, 'light');
-  expect(assets).toHaveLength(5);
-  expect(assets.every((path) => path.startsWith('/generated-themes/light/'))).toBe(true);
+  expect(assets).toHaveLength(6);
+  expect(assets.filter((path) => path.startsWith('/generated-themes/light/'))).toHaveLength(5);
+  expect(assets).toContain('/generated-themes/arco-base.css');
+  const shared = await page.locator('style[data-jishuya-arco-base]').elementHandle();
   expect(await requestTheme(page, 'light')).toBe('theme:applied');
-  expect(assets).toHaveLength(5);
+  expect(assets).toHaveLength(6);
 
   // 拦住资源响应，确保任何一个资源都无需等待其余资源完成。
   let release!: () => void;
@@ -37,21 +39,23 @@ test('首屏只请求当前主题，重复选择零请求，四个资源可并�
   });
   const applied = requestTheme(page, 'dark');
   try {
-    await expect.poll(() => assets.length, { timeout: 5000 }).toBe(10);
+    await expect.poll(() => assets.length, { timeout: 5000 }).toBe(11);
   } finally {
     release();
   }
   expect(await applied).toBe('theme:applied');
   await waitForTheme(page, 'dark');
+  expect(assets.filter((url) => url.endsWith('arco-base.css'))).toHaveLength(1);
+  expect(await shared?.evaluate((node) => node.isConnected)).toBe(true);
 });
 
-for (const file of ['manifest.json', 'naive-overrides.json', 'semantic.css']) {
+for (const file of ['manifest.json', 'naive-overrides.json', 'semantic.css', 'arco.css']) {
   test(`加载 ${file} 失败时保留当前主题，重试成功`, async ({ page }) => {
     await openThemePreview(page, 'light');
     await page.route(`**/generated-themes/dark/${file}`, (route) => route.fulfill({ status: 503 }), { times: 1 });
     expect(await requestTheme(page, 'dark')).toBe('theme:failed');
     await waitForTheme(page, 'light');
-    await expect(page.locator('style[data-jishuya-theme-asset]')).toHaveCount(3);
+    await expect(page.locator('style[data-jishuya-theme-asset]')).toHaveCount(4);
     expect(await requestTheme(page, 'dark')).toBe('theme:applied');
     await waitForTheme(page, 'dark');
   });

@@ -31,9 +31,11 @@ async function checkSyncedThemes(binPath: string, config: ThemeKitConfig, expect
   const outputRoot = path.join(SMOKE_ROOT, 'public/generated-themes');
   const catalog = JSON.parse(await readFile(path.join(outputRoot, 'catalog.json'), 'utf8')) as {
     themes: Array<{ id: string; tags: string[] }>;
+    arcoBase: { file: string };
   };
   assert.deepEqual(catalog.themes.map(({ id }) => id), expectedIds);
-  assert.deepEqual((await readdir(outputRoot)).sort(), ['catalog.json', ...expectedIds].sort());
+  assert.match(catalog.arcoBase.file, /^arco-base\.[a-f0-9]{12}\.css$/);
+  assert.deepEqual((await readdir(outputRoot)).sort(), ['catalog.json', catalog.arcoBase.file, ...expectedIds].sort());
   const tagsById = new Map(themeCatalog.map(({ id, tags }) => [id, tags]));
   for (const theme of catalog.themes) {
     assert.deepEqual(theme.tags, tagsById.get(theme.id), `${theme.id}: 同步后标签与源码不一致。`);

@@ -9,7 +9,7 @@
 
 | 项目用什么 | 如何接入 | 适配范围 |
 |---|---|---|
-| 只用 Arco Design Vue | 完成下方第 1–5 步，无需 Provider | 完整主题 CSS，含颜色、字体、密度、圆角、边框和阴影 |
+| 只用 Arco Design Vue | 完成下方第 1–5 步，无需 Provider | 共享样式与主题变量，含颜色、字体、密度、圆角、边框和阴影 |
 | 只用 VXETable / VXE PC UI | 完成第 1–5 步，保留所用 VXE 组件的基础样式 | 只覆盖颜色，保留原有表格尺寸、间距和形状 |
 | 只用 Naive UI | 完成第 1–5 步，按第 6 步绑定 `NConfigProvider` | 通过 `theme` 和 `theme-overrides` 切换明暗、配色和组件样式 |
 | 只用自有组件 | 完成第 1–5 步，按第 7 步使用语义变量 | 页面背景、文字、边框、状态色、圆角、密度和阴影 |
@@ -18,9 +18,11 @@
 
 [查看接入指南](docs/USING-THEMES.md) · [复制运行时模板](templates/theme-consumer/README.md)
 
-## 0.3.0 按组件库安装
+## 0.4.0 按组件库安装
 
-只用 Arco 的项目安装 `@jishuya-ui/theme-arco` 即可。选择主题时只请求清单和一份 Arco CSS。使用多个组件库时选择完整版 `@jishuya-ui/theme-kit`。
+升级后请重新执行 `npx jishuya-theme-kit sync`，将新版运行时和静态资源一起部署。旧版运行时无法单独使用新版 Arco 变量文件。Naive UI 中号按钮和输入框现在跟随主题基础字号。
+
+只用 Arco 的项目安装 `@jishuya-ui/theme-arco` 即可。首次选择会加载清单、共享样式和当前主题变量。切换时复用共享样式，只请求目标清单和变量。使用多个组件库时选择完整版 `@jishuya-ui/theme-kit`。
 
 ### 主题目录
 
@@ -39,16 +41,16 @@ Studio 和同步配置共用 40 个分类。已有的主题 ID 列表可以继�
 
 ### 2. 安装 npm 包
 
-顶部 npm 徽章显示 npm 的 `latest` 版本。本页示例使用 0.3.0，可先用 `npm view @jishuya-ui/theme-kit version` 查看当前源的默认版本。
+顶部 npm 徽章显示 npm 的 `latest` 版本。本页示例使用 0.4.0，可先用 `npm view @jishuya-ui/theme-kit version` 查看当前源的默认版本。
 
 **按项目选择一个包即可。** 每个包都包含 872 套主题、同步命令和浏览器运行时。项目仍需安装自己使用的组件库。
 
 | 项目使用的组件库 | 安装命令（四选一） | 默认加载的主题资源 |
 |---|---|---|
-| Arco Design Vue | `npm install @jishuya-ui/theme-arco@0.3.0` | Arco CSS |
-| Naive UI | `npm install @jishuya-ui/theme-naive@0.3.0` | Naive 配色 JSON |
-| VXETable / VXE PC UI | `npm install @jishuya-ui/theme-vxe@0.3.0` | VXE 颜色 CSS |
-| 多个组件库或需要完整功能 | `npm install @jishuya-ui/theme-kit@0.3.0` | 三个库的主题和自有组件样式 |
+| Arco Design Vue | `npm install @jishuya-ui/theme-arco@0.4.0` | Arco 共享 CSS 和主题变量 |
+| Naive UI | `npm install @jishuya-ui/theme-naive@0.4.0` | Naive 配色 JSON |
+| VXETable / VXE PC UI | `npm install @jishuya-ui/theme-vxe@0.4.0` | VXE 颜色 CSS |
+| 多个组件库或需要完整功能 | `npm install @jishuya-ui/theme-kit@0.4.0` | 三个库的主题和自有组件样式 |
 
 下文以 Arco 为例。使用其他包时，将 `/config` 和 `/runtime` 前的包名一起替换为所安装的包名。Naive UI 还需绑定 `NConfigProvider`，VXE 项目保留原有基础样式。切换包时先移除旧包，避免同名 CLI 冲突，然后重新执行同步。
 
@@ -128,6 +130,7 @@ npx jishuya-theme-kit sync
 ```text
 public/generated-themes/
 ├─ catalog.json
+├─ arco-base.[hash].css
 ├─ light/
 │  ├─ manifest.json
 │  └─ arco.[hash].css
@@ -180,7 +183,7 @@ const themes = await restoreProjectTheme();
 await applyProjectTheme('inspired-linear');
 ```
 
-Arco 项目到这里即可切换主题，运行时会加载完整 CSS 并设置 `body[arco-theme]`。VXE 项目保留已有的组件注册和基础样式，运行时会在根元素上设置 `data-vxe-ui-theme` 并覆盖颜色。
+Arco 项目到这里即可切换主题，运行时会按清单加载共享 CSS 和主题变量 并设置 `body[arco-theme]`。VXE 项目保留已有的组件注册和基础样式，运行时会在根元素上设置 `data-vxe-ui-theme` 并覆盖颜色。
 
 ### 6. 可选配置（Naive UI）
 
@@ -434,12 +437,13 @@ jishuya-theme-kit --version
 
 ## 主题资源组成
 
-每套主题包含以下资源：
+完整版可提供下列资源。Arco 共享 CSS 位于 `catalog.json` 旁，其余文件位于各自的主题子目录。
 
 | 文件 | 用途 |
 |---|---|
 | `manifest.json` | 主题 ID、明暗、来源、版本、资源文件名和 SHA-256 |
-| `arco.[hash].css` | Arco Design Vue 完整主题 CSS |
+| `arco-base.[hash].css` | 所有 Arco 主题共用的组件样式，仅同步一份 |
+| `arco.[hash].css` | 当前主题的 Arco 变量 |
 | `arco-vars.[hash].less` | 最终 Arco Less 变量，供审计或二次编译 |
 | `naive-overrides.[hash].json` | `ThemeRuntime` 加载的 Naive overrides |
 | `naive-overrides.[hash].mjs` | 可直接导入的 Naive overrides 模块 |
@@ -530,7 +534,7 @@ flowchart LR
   C["官方变量目录"] --> D["主题构建器"]
   E["7 类主题母版"] --> B
   B --> D
-  D --> F["Arco CSS"]
+  D --> F["Arco 共享 CSS 和主题变量"]
   D --> G["Naive overrides"]
   D --> H["VXE 颜色 CSS"]
   D --> I["语义 CSS"]

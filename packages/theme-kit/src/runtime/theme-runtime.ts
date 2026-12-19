@@ -17,6 +17,7 @@ export interface ThemeRuntimeOptions {
 }
 
 interface LoadedThemeAssets {
+  arcoBase?: HTMLStyleElement;
   styles: HTMLStyleElement[];
   manifest: RuntimeThemeManifest;
   naive?: NaiveThemeModule;
@@ -82,6 +83,7 @@ export class ThemeRuntime {
     this.pending?.abort();
     const previous = this.activeAssets;
     if (!previous) return;
+    previous.arcoBase?.remove();
     this.removeStyles(previous.styles);
     this.activeAssets = undefined;
 
@@ -110,6 +112,11 @@ export class ThemeRuntime {
     }
 
     // 同步替换全部样式，避免同一帧内出现两套组件配色。
+    // 复用已提交的节点，避免移动节点触发整份组件 CSS 重解析。
+    if (assets.arcoBase !== this.activeAssets?.arcoBase) {
+      if (assets.arcoBase) this.document.head.append(assets.arcoBase);
+      this.activeAssets?.arcoBase?.remove();
+    }
     this.document.head.append(...assets.styles);
     if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
     this.commitAttributes(assets);
@@ -150,11 +157,22 @@ export class ThemeRuntime {
       .map((file) => `${base}/${file}`);
     if (!naivePromise && !styleUrls.length) throw new Error('主题清单缺少可加载的资源。');
 
-    const [naive, styles] = await Promise.all([
+    const shared = assetNames.arco && manifest.arcoBase;
+    const [naive, styles, arcoBase] = await Promise.all([
       naivePromise,
       Promise.all(styleUrls.map((url) => this.loadStyle(url, signal))),
+      shared ? this.loadArcoBase(shared, signal) : undefined,
     ]);
-    return { manifest, naive, styles, hasArco: !!assetNames.arco, hasVxe: !!assetNames.vxe };
+    return { manifest, naive, styles, arcoBase, hasArco: !!assetNames.arco, hasVxe: !!assetNames.vxe };
+  }
+
+  /** 基底更新时与主题变量一起加载，全部成功后才替换旧节点。 */
+  private async loadArcoBase(base: NonNullable<RuntimeThemeManifest['arcoBase']>, signal: AbortSignal) {
+    const active = this.activeAssets;
+    if (active?.arcoBase && active.manifest.arcoBase?.hash === base.hash) return active.arcoBase;
+    const style = await this.loadStyle(this.assetBaseUrl + '/' + base.file, signal);
+    style.dataset.jishuyaArcoBase = base.hash;
+    return style;
   }
 
   private async loadStyle(url: string, signal: AbortSignal): Promise<HTMLStyleElement> {

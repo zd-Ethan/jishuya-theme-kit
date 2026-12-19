@@ -12,7 +12,7 @@ flowchart LR
   C["官方变量目录"] --> D["主题构建器"]
   E["7 类主题母版"] --> B
   B --> D
-  D --> F["Arco 完整 CSS"]
+  D --> F["Arco 共享样式与主题变量"]
   D --> G["Naive overrides"]
   D --> H["VXE 颜色 CSS"]
   D --> I["项目语义 CSS"]
@@ -65,12 +65,14 @@ flowchart LR
 
 ## 5. 单主题产物
 
+`scripts/arco-css.ts` 对比全目录的 Less 编译结果，保留选择器、组件局部颜色引用和 `!important`，仅将随主题变化的值提取为变量。构建时逐套还原原文并校验。`public/generated-themes/arco-base.css` 只生成一份，发布时使用内容哈希文件名。`arcoBase.file` 相对 `catalog.json`，`assets.arco` 相对主题清单。运行时复用同一哈希的样式节点，兼容没有 `arcoBase` 的旧版完整 CSS。
+
 每个 `public/generated-themes/{theme-id}` 目录包含 7 类开发资源和 1 个清单文件：
 
 | 文件 | 消费者 |
 |---|---|
 | `semantic.css` | 项目自有组件 |
-| `arco.css` | Arco Design Vue |
+| `arco.css` | Arco 当前主题变量 |
 | `arco-vars.less` | 构建审计或二次编译 |
 | `naive-overrides.mjs` | `NConfigProvider` |
 | `naive-overrides.json` | `ThemeRuntime` 的跨服务器运行时对象 |

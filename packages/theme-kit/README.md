@@ -2,14 +2,14 @@
 
 Vue 3 主题包。**可以只用 Arco Design Vue、只用 Naive UI 或只用 VXETable / VXE PC UI。** 也支持混用多个库，或直接在自有组件中使用 `--theme-*` CSS 变量。各组件库均为可选依赖。
 
-0.3.0 包含 872 套主题。除 0.1.1 的 82 套外，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题。可按 ID 或 40 个分类同步，也可以部署全部主题供用户选择。
+0.4.0 包含 872 套主题。除 0.1.1 的 82 套外，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题。可按 ID 或 40 个分类同步，也可以部署全部主题供用户选择。
 
 ## 安装
 
 多个组件库共用主题时安装本包。只用一个库时，可直接安装 `@jishuya-ui/theme-arco`、`@jishuya-ui/theme-naive` 或 `@jishuya-ui/theme-vxe` 中对应的一个。单库版自带 CLI 和运行时，默认仅同步该库资源。详见[接入指南](https://github.com/zd-Ethan/jishuya-theme-kit/blob/main/docs/USING-THEMES.md)。
 
 ```powershell
-npm install @jishuya-ui/theme-kit@0.3.0
+npm install @jishuya-ui/theme-kit@0.4.0
 ```
 
 ## 配置
@@ -49,7 +49,7 @@ npx jishuya-theme-kit sync
 
 ## 按项目接入
 
-- **Arco** 使用下面的通用示例即可，运行时会注入完整主题 CSS。
+- **Arco** 使用下面的通用示例即可，首次加载共享组件样式和主题变量，切换时复用共享样式。升级后重新执行 `npx jishuya-theme-kit sync` 并同时部署新版运行时和静态资源。
 - **VXE** 同样使用通用示例，保留 VXE 组件的基础样式。主题只覆盖颜色。
 - **Naive UI** 在通用示例中加入下文的回调并绑定 `NConfigProvider`。
 - **自有组件** 可直接读取 `var(--theme-text-primary)` 等语义变量。

@@ -37,6 +37,7 @@ interface PackagedThemeCatalogEntry extends ThemeCatalogItem {
 }
 
 interface PackagedThemeCatalog {
+  arcoBase?: ThemeAssetManifest['arcoBase'];
   schemaVersion: 1;
   packageName: '@jishuya-ui/theme-kit';
   packageVersion: string;
@@ -234,10 +235,16 @@ async function resolveAssetKeys(config: ThemeKitConfig, version: string): Promis
   return [...new Set(config.adapters)].map((name) => ADAPTER_ASSETS[name]);
 }
 
+/** 共享样式只能指向资源根目录中同一哈希的构建产物。 */
+function isArcoBase(base: ThemeAssetManifest['arcoBase']): base is NonNullable<ThemeAssetManifest['arcoBase']> {
+  return !!base && typeof base.hash === 'string' && /^[a-f0-9]{64}$/.test(base.hash)
+    && base.file === 'arco-base.' + base.hash.slice(0, 12) + '.css';
+}
+
 /** 只校验选中的资源，部署清单和文件使用相同的选择结果。 */
 async function validateThemeAssets(
   theme: PackagedThemeCatalogEntry,
-  packageVersion: string,
+  catalog: PackagedThemeCatalog,
   assetKeys: readonly AssetKey[],
 ): Promise<RuntimeThemeManifest> {
   const themeRoot = path.join(PACKAGED_THEME_ROOT, theme.id);
@@ -253,13 +260,17 @@ async function validateThemeAssets(
     throw new Error(`${theme.id}: 主题清单与目录不一致。`);
   }
   if (
-    manifest.packageVersion !== packageVersion ||
+    manifest.packageVersion !== catalog.packageVersion ||
     manifest.resourceVersion !== theme.resourceVersion
   ) {
     throw new Error(`${theme.id}: 主题资源版本与 npm 包不一致。`);
   }
 
   const selected: RuntimeThemeManifest = { ...manifest, assets: {}, assetHashes: {} };
+  if (!assetKeys.includes('arco')) delete selected.arcoBase;
+  else if (!isArcoBase(manifest.arcoBase) || manifest.arcoBase.hash !== catalog.arcoBase?.hash) {
+    throw new Error(theme.id + ': Arco 共享样式与目录不一致。');
+  }
   for (const assetKey of assetKeys) {
     const assetFile = manifest.assets[assetKey];
     const expectedHash = manifest.assetHashes[assetKey];
@@ -320,14 +331,13 @@ async function planCleanup(directory: string, id: string, keep: Set<string>): Pr
 }
 
 /** 只清理本工具管理的已知主题。 */
-async function readPreviousThemeIds(outputRoot: string): Promise<string[]> {
+async function readPreviousCatalog(outputRoot: string): Promise<SyncedThemeCatalog | undefined> {
   const previous = await readFile(path.join(outputRoot, 'catalog.json'), 'utf8').catch((error: NodeJS.ErrnoException) => {
     if (error.code !== 'ENOENT') throw error;
   });
-  if (previous === undefined) return [];
-  const catalog = JSON.parse(previous) as Partial<SyncedThemeCatalog>;
-  if (catalog.packageName !== '@jishuya-ui/theme-kit' || !Array.isArray(catalog.themes)) return [];
-  return catalog.themes.map((theme) => theme.id);
+  if (previous === undefined) return;
+  const catalog = JSON.parse(previous) as SyncedThemeCatalog;
+  if (catalog.packageName === '@jishuya-ui/theme-kit' && Array.isArray(catalog.themes)) return catalog;
 }
 
 /**
@@ -347,11 +357,17 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
   const assetBaseUrl = resolveAssetBaseUrl(config, projectRoot, outputRoot);
   const assetKeys = await resolveAssetKeys(config, catalog.packageVersion);
   const manifests: RuntimeThemeManifest[] = [];
+  const arcoBase = assetKeys.includes('arco') ? catalog.arcoBase : undefined;
+  if (assetKeys.includes('arco')) {
+    if (!isArcoBase(arcoBase)) throw new Error('Arco 共享样式清单无效。');
+    const css = await readFile(path.join(PACKAGED_THEME_ROOT, arcoBase.file));
+    if (sha256(css) !== arcoBase.hash) throw new Error('Arco 共享样式哈希不一致。');
+  }
 
   // 全量同步时限制并发读取的样式文件数量，所有批次通过后才触碰目标目录。
   for (let offset = 0; offset < selectedThemes.length; offset += VALIDATION_BATCH_SIZE) {
     const batch = selectedThemes.slice(offset, offset + VALIDATION_BATCH_SIZE);
-    manifests.push(...await Promise.all(batch.map((theme) => validateThemeAssets(theme, catalog.packageVersion, assetKeys))));
+    manifests.push(...await Promise.all(batch.map((theme) => validateThemeAssets(theme, catalog, assetKeys))));
   }
   const result: SyncThemeResult = {
     assetBaseUrl,
@@ -365,7 +381,13 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
     await checkTarget(current, true);
   }
   await checkTarget(path.join(outputRoot, 'catalog.json'));
-  const previous = new Set(await readPreviousThemeIds(outputRoot));
+  const previousCatalog = await readPreviousCatalog(outputRoot);
+  const previous = new Set(previousCatalog?.themes.map(({ id }) => id));
+  if (arcoBase) await checkTarget(path.join(outputRoot, arcoBase.file));
+  const oldBase = previousCatalog?.arcoBase;
+  const staleBase = isArcoBase(oldBase) && oldBase.file !== arcoBase?.file
+    ? path.join(outputRoot, oldBase.file) : undefined;
+  if (staleBase) await checkTarget(staleBase);
   const selected = new Map(manifests.map((manifest) => [manifest.id, manifest]));
   const affected = catalog.themes.filter(({ id }) => previous.has(id) || selected.has(id));
   const cleanup = new Map<string, string[]>();
@@ -382,6 +404,7 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
   }
   if (options.dryRun) return result;
   await mkdir(outputRoot, { recursive: true });
+  if (arcoBase) await copyFile(path.join(PACKAGED_THEME_ROOT, arcoBase.file), path.join(outputRoot, arcoBase.file));
   for (let offset = 0; offset < manifests.length; offset += VALIDATION_BATCH_SIZE) {
     await Promise.all(manifests.slice(offset, offset + VALIDATION_BATCH_SIZE).map(async (manifest) => {
       const directory = path.join(outputRoot, manifest.id);
@@ -397,6 +420,7 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
 
   const outputCatalog: SyncedThemeCatalog = {
     ...catalog,
+    arcoBase,
     assetBaseUrl,
     syncedAt: new Date().toISOString(),
     themes: selectedThemes,
@@ -407,6 +431,7 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
     'utf8',
   );
   // 新目录生效后，再移除过期文件及不再使用的空目录。
+  if (staleBase) await rm(staleBase, { force: true });
   for (const [id, files] of cleanup) {
     for (const file of files) await rm(file, { force: true });
     if (files.length && !selected.has(id)) {

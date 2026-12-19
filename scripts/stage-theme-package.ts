@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { themeCatalog } from '../packages/theme-kit/src/presets';
-import type { ThemeCatalogItem } from '../packages/theme-kit/src/types';
+import type { ThemeAssetManifest, ThemeCatalogItem } from '../packages/theme-kit/src/types';
 import { WORKSPACE_ROOT } from './shared';
 
 const RELEASE_ROOT = path.join(WORKSPACE_ROOT, 'generated/release');
@@ -16,6 +16,7 @@ interface ReleaseThemeEntry extends ThemeCatalogItem {
 }
 
 interface ReleaseManifest {
+  arcoBase: NonNullable<ThemeAssetManifest['arcoBase']>;
   schemaVersion: 1;
   packageName: '@jishuya-ui/theme-kit';
   packageVersion: string;
@@ -46,6 +47,9 @@ async function main(): Promise<void> {
 
   await rm(PACKAGE_THEME_ROOT, { recursive: true, force: true });
   await mkdir(PACKAGE_THEME_ROOT, { recursive: true });
+  const { arcoBase } = releaseManifest;
+  assert.match(arcoBase.file, /^arco-base\.[a-f0-9]{12}\.css$/);
+  await cp(path.join(RELEASE_ROOT, 'themes', arcoBase.file), path.join(PACKAGE_THEME_ROOT, arcoBase.file));
   for (const theme of releaseManifest.themes) {
     assert.match(theme.id, /^[a-z0-9-]+$/, `主题 ID 不安全：${theme.id}`);
     const normalizedThemePath = theme.path.replaceAll('\\', '/');
@@ -56,6 +60,7 @@ async function main(): Promise<void> {
   }
 
   const catalog = {
+    arcoBase,
     schemaVersion: 1,
     packageName: releaseManifest.packageName,
     packageVersion: releaseManifest.packageVersion,

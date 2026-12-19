@@ -24,7 +24,10 @@ interface ReleaseThemeEntry extends ThemeCatalogItem {
   path: string;
 }
 
+type ArcoBase = NonNullable<ThemeAssetManifest['arcoBase']>;
+
 interface ReleaseManifest {
+  arcoBase: ArcoBase;
   schemaVersion: 1;
   packageName: '@jishuya-ui/theme-kit';
   packageVersion: string;
@@ -54,7 +57,7 @@ function addContentHash(fileName: string, contentHash: string): string {
 }
 
 /** 将一个已生成主题复制为内容哈希资源，并更新它的资源清单。 */
-async function exportTheme(theme: ThemeCatalogItem, outputRoot: string): Promise<ReleaseThemeEntry> {
+async function exportTheme(theme: ThemeCatalogItem, outputRoot: string, arcoBase: ArcoBase): Promise<ReleaseThemeEntry> {
   const sourceDirectory = path.join(SOURCE_ROOT, theme.id);
   const outputDirectory = path.join(outputRoot, 'themes', theme.id);
   const sourceManifest = JSON.parse(
@@ -82,9 +85,11 @@ async function exportTheme(theme: ThemeCatalogItem, outputRoot: string): Promise
     exportedHashes[assetKey] = contentHash;
   }
 
-  const bundleHash = sha256(JSON.stringify(exportedHashes));
+  assert.equal(sourceManifest.arcoBase?.hash, arcoBase.hash, theme.id + ': 共享样式已更新，请重新生成主题');
+  const bundleHash = sha256(JSON.stringify({ ...exportedHashes, arcoBase: arcoBase.hash }));
   const manifest: ThemeAssetManifest = {
     ...sourceManifest,
+    arcoBase,
     generatedAt: new Date().toISOString(),
     resourceVersion: `${sourceManifest.packageVersion}-${bundleHash.slice(0, 12)}`,
     assets: exportedAssets,
@@ -114,11 +119,16 @@ async function exportTheme(theme: ThemeCatalogItem, outputRoot: string): Promise
 async function main(): Promise<void> {
   const selectedThemes = resolveSelectedThemes();
   const outputRoot = resolveWorkspacePath(process.env.THEME_EXPORT_DIR, DEFAULT_OUTPUT_ROOT);
+  const base = await readFile(path.join(SOURCE_ROOT, 'arco-base.css'));
+  const hash = sha256(base);
+  const arcoBase = { file: addContentHash('arco-base.css', hash), hash };
+  await mkdir(path.join(outputRoot, 'themes'), { recursive: true });
+  await writeFile(path.join(outputRoot, 'themes', arcoBase.file), base);
   // 分批导出以限制同时打开的文件数量，并保留目录顺序。
   const entries: ReleaseThemeEntry[] = [];
   for (let offset = 0; offset < selectedThemes.length; offset += EXPORT_BATCH_SIZE) {
     const batch = selectedThemes.slice(offset, offset + EXPORT_BATCH_SIZE);
-    entries.push(...await Promise.all(batch.map((theme) => exportTheme(theme, outputRoot))));
+    entries.push(...await Promise.all(batch.map((theme) => exportTheme(theme, outputRoot, arcoBase))));
   }
   const packageJson = JSON.parse(
     await readFile(path.join(WORKSPACE_ROOT, 'packages/theme-kit/package.json'), 'utf8'),
@@ -129,6 +139,7 @@ async function main(): Promise<void> {
     packageVersion: packageJson.version,
     generatedAt: new Date().toISOString(),
     assetRoot: 'themes',
+    arcoBase,
     themes: entries,
   };
   await mkdir(outputRoot, { recursive: true });

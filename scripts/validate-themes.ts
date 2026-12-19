@@ -14,6 +14,7 @@ import {
 import { allThemes } from '../packages/theme-kit/src/presets';
 import type { ThemeRecipe } from '../packages/theme-kit/src/types';
 import stringersRecipeInputsJson from '../sources/stringers-recipe-inputs.json';
+import { restoreArcoCss } from './arco-css';
 import { sha256, WORKSPACE_ROOT } from './shared';
 
 interface StringersSourceEntry {
@@ -159,6 +160,7 @@ function validateAdapters(theme: ThemeRecipe): void {
   }
 
   const naive = createNaiveThemeOverrides(theme);
+  assert(naive.common?.fontSizeMedium === theme.typography.baseFontSize + 'px', theme.id + ': Naive 中号字号不一致。');
   assert(Object.keys(naive.common ?? {}).length >= 50, `${theme.id}: Naive 公共变量覆盖不足。`);
   assert(Object.keys(naive).length >= 6, `${theme.id}: Naive 组件覆盖不足。`);
   const segmentBackground = naive.Tabs?.colorSegment;
@@ -231,6 +233,8 @@ async function validateArtifacts(): Promise<void> {
     'vxe-colors.css',
     'manifest.json',
   ];
+  const base = await readFile(path.join(outputRoot, 'arco-base.css'), 'utf8');
+  const baseHash = sha256(base);
   for (const theme of allThemes) {
     for (const file of requiredFiles) {
       await access(path.join(outputRoot, theme.id, file));
@@ -242,6 +246,7 @@ async function validateArtifacts(): Promise<void> {
       id: string;
       assets: Record<string, string>;
       assetHashes: Record<string, string>;
+      arcoBase: { file: string; hash: string };
     };
     assert(manifest.schemaVersion === 2, `${theme.id}: 产物清单版本必须为 2。`);
     assert(manifest.id === theme.id, `${theme.id}: 产物清单 ID 不一致。`);
@@ -255,9 +260,11 @@ async function validateArtifacts(): Promise<void> {
     }
     const vxeCss = await readFile(path.join(outputRoot, theme.id, manifest.assets.vxe), 'utf8');
     assert(!/--vxe-[^:]*?(radius|height|width|size|padding|margin|shadow)/.test(vxeCss), `${theme.id}: VXE 产物包含结构变量。`);
+    assert(manifest.arcoBase.file === 'arco-base.css' && manifest.arcoBase.hash === baseHash, theme.id + ': 共享样式无效');
     const arcoCss = await readFile(path.join(outputRoot, theme.id, manifest.assets.arco), 'utf8');
+    assert(arcoCss.startsWith(':root{') && Buffer.byteLength(arcoCss) < 8192, theme.id + ': Arco 变量文件异常');
     assert(
-      arcoCss.endsWith(createArcoComponentCss(theme)),
+      restoreArcoCss(base, arcoCss).endsWith(createArcoComponentCss(theme)),
       `${theme.id}: Arco 多行输入框圆角覆盖缺失。`,
     );
   }

@@ -107,7 +107,7 @@ Vue 和三个组件库由宿主项目提供，主题包使用 peer dependencies�
 ```text
 themes/{theme-id}/
 ├─ semantic.css              # 项目自有组件使用的语义变量
-├─ arco.css                  # 官方 Less 编译得到的完整 Arco CSS
+├─ arco.css                  # 当前主题变量，配合根目录的 arco-base.css 使用
 ├─ arco-vars.less            # 最终采用的 Arco 变量，便于审计
 ├─ naive-overrides.mjs       # NConfigProvider 使用的 GlobalThemeOverrides
 ├─ naive-token-report.json   # 官方基线与 overrides 合并后的审计报告
@@ -134,7 +134,7 @@ Studio 是内部开发工具，不作为最终用户设置页。
 - 第一阶段支持单主题预览；第二阶段增加双 iframe 并排比较和差异摘要。
 - iframe 加载失败时保留上一主题，并显示明确错误，不展示半套主题。
 
-真实项目运行时仍采用全局主题切换：先预加载目标 Arco CSS，加载成功后在同一提交点更新 Arco 样式表、Naive Provider、VXE 明暗标记和项目语义变量。
+真实项目运行时仍采用全局主题切换：首次加载共享 Arco CSS，切换时预加载目标变量，加载成功后在同一提交点更新 Arco 样式表、Naive Provider、VXE 明暗标记和项目语义变量。
 
 ## 7. 第一阶段：架构验证与首批 18 套
 

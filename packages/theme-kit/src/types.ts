@@ -190,6 +190,8 @@ export interface ThemeCatalogItem {
 /** 构建产物清单。 */
 export interface ThemeAssetManifest extends ThemeCatalogItem {
   schemaVersion: 2;
+  /** 相对于主题资源根目录的共享样式，旧版独立 CSS 不需要此项。 */
+  arcoBase?: { file: string; hash: string };
   recipeHash: string;
   packageVersion: string;
   resourceVersion: string;

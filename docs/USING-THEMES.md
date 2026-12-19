@@ -2,7 +2,7 @@
 
 ## 1. 推荐分发方式
 
-本文适用于 0.3.0 的分包和完整包。相较 0.1.1 的 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 872 套。可以让用户选择全部主题，也可以只部署部分主题。
+本文适用于 0.4.0 的分包和完整包。相较 0.1.1 的 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 872 套。可以让用户选择全部主题，也可以只部署部分主题。
 
 **只用 Arco、只用 Naive UI、只用 VXE 或只用自有组件都可以。** Vue 是必需依赖，组件库按项目需要安装。已有 Vue 3.5 项目只需加装主题包。
 
@@ -10,10 +10,10 @@
 
 | 项目使用的组件库 | 安装命令（四选一） | 默认加载的主题资源 |
 |---|---|---|
-| Arco Design Vue | `npm install @jishuya-ui/theme-arco@0.3.0` | Arco CSS |
-| Naive UI | `npm install @jishuya-ui/theme-naive@0.3.0` | Naive 配色 JSON |
-| VXETable / VXE PC UI | `npm install @jishuya-ui/theme-vxe@0.3.0` | VXE 颜色 CSS |
-| 多个组件库或需要完整功能 | `npm install @jishuya-ui/theme-kit@0.3.0` | 三个库的主题和自有组件样式 |
+| Arco Design Vue | `npm install @jishuya-ui/theme-arco@0.4.0` | Arco 共享样式和主题变量 |
+| Naive UI | `npm install @jishuya-ui/theme-naive@0.4.0` | Naive 配色 JSON |
+| VXETable / VXE PC UI | `npm install @jishuya-ui/theme-vxe@0.4.0` | VXE 颜色 CSS |
+| 多个组件库或需要完整功能 | `npm install @jishuya-ui/theme-kit@0.4.0` | 三个库的主题和自有组件样式 |
 
 下文以 Arco 为例。使用其他包时，将 `/config` 和 `/runtime` 前的包名一起替换为所安装的包名。Naive UI 还需绑定 `NConfigProvider`，VXE 项目保留原有基础样式。切换包时先移除旧包，避免同名 CLI 冲突，然后重新执行同步。
 
@@ -64,10 +64,13 @@ export default defineThemeKitConfig({
 
 ### 校验与部署
 
-可先用 `npx jishuya-theme-kit sync --dry-run` 校验选择和资源，不写入文件。正式同步会验证包内 manifest 和 SHA-256，删除上次由 Theme Kit 管理但本次不再启用的主题，再生成所选目录和 `catalog.json`。
+可先用 `npx jishuya-theme-kit sync --dry-run` 校验选择和资源，不写入文件。正式同步会校验清单和 SHA-256，生成所选目录和 `catalog.json` 后清理上次同步的过期资源。
+
+从旧版升级时请重新执行同步，并将新版运行时和新资源一起部署。手动加载 CSS 的项目必须先读取根目录的 `manifest.arcoBase.file` 指向的样式，再加载主题子目录下的 `manifest.assets.arco`。仅使用 Naive UI 或 VXE 时无需部署这两个文件。
 
 ```text
 /generated-themes/catalog.json
+/generated-themes/arco-base.[hash].css
 /generated-themes/light/manifest.json
 /generated-themes/light/arco.[hash].css
 ```
@@ -111,11 +114,11 @@ if (initial) await themeRuntime.apply(initial.id);
 
 用户切换时调用 `await themeRuntime.apply(themeId)`。混用多个库时复用同一个运行时。切换无需重复请求目录。
 
-只用 Arco 时，浏览器读取 `manifest.json` 和 Arco CSS。只用 Naive UI 时，读取清单和配色 JSON。混用时并行请求所选资源。切换适配器后重新同步，CLI 会清理上次清单记录的过期文件。
+只用 Arco 时，浏览器首次读取 `manifest.json`、共享样式和当前主题变量。使用同一个 `ThemeRuntime` 切换主题时只需读取新清单和变量。只用 Naive UI 时，读取清单和配色 JSON。混用时并行请求所选资源。切换适配器后重新同步，CLI 会清理上次清单记录的过期文件。
 
 ### 只用 Arco Design Vue
 
-保留已有的 Arco 组件注册。运行时注入完整 Arco CSS 并同步 `body[arco-theme]`，无须添加 Provider 或导入其他适配器。
+保留已有的 Arco 组件注册。运行时注入共享样式和主题变量并同步 `body[arco-theme]`，无须添加 Provider 或导入其他适配器。
 
 ### 只用 VXETable / VXE PC UI
 

@@ -3,10 +3,7 @@ import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 
-import less from 'less';
-
 import {
-  createArcoComponentCss,
   createArcoLessVariables,
   createArcoVariablesLess,
 } from '../packages/theme-kit/src/adapters/arco';
@@ -16,6 +13,7 @@ import { createVxeColorsCss } from '../packages/theme-kit/src/adapters/vxe';
 import { THEME_ARCHETYPES } from '../packages/theme-kit/src/archetypes';
 import { allThemes, themeCatalog } from '../packages/theme-kit/src/presets';
 import type { ThemeAssetManifest, ThemeRecipe } from '../packages/theme-kit/src/types';
+import { compileArcoThemes, createArcoStyles, restoreArcoCss } from './arco-css';
 import { readPackageVersion, sha256, WORKSPACE_ROOT } from './shared';
 
 interface SizeEntry {
@@ -42,6 +40,7 @@ const OUTPUT_ROOT = path.join(WORKSPACE_ROOT, 'public/generated-themes');
 const ARCO_ROOT = path.join(WORKSPACE_ROOT, 'node_modules/@arco-design/web-vue');
 const GENERATOR_INPUT_FILES = [
   'scripts/build-themes.ts',
+  'scripts/arco-css.ts',
   'packages/theme-kit/src/adapters/arco.ts',
   'packages/theme-kit/src/adapters/naive.ts',
   'packages/theme-kit/src/adapters/semantic.ts',
@@ -75,16 +74,6 @@ async function calculateAssetSize(directory: string, files: string[]): Promise<[
   ];
 }
 
-async function compileArcoCss(theme: ThemeRecipe): Promise<string> {
-  const source = `@import "@arco-design/web-vue/es/index.less";`;
-  const result = await less.render(source, {
-    filename: path.join(WORKSPACE_ROOT, `generated/${theme.id}.less`),
-    javascriptEnabled: true,
-    paths: [path.join(WORKSPACE_ROOT, 'node_modules'), ARCO_ROOT],
-    modifyVars: createArcoLessVariables(theme),
-  });
-  return `${result.css}\n${createArcoComponentCss(theme)}`;
-}
 
 function collectChangedKeys(
   current: Record<string, unknown>,
@@ -135,9 +124,11 @@ async function buildTheme(
   theme: ThemeRecipe,
   versions: Record<string, string>,
   generatorHash: string,
+  arcoBase: NonNullable<ThemeAssetManifest['arcoBase']>,
+  arcoCss: string,
 ): Promise<SizeEntry> {
   const outputDirectory = path.join(OUTPUT_ROOT, theme.id);
-  const recipeHash = sha256(JSON.stringify({ theme, versions, generatorHash }));
+  const recipeHash = sha256(JSON.stringify({ theme, versions, generatorHash, arcoBase, arcoCss }));
   const manifestPath = path.join(outputDirectory, 'manifest.json');
   const requiredFiles = [
     'semantic.css',
@@ -161,7 +152,6 @@ async function buildTheme(
   }
 
   await mkdir(outputDirectory, { recursive: true });
-  const arcoCss = await compileArcoCss(theme);
   const assetContents = {
     semantic: createSemanticCss(theme),
     arco: arcoCss,
@@ -186,6 +176,7 @@ async function buildTheme(
   };
   const manifest: ThemeAssetManifest = {
     schemaVersion: 2,
+    arcoBase,
     recipeHash,
     packageVersion: versions.themeKit,
     resourceVersion: `${versions.themeKit}-${recipeHash.slice(0, 12)}`,
@@ -234,7 +225,7 @@ async function buildTheme(
 }
 
 async function main(): Promise<void> {
-  const selectedThemes = resolveSelectedThemes();
+  let selectedThemes = resolveSelectedThemes();
   const generatorHash = await calculateGeneratorHash();
   const versions = {
     arco: await readPackageVersion(ARCO_ROOT),
@@ -245,9 +236,26 @@ async function main(): Promise<void> {
   };
   await mkdir(OUTPUT_ROOT, { recursive: true });
 
+  // 子集构建仍用全目录计算变量编号，避免覆盖其他主题依赖的共享样式。
+  const originals = await compileArcoThemes(allThemes, versions.arco);
+  const styles = await createArcoStyles(originals);
+  const arcoBase = { file: 'arco-base.css', hash: sha256(styles.css) };
+  const basePath = path.join(OUTPUT_ROOT, arcoBase.file);
+  // 变量编号或布局变化后，旧变量文件不能与新基底混用。
+  if (selectedThemes.length !== allThemes.length &&
+      (!await fileExists(basePath) || sha256(await readFile(basePath)) !== arcoBase.hash)) {
+    console.log('Arco 共享样式已变化，改为全量生成。');
+    selectedThemes = allThemes;
+  }
+  await writeFile(basePath, styles.css);
   const sizeEntries: SizeEntry[] = [];
   for (const theme of selectedThemes) {
-    const entry = await buildTheme(theme, versions, generatorHash);
+    const index = allThemes.indexOf(theme);
+    const entry = await buildTheme(theme, versions, generatorHash, arcoBase, styles.themes[index]);
+    const css = await readFile(path.join(OUTPUT_ROOT, theme.id, 'arco.css'), 'utf8');
+    if (restoreArcoCss(styles.css, css) !== await readFile(originals[index], 'utf8')) {
+      throw new Error(theme.id + ': Arco 共享样式还原失败');
+    }
     sizeEntries.push(entry);
     console.log(
       `${entry.cacheHit ? '缓存' : '生成'} ${theme.id}: ${entry.gzipBytes.toLocaleString()} bytes gzip`,
@@ -257,14 +265,18 @@ async function main(): Promise<void> {
   await Promise.all([
     writeFile(
       path.join(OUTPUT_ROOT, 'catalog.json'),
-      `${JSON.stringify({ schemaVersion: 1, themes: themeCatalog }, null, 2)}\n`,
+      `${JSON.stringify({ schemaVersion: 1, arcoBase, themes: themeCatalog }, null, 2)}\n`,
       'utf8',
     ),
     mkdir(path.join(WORKSPACE_ROOT, 'generated'), { recursive: true }).then(() =>
       Promise.all([
         writeFile(
           path.join(WORKSPACE_ROOT, 'generated/theme-size-report.json'),
-          `${JSON.stringify({ generatedAt: new Date().toISOString(), entries: sizeEntries }, null, 2)}\n`,
+          JSON.stringify({
+            generatedAt: new Date().toISOString(),
+            arcoBase: { rawBytes: Buffer.byteLength(styles.css), gzipBytes: gzipSync(styles.css).length },
+            entries: sizeEntries,
+          }, null, 2) + '\n',
           'utf8',
         ),
         writeFile(

@@ -18,6 +18,7 @@ const ASSET_KEYS = [
 ] as const;
 
 interface ReleaseManifest {
+  arcoBase: NonNullable<ThemeAssetManifest['arcoBase']>;
   schemaVersion: 1;
   packageName: string;
   packageVersion: string;
@@ -56,6 +57,10 @@ async function main(): Promise<void> {
     '默认发布主题目录与源码不一致。',
   );
 
+  const { arcoBase } = releaseManifest;
+  assert.match(arcoBase.hash, /^[a-f0-9]{64}$/);
+  assert.equal(arcoBase.file, 'arco-base.' + arcoBase.hash.slice(0, 12) + '.css');
+  assert.equal(sha256(await readFile(path.join(releaseRoot, 'themes', arcoBase.file))), arcoBase.hash);
   for (const entry of releaseManifest.themes) {
     const recipe = getThemeRecipe(entry.id);
     assert(recipe, `发布清单包含未知主题：${entry.id}`);
@@ -72,6 +77,7 @@ async function main(): Promise<void> {
     assert.equal(manifest.id, entry.id, `${entry.id}: 主题清单 ID 不一致。`);
     assert.equal(manifest.resourceVersion, entry.resourceVersion, `${entry.id}: 资源版本不一致。`);
 
+    assert.deepEqual(manifest.arcoBase, arcoBase);
     for (const assetKey of ASSET_KEYS) {
       const assetFile = manifest.assets[assetKey];
       ensureRelativePath(assetFile, `${entry.id}: ${assetKey} 资源路径不安全。`);
