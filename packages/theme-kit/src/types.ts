@@ -150,6 +150,12 @@ export interface ThemeRecipe {
   compatibility: ThemeCompatibility;
 }
 
+/** 业务项目可按适配器裁剪清单，构建阶段仍要求完整资源。 */
+export type RuntimeThemeManifest = Omit<ThemeAssetManifest, 'assets' | 'assetHashes'> & {
+  assets: Partial<ThemeAssetManifest['assets']>;
+  assetHashes: Partial<ThemeAssetManifest['assetHashes']>;
+};
+
 export type DeepPartial<T> = {
   [Key in keyof T]?: T[Key] extends object ? DeepPartial<T[Key]> : T[Key];
 };

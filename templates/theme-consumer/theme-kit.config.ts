@@ -1,4 +1,4 @@
-import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
+import { defineThemeKitConfig } from '@jishuya-ui/theme-arco/config';
 
 export default defineThemeKitConfig({
   themes: 'all',

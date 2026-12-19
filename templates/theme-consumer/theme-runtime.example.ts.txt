@@ -1,4 +1,4 @@
-import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-arco/runtime';
 
 interface ThemeOption {
   id: string;

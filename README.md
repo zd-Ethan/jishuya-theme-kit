@@ -18,7 +18,11 @@
 
 [查看接入指南](docs/USING-THEMES.md) · [复制运行时模板](templates/theme-consumer/README.md)
 
-## 0.2.0 版本说明
+## 0.3.0 按组件库安装
+
+只用 Arco 的项目安装 `@jishuya-ui/theme-arco` 即可。选择主题时只请求清单和一份 Arco CSS。使用多个组件库时选择完整版 `@jishuya-ui/theme-kit`。
+
+### 主题目录
 
 相较于 [`@jishuya-ui/theme-kit@0.1.1`](https://www.npmjs.com/package/@jishuya-ui/theme-kit)，0.2.0 保留原有 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 **872 套**。其中浅色 452 套、深色 420 套，189 套带有“精选”标签。
 
@@ -35,20 +39,31 @@ Studio 和同步配置共用 40 个分类。已有的主题 ID 列表可以继�
 
 ### 2. 安装 npm 包
 
-顶部 npm 徽章显示 npm 的 `latest` 版本。本页示例使用 0.2.0，可先用 `npm view @jishuya-ui/theme-kit version` 查看当前源的默认版本。
+顶部 npm 徽章显示 npm 的 `latest` 版本。本页示例使用 0.3.0，可先用 `npm view @jishuya-ui/theme-kit version` 查看当前源的默认版本。
 
-```bash
-npm install @jishuya-ui/theme-kit@0.2.0
-```
+**按项目选择一个包即可。** 每个包都包含 872 套主题、同步命令和浏览器运行时。项目仍需安装自己使用的组件库。
 
-本地验证时，在仓库根目录运行 `npm run pack:theme-kit`，再从业务项目安装 `artifacts/npm/jishuya-ui-theme-kit-0.2.0.tgz`。0.1.1 不包含 Stringers 主题和分类同步功能。
+| 项目使用的组件库 | 安装命令（四选一） | 默认加载的主题资源 |
+|---|---|---|
+| Arco Design Vue | `npm install @jishuya-ui/theme-arco@0.3.0` | Arco CSS |
+| Naive UI | `npm install @jishuya-ui/theme-naive@0.3.0` | Naive 配色 JSON |
+| VXETable / VXE PC UI | `npm install @jishuya-ui/theme-vxe@0.3.0` | VXE 颜色 CSS |
+| 多个组件库或需要完整功能 | `npm install @jishuya-ui/theme-kit@0.3.0` | 三个库的主题和自有组件样式 |
+
+下文以 Arco 为例。使用其他包时，将 `/config` 和 `/runtime` 前的包名一起替换为所安装的包名。Naive UI 还需绑定 `NConfigProvider`，VXE 项目保留原有基础样式。切换包时先移除旧包，避免同名 CLI 冲突，然后重新执行同步。
+
+单库版不包含另外两个组件库的主题文件，默认无需配置 `adapters`。四个包都内置自有组件可用的 `--theme-*` 变量。需要在 Arco 项目里使用这些变量时，设置 `adapters: ['arco', 'semantic']` 即可。
+
+完整版兼容旧配置。省略 `adapters` 会同步所有资源，设置 `adapters: ['arco', 'vxe']` 可只部署这两个库的运行时资源。`themes`、`categories` 和 `include` 控制部署哪些主题。浏览器只请求当前主题清单中列出的运行时文件。
+
+本地验证时，在仓库根目录运行 `npm run pack:all`，从 `artifacts/npm/` 安装对应的 `.tgz`。
 
 ### 3. 选择需要的主题
 
 在业务项目根目录创建 `theme-kit.config.ts`。要提供全部 872 套主题，请单独使用 `themes: 'all'`。
 
 ```ts
-import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
+import { defineThemeKitConfig } from '@jishuya-ui/theme-arco/config';
 
 export default defineThemeKitConfig({
   themes: 'all',
@@ -61,6 +76,7 @@ export default defineThemeKitConfig({
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
+| `adapters` | 适配器名称数组 | 否 | 单库版仅支持本库和 `semantic`，完整版可选 `arco`、`naive`、`vxe`、`semantic`，不能为空，重复项自动去重 |
 | `themes` | `'all' \| readonly string[]` | 无 | 同步全部主题，或明确列出需要的主题 ID |
 | `categories` | `readonly ThemeCategoryId[]` | 无 | 按外观或标签选择，匹配任一分类即可 |
 | `include` | `readonly string[]` | 无 | 按主题 ID 单独选择或补充主题 |
@@ -87,9 +103,9 @@ npx jishuya-theme-kit sync
 同步器会执行以下操作：
 
 1. 校验配置和主题 ID。
-2. 校验包内 manifest、资源路径和每个文件的 SHA-256。
-3. 只复制配置选中的主题。
-4. 删除上次由 Theme Kit 管理、但本次已取消启用的主题目录。
+2. 校验包版本、清单、资源路径和所选文件的 SHA-256。
+3. 只复制配置选中的主题和适配器资源。
+4. 清理上次清单中已停用的资源，保留项目自有文件。
 5. 生成业务项目自己的 `catalog.json`。
 
 推荐在业务项目的 `package.json` 中增加显式脚本：
@@ -114,10 +130,7 @@ public/generated-themes/
 ├─ catalog.json
 ├─ light/
 │  ├─ manifest.json
-│  ├─ arco.[hash].css
-│  ├─ semantic.[hash].css
-│  ├─ naive-overrides.[hash].json
-│  └─ vxe-colors.[hash].css
+│  └─ arco.[hash].css
 ├─ dark/
 ├─ inspired-linear/
 └─ …
@@ -130,7 +143,7 @@ public/generated-themes/
 在浏览器端创建 `src/theme/theme-runtime.ts`。主题选择器只需请求一次同步生成的 `catalog.json`，用其中的 `themes` 列表展示名称和 ID。请从 `/runtime` 子入口引入运行时，避免从包根入口导入 `themeCatalog` 或 `allThemes`，把全量配方带进业务前端。
 
 ```ts
-import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-arco/runtime';
 
 const assetBaseUrl = '/generated-themes';
 export const themeRuntime = new ThemeRuntime({
@@ -177,7 +190,7 @@ Arco 项目到这里即可切换主题，运行时会加载完整 CSS 并设置 
 import { computed, shallowRef } from 'vue';
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
 
-import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-naive/runtime';
 
 const isDark = shallowRef(false);
 export const naiveThemeOverrides = shallowRef<GlobalThemeOverrides>({});
@@ -242,7 +255,7 @@ import {
 `ThemeRuntime.apply(themeId)` 会按以下顺序工作：
 
 1. 获取目标主题的 `manifest.json`。
-2. 并行预加载 Arco CSS、语义 CSS、VXE 颜色 CSS 和 Naive overrides。
+2. 只并行请求清单中启用的样式和配置。
 3. 只有全部资源加载成功后，才一次性提交新主题。
 4. 按固定顺序插入新样式，同步移除旧样式并更新主题属性。
 5. 配置了 `storageKey` 时保存主题 ID。
@@ -397,6 +410,8 @@ jishuya-theme-kit --version
 
 ## npm 包入口
 
+三个单库版均提供 `/config` 和 `/runtime` 入口。下表列出完整版的全部入口。
+
 ```text
 @jishuya-ui/theme-kit
 @jishuya-ui/theme-kit/arco
@@ -450,7 +465,7 @@ jishuya-theme-kit --version
 
 ### 只用一个组件库，为什么还能看到其他库的主题请求？
 
-组件库按需安装。0.2.0 的运行时按主题 ID 加载资源，即使只用一个库，也会请求该主题的清单、三份 CSS 和一份 Naive 配色 JSON。它们不包含其他组件库的 JavaScript。请保留同步生成的文件，缺少任一必需资源都会导致切换失败。
+检查是否仍在用 0.2.0 运行时或旧的静态目录。升级运行时和 CLI，在配置中只启用所需适配器，重新执行 `sync` 并一起部署。使用完整包且省略 `adapters` 时仍会加载所有适配器。
 
 ### 安装包包含多套主题，会不会全部进入浏览器？
 
@@ -499,6 +514,8 @@ Studio 使用隔离 iframe 预览真实生成产物，覆盖 Arco、Naive UI 和
 | `npm run capture:visual-baselines` | 生成 2,616 张全页截图和 SHA-256 清单 |
 | `npm run validate:runtime` | 检查异步切换、回调失败回退和重置 |
 | `npm run validate:release` | 校验发布 manifest、路径和资源哈希 |
+| `npm run pack:all` | 构建三个单库版和完整版 |
+| `npm run validate:split` | 独立安装四个包，验证单库全量同步和完整版的 15 种组合 |
 | `npm run prepare:theme-package` | 构建并暂存包含 872 套主题的 npm 包内容 |
 | `npm run validate:theme-package` | 验证包元数据、配置 API 和按需同步 |
 | `npm run pack:theme-kit` | 构建并生成本地 npm 安装包 |

@@ -1,6 +1,8 @@
 name: Publish npm package
 
 on:
+  push:
+    tags: ['v*.*.*']
   release:
     types: [published]
   workflow_dispatch:
@@ -13,12 +15,18 @@ permissions:
   contents: read
   id-token: write
 
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout release
         uses: actions/checkout@v6
+        with:
+          fetch-tags: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -32,16 +40,30 @@ jobs:
 
       - name: Verify release version
         shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version || github.ref_name }}
         run: |
           package_version=$(node -p "require('./packages/theme-kit/package.json').version")
-          requested_version="${{ github.event_name == 'release' && github.event.release.tag_name || inputs.version }}"
-          test "${requested_version#v}" = "${package_version}"
+          test "${REQUESTED_VERSION#v}" = "$package_version"
+          test "$(git rev-parse "refs/tags/v$package_version^{commit}")" = "$GITHUB_SHA"
           echo "PACKAGE_VERSION=${package_version}" >> "${GITHUB_ENV}"
 
       - name: Build and validate package
         run: |
-          npm run pack:theme-kit
+          npm run pack:all
           npm run validate:packed-theme-package
+          npm run validate:split
 
       - name: Publish to npm
-        run: npm publish "artifacts/npm/jishuya-ui-theme-kit-${PACKAGE_VERSION}.tgz" --access public
+        shell: bash
+        run: |
+          failed=0
+          for name in arco naive vxe kit; do
+            package="@jishuya-ui/theme-$name@$PACKAGE_VERSION"
+            if [[ "$(npm view "$package" version 2>/dev/null)" == "$PACKAGE_VERSION" ]]; then
+              echo "$package already published"
+              continue
+            fi
+            npm publish "artifacts/npm/jishuya-ui-theme-${name}-${PACKAGE_VERSION}.tgz" --access public || failed=1
+          done
+          exit "$failed"

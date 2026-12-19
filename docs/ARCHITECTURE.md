@@ -52,6 +52,8 @@ flowchart LR
 
 ## 4. 包入口
 
+`scripts/pack-split.ts` 从已校验的完整版 `@jishuya-ui/theme-kit` 生成三个独立包 `theme-arco`、`theme-naive`、`theme-vxe`。每个单库版内置 CLI、配置、运行时、目录、本库资源和可选的语义 CSS。同步时 CLI 按包名确定默认适配器，检查版本和所选资源的 SHA-256，只写出启用的文件和对应清单。单库版默认只启用本库。完整版未指定 `adapters` 时保留七份产物。
+
 - `@jishuya-ui/theme-kit` 提供 872 套主题目录、分类、Recipe 查询和基础类型，适合开发主题工具。
 - `@jishuya-ui/theme-kit/arco`：Arco Less 变量生成。
 - `@jishuya-ui/theme-kit/naive`：Naive `GlobalThemeOverrides` 和审计报告。
@@ -90,7 +92,7 @@ VXE 产物必须通过颜色变量白名单。任何尺寸、圆角、间距、�
 
 ## 7. 运行时提交与回退
 
-`ThemeRuntime` 读取所选主题的 `manifest.json`，再并行获取 Naive overrides 和三份 CSS。全部加载成功且 Naive 回调完成后，运行时按 Arco、语义、VXE 的顺序插入 `style` 节点，在同一任务内移除旧样式并更新主题属性。
+`ThemeRuntime` 读取所选主题的 `manifest.json`，并行加载清单中的运行时资源。只有启用了 Naive UI 才加载配色并执行宿主回调。资源就绪后，按 Arco、语义、VXE 的顺序插入已选择的样式，在同一任务内移除旧样式并更新对应属性。
 
 宿主回调串行执行，加载失败时保留已提交的主题。新请求会取消尚未完成的加载，重复选择当前主题时直接返回已有清单。业务项目退出运行时时调用 `reset()` 取消请求、卸载样式并清理 Theme Kit 属性。宿主随后清空 Naive overrides，再执行旧主题逻辑。
 

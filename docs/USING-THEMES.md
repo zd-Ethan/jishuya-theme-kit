@@ -2,22 +2,33 @@
 
 ## 1. 推荐分发方式
 
-本文适用于 `@jishuya-ui/theme-kit` 0.2.0。相较 0.1.1 的 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 872 套。可以让用户选择全部主题，也可以只部署部分主题。
+本文适用于 0.3.0 的分包和完整包。相较 0.1.1 的 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 872 套。可以让用户选择全部主题，也可以只部署部分主题。
 
 **只用 Arco、只用 Naive UI、只用 VXE 或只用自有组件都可以。** Vue 是必需依赖，组件库按项目需要安装。已有 Vue 3.5 项目只需加装主题包。
 
-```powershell
-npm install @jishuya-ui/theme-kit@0.2.0
-```
+**按项目选择一个包即可。** 每个包都包含 872 套主题、同步命令和浏览器运行时。项目仍需安装自己使用的组件库。
 
-本地验证时，可在仓库根目录执行 `npm run pack:theme-kit`，再从业务项目安装生成的 `artifacts/npm/jishuya-ui-theme-kit-0.2.0.tgz`。
+| 项目使用的组件库 | 安装命令（四选一） | 默认加载的主题资源 |
+|---|---|---|
+| Arco Design Vue | `npm install @jishuya-ui/theme-arco@0.3.0` | Arco CSS |
+| Naive UI | `npm install @jishuya-ui/theme-naive@0.3.0` | Naive 配色 JSON |
+| VXETable / VXE PC UI | `npm install @jishuya-ui/theme-vxe@0.3.0` | VXE 颜色 CSS |
+| 多个组件库或需要完整功能 | `npm install @jishuya-ui/theme-kit@0.3.0` | 三个库的主题和自有组件样式 |
+
+下文以 Arco 为例。使用其他包时，将 `/config` 和 `/runtime` 前的包名一起替换为所安装的包名。Naive UI 还需绑定 `NConfigProvider`，VXE 项目保留原有基础样式。切换包时先移除旧包，避免同名 CLI 冲突，然后重新执行同步。
+
+单库版不包含另外两个组件库的主题文件，默认无需配置 `adapters`。四个包都内置自有组件可用的 `--theme-*` 变量。需要在 Arco 项目里使用这些变量时，设置 `adapters: ['arco', 'semantic']` 即可。
+
+完整版兼容旧配置。省略 `adapters` 会同步所有资源，设置 `adapters: ['arco', 'vxe']` 可只部署这两个库的运行时资源。`themes`、`categories` 和 `include` 控制部署哪些主题。浏览器只请求当前主题清单中列出的运行时文件。
+
+本地验证时，在仓库根目录运行 `npm run pack:all`，从 `artifacts/npm/` 安装对应的 `.tgz`。
 
 ### 全量同步
 
 在业务项目根目录创建 `theme-kit.config.ts`，或复制[消费模板](../templates/theme-consumer/README.md)。`themes: 'all'` 会将全部主题写入静态目录，增加同步和部署的文件量。浏览器按主题 ID 加载资源。
 
 ```ts
-import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
+import { defineThemeKitConfig } from '@jishuya-ui/theme-arco/config';
 
 export default defineThemeKitConfig({
   themes: 'all',
@@ -59,9 +70,6 @@ export default defineThemeKitConfig({
 /generated-themes/catalog.json
 /generated-themes/light/manifest.json
 /generated-themes/light/arco.[hash].css
-/generated-themes/light/semantic.[hash].css
-/generated-themes/light/naive-overrides.[hash].json
-/generated-themes/light/vxe-colors.[hash].css
 ```
 
 推荐在业务项目中增加显式脚本，并通过 `predev:*`、`prebuild:*` 或 CI 调用：
@@ -85,7 +93,7 @@ export default defineThemeKitConfig({
 以下代码在浏览器中初始化一次，不导入任何组件库。只用 Arco、VXE 或自有组件时，可以直接使用这段代码。使用 Naive UI 时，按下文补充回调和 Provider。
 
 ```ts
-import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-arco/runtime';
 
 const assetBaseUrl = '/generated-themes';
 const themeRuntime = new ThemeRuntime({
@@ -103,7 +111,7 @@ if (initial) await themeRuntime.apply(initial.id);
 
 用户切换时调用 `await themeRuntime.apply(themeId)`。混用多个库时复用同一个运行时。切换无需重复请求目录。
 
-**0.2.0 按主题 ID 加载资源。** 即使项目只用一个库，运行时也会读取所选主题的 `manifest.json`，再并行加载 Arco、语义和 VXE 三份 CSS 及 Naive 配色 JSON。无须安装其他库，部署时请保留这些文件。
+只用 Arco 时，浏览器读取 `manifest.json` 和 Arco CSS。只用 Naive UI 时，读取清单和配色 JSON。混用时并行请求所选资源。切换适配器后重新同步，CLI 会清理上次清单记录的过期文件。
 
 ### 只用 Arco Design Vue
 
@@ -126,7 +134,7 @@ import 'vxe-table/lib/style.css';
 import { computed, shallowRef } from 'vue';
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
 
-import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
+import { ThemeRuntime } from '@jishuya-ui/theme-naive/runtime';
 
 const isDark = shallowRef(false);
 const naiveOverrides = shallowRef<GlobalThemeOverrides>({});

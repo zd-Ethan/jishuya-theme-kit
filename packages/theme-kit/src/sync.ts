@@ -1,13 +1,13 @@
 import { createHash } from 'node:crypto';
-import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, copyFile, lstat, mkdir, readFile, rm, rmdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { tsImport } from 'tsx/esm/api';
 
 import { getThemeCategories, isThemeCategoryId, isThemeTagId } from './categories';
-import type { ThemeKitConfig } from './config';
-import type { ThemeAssetManifest, ThemeCatalogItem } from './types';
+import { ADAPTER_ASSETS, type ThemeKitConfig } from './config';
+import type { RuntimeThemeManifest, ThemeAssetManifest, ThemeCatalogItem } from './types';
 
 const CONFIG_FILE_NAMES = [
   'theme-kit.config.ts',
@@ -86,6 +86,10 @@ function validateConfig(value: unknown): asserts value is ThemeKitConfig {
   }
 
   const config = value as Partial<ThemeKitConfig>;
+  if (config.adapters !== undefined && (
+    !Array.isArray(config.adapters) || !config.adapters.length ||
+    config.adapters.some((name) => typeof name !== 'string' || !Object.hasOwn(ADAPTER_ASSETS, name))
+  )) throw new Error('adapters 必须是非空数组，可选 arco、naive、vxe、semantic。');
   if (config.themes === 'all' && (config.categories !== undefined || config.include !== undefined)) {
     throw new Error("themes: 'all' 不能与 categories 或 include 同时使用。");
   }
@@ -215,15 +219,31 @@ function sha256(content: Buffer): string {
   return createHash('sha256').update(content).digest('hex');
 }
 
-/** 校验包内主题清单与全部资源，避免复制残缺或被篡改的主题目录。 */
+type AssetKey = keyof ThemeAssetManifest['assets'];
+
+/** 单库版内置本库和可选语义样式，完整版兼容原有的全量同步配置。 */
+async function resolveAssetKeys(config: ThemeKitConfig, version: string): Promise<readonly AssetKey[]> {
+  const pkg = JSON.parse(await readFile(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
+  if (pkg.version !== version) throw new Error('主题目录与 CLI 版本不一致，请重新安装。');
+  const library = (['arco', 'naive', 'vxe'] as const).find((name) => pkg.name === '@jishuya-ui/theme-' + name);
+  if (!library && pkg.name !== '@jishuya-ui/theme-kit') throw new Error('无法识别主题包。');
+  if (!config.adapters) return library ? [ADAPTER_ASSETS[library]] : THEME_ASSET_KEYS;
+  if (library && config.adapters.some((name) => name !== library && name !== 'semantic')) {
+    throw new Error(pkg.name + ' 不包含所选组件库，请使用完整版 @jishuya-ui/theme-kit。');
+  }
+  return [...new Set(config.adapters)].map((name) => ADAPTER_ASSETS[name]);
+}
+
+/** 只校验选中的资源，部署清单和文件使用相同的选择结果。 */
 async function validateThemeAssets(
   theme: PackagedThemeCatalogEntry,
   packageVersion: string,
-): Promise<void> {
+  assetKeys: readonly AssetKey[],
+): Promise<RuntimeThemeManifest> {
   const themeRoot = path.join(PACKAGED_THEME_ROOT, theme.id);
   const manifest = JSON.parse(
     await readFile(path.join(themeRoot, 'manifest.json'), 'utf8'),
-  ) as Partial<ThemeAssetManifest>;
+  ) as RuntimeThemeManifest;
   if (
     manifest.schemaVersion !== 2 ||
     manifest.id !== theme.id ||
@@ -239,7 +259,8 @@ async function validateThemeAssets(
     throw new Error(`${theme.id}: 主题资源版本与 npm 包不一致。`);
   }
 
-  for (const assetKey of THEME_ASSET_KEYS) {
+  const selected: RuntimeThemeManifest = { ...manifest, assets: {}, assetHashes: {} };
+  for (const assetKey of assetKeys) {
     const assetFile = manifest.assets[assetKey];
     const expectedHash = manifest.assetHashes[assetKey];
     if (typeof assetFile !== 'string' || !/^[a-f0-9]{64}$/.test(expectedHash ?? '')) {
@@ -250,19 +271,63 @@ async function validateThemeAssets(
     if (sha256(content) !== expectedHash) {
       throw new Error(`${theme.id}: ${assetKey} 资源哈希不一致。`);
     }
+    selected.assets[assetKey] = assetFile;
+    selected.assetHashes[assetKey] = expectedHash!;
+  }
+  return selected;
+}
+
+/** 禁止写入或清理通过符号链接指向的其他目录。 */
+async function checkTarget(target: string, directory = false): Promise<void> {
+  const stat = await lstat(target).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (stat?.isSymbolicLink()) throw new Error(`同步目标不能是符号链接：${target}`);
+  if (stat && (directory ? !stat.isDirectory() : !stat.isFile())) {
+    throw new Error(`同步目标类型不正确：${target}`);
   }
 }
 
-async function readPreviousThemeIds(outputRoot: string): Promise<string[]> {
+/** 预检旧清单，只记录由上次同步生成且已停用的文件。 */
+async function planCleanup(directory: string, id: string, keep: Set<string>): Promise<string[]> {
+  const file = path.join(directory, 'manifest.json');
+  const previous = await readFile(file, 'utf8').catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (previous === undefined) return [];
+  let manifest: RuntimeThemeManifest;
   try {
-    const catalog = JSON.parse(
-      await readFile(path.join(outputRoot, 'catalog.json'), 'utf8'),
-    ) as Partial<SyncedThemeCatalog>;
-    if (catalog.packageName !== '@jishuya-ui/theme-kit' || !Array.isArray(catalog.themes)) return [];
-    return catalog.themes.map((theme) => theme.id).filter((themeId): themeId is string => !!themeId);
+    manifest = JSON.parse(previous);
   } catch {
-    return [];
+    throw new Error(`旧主题清单损坏，请检查 ${file}`);
   }
+  if (manifest?.id !== id || manifest.schemaVersion !== 2 || !manifest.assets || !manifest.assetHashes) {
+    throw new Error(`旧主题清单无效，请检查 ${file}`);
+  }
+  const files: string[] = [];
+  for (const key of THEME_ASSET_KEYS) {
+    const name = manifest.assets?.[key];
+    const digest = manifest.assetHashes?.[key];
+    if (!name || !digest || keep.has(name)) continue;
+    if (!/^(arco|arco-vars|semantic|naive-overrides|naive-token-report|vxe-colors)\.[a-f0-9]{12}\.(css|json|mjs|less)$/.test(name)) continue;
+    if (name.split('.')[1] !== digest.slice(0, 12)) continue;
+    const target = path.join(directory, name);
+    await checkTarget(target);
+    files.push(target);
+  }
+  if (!keep.size) files.push(file);
+  return files;
+}
+
+/** 只清理本工具管理的已知主题。 */
+async function readPreviousThemeIds(outputRoot: string): Promise<string[]> {
+  const previous = await readFile(path.join(outputRoot, 'catalog.json'), 'utf8').catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (previous === undefined) return [];
+  const catalog = JSON.parse(previous) as Partial<SyncedThemeCatalog>;
+  if (catalog.packageName !== '@jishuya-ui/theme-kit' || !Array.isArray(catalog.themes)) return [];
+  return catalog.themes.map((theme) => theme.id);
 }
 
 /**
@@ -280,11 +345,13 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
     throw new Error('outputDir 必须是业务项目内部的子目录。');
   }
   const assetBaseUrl = resolveAssetBaseUrl(config, projectRoot, outputRoot);
+  const assetKeys = await resolveAssetKeys(config, catalog.packageVersion);
+  const manifests: RuntimeThemeManifest[] = [];
 
   // 全量同步时限制并发读取的样式文件数量，所有批次通过后才触碰目标目录。
   for (let offset = 0; offset < selectedThemes.length; offset += VALIDATION_BATCH_SIZE) {
     const batch = selectedThemes.slice(offset, offset + VALIDATION_BATCH_SIZE);
-    await Promise.all(batch.map((theme) => validateThemeAssets(theme, catalog.packageVersion)));
+    manifests.push(...await Promise.all(batch.map((theme) => validateThemeAssets(theme, catalog.packageVersion, assetKeys))));
   }
   const result: SyncThemeResult = {
     assetBaseUrl,
@@ -292,21 +359,40 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
     packageVersion: catalog.packageVersion,
     themeIds: selectedThemes.map((theme) => theme.id),
   };
-  if (options.dryRun) return result;
-
-  await mkdir(outputRoot, { recursive: true });
-  const knownThemeIds = new Set(catalog.themes.map((theme) => theme.id));
-  const selectedThemeIds = new Set(result.themeIds);
-  const previousThemeIds = await readPreviousThemeIds(outputRoot);
-  for (const themeId of previousThemeIds) {
-    if (knownThemeIds.has(themeId) && !selectedThemeIds.has(themeId)) {
-      await rm(path.join(outputRoot, themeId), { recursive: true, force: true });
-    }
+  let current = projectRoot;
+  for (const part of path.relative(projectRoot, outputRoot).split(path.sep)) {
+    current = path.join(current, part);
+    await checkTarget(current, true);
   }
-  for (const theme of selectedThemes) {
-    const targetDirectory = path.join(outputRoot, theme.id);
-    await rm(targetDirectory, { recursive: true, force: true });
-    await cp(path.join(PACKAGED_THEME_ROOT, theme.id), targetDirectory, { recursive: true });
+  await checkTarget(path.join(outputRoot, 'catalog.json'));
+  const previous = new Set(await readPreviousThemeIds(outputRoot));
+  const selected = new Map(manifests.map((manifest) => [manifest.id, manifest]));
+  const affected = catalog.themes.filter(({ id }) => previous.has(id) || selected.has(id));
+  const cleanup = new Map<string, string[]>();
+  // 先预检全部路径和旧清单，避免后面某个主题损坏导致前面的主题被误删。
+  for (let offset = 0; offset < affected.length; offset += VALIDATION_BATCH_SIZE) {
+    await Promise.all(affected.slice(offset, offset + VALIDATION_BATCH_SIZE).map(async ({ id }) => {
+      const directory = path.join(outputRoot, id);
+      await checkTarget(directory, true);
+      await checkTarget(path.join(directory, 'manifest.json'));
+      const keep = new Set(Object.values(selected.get(id)?.assets ?? {}));
+      for (const name of keep) await checkTarget(path.join(directory, name));
+      if (previous.has(id)) cleanup.set(id, await planCleanup(directory, id, keep));
+    }));
+  }
+  if (options.dryRun) return result;
+  await mkdir(outputRoot, { recursive: true });
+  for (let offset = 0; offset < manifests.length; offset += VALIDATION_BATCH_SIZE) {
+    await Promise.all(manifests.slice(offset, offset + VALIDATION_BATCH_SIZE).map(async (manifest) => {
+      const directory = path.join(outputRoot, manifest.id);
+      await mkdir(directory, { recursive: true });
+      const target = path.join(directory, 'manifest.json');
+      for (const key of assetKeys) {
+        const name = manifest.assets[key]!;
+        await copyFile(path.join(PACKAGED_THEME_ROOT, manifest.id, name), path.join(directory, name));
+      }
+      await writeFile(target, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    }));
   }
 
   const outputCatalog: SyncedThemeCatalog = {
@@ -320,5 +406,14 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
     `${JSON.stringify(outputCatalog, null, 2)}\n`,
     'utf8',
   );
+  // 新目录生效后，再移除过期文件及不再使用的空目录。
+  for (const [id, files] of cleanup) {
+    for (const file of files) await rm(file, { force: true });
+    if (files.length && !selected.has(id)) {
+      await rmdir(path.join(outputRoot, id)).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== 'ENOTEMPTY') throw error;
+      });
+    }
+  }
   return result;
 }

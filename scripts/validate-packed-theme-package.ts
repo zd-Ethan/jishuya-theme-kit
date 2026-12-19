@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { access, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { ThemeKitConfig } from '../packages/theme-kit/src/config';
@@ -23,19 +23,6 @@ async function runCommand(command: string, args: string[], cwd: string): Promise
   if (exitCode !== 0) throw new Error(`${command} 执行失败，退出码：${exitCode ?? 'unknown'}`);
 }
 
-async function resolveLatestTarball(): Promise<string> {
-  const entries = (await readdir(PACKAGE_ARTIFACT_ROOT)).filter((fileName) => fileName.endsWith('.tgz'));
-  assert(entries.length > 0, '没有找到 npm pack 产物。');
-  const candidates = await Promise.all(
-    entries.map(async (fileName) => {
-      const filePath = path.join(PACKAGE_ARTIFACT_ROOT, fileName);
-      return { filePath, modifiedAt: (await stat(filePath)).mtimeMs };
-    }),
-  );
-  candidates.sort((left, right) => right.modifiedAt - left.modifiedAt);
-  return candidates[0]!.filePath;
-}
-
 /** 使用已安装的 CLI 同步配置，核对目录顺序、标签及磁盘上实际保留的主题。 */
 async function checkSyncedThemes(binPath: string, config: ThemeKitConfig, expectedIds: string[]): Promise<void> {
   const configPath = 'selection.config.json';
@@ -56,7 +43,9 @@ async function checkSyncedThemes(binPath: string, config: ThemeKitConfig, expect
 
 /** 在隔离项目安装真实 tarball，验证旧版白名单、全量和按分类同步。 */
 async function main(): Promise<void> {
-  const tarballPath = await resolveLatestTarball();
+  const { version } = JSON.parse(await readFile(path.join(WORKSPACE_ROOT, 'packages/theme-kit/package.json'), 'utf8'));
+  const tarballPath = path.join(PACKAGE_ARTIFACT_ROOT, `jishuya-ui-theme-kit-${version}.tgz`);
+  await access(tarballPath);
   const npmCliPath = process.env.npm_execpath;
   if (!npmCliPath) {
     throw new Error('无法定位当前 npm CLI。请通过 npm run validate:packed-theme-package 执行。');

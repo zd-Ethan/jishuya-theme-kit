@@ -1,4 +1,4 @@
-import type { ThemeAppearance, ThemeAssetManifest } from '../types';
+import type { RuntimeThemeManifest, ThemeAppearance } from '../types';
 
 interface NaiveThemeModule {
   appearance: ThemeAppearance;
@@ -18,8 +18,10 @@ export interface ThemeRuntimeOptions {
 
 interface LoadedThemeAssets {
   styles: HTMLStyleElement[];
-  manifest: ThemeAssetManifest;
-  naive: NaiveThemeModule;
+  manifest: RuntimeThemeManifest;
+  naive?: NaiveThemeModule;
+  hasArco: boolean;
+  hasVxe: boolean;
 }
 
 /** 原子加载 Arco、语义、Naive 与 VXE 主题产物。 */
@@ -45,7 +47,7 @@ export class ThemeRuntime {
   }
 
   /** 加载并一次性提交目标主题，加载失败时保留旧主题。 */
-  async apply(themeId: string): Promise<ThemeAssetManifest> {
+  async apply(themeId: string): Promise<RuntimeThemeManifest> {
     // A → B → A 时也要取消 B，避免较慢的请求覆盖最后一次选择。
     this.pending?.abort();
 
@@ -78,14 +80,16 @@ export class ThemeRuntime {
   /** 卸载已提交资源并取消未完成请求，供宿主项目切回旧主题实现。 */
   reset(): void {
     this.pending?.abort();
-    if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
+    const previous = this.activeAssets;
+    if (!previous) return;
+    this.removeStyles(previous.styles);
     this.activeAssets = undefined;
 
     const root = this.document.documentElement;
     root.removeAttribute('data-jishuya-theme');
-    root.removeAttribute('data-vxe-ui-theme');
+    if (previous.hasVxe) root.removeAttribute('data-vxe-ui-theme');
     root.style.removeProperty('color-scheme');
-    this.document.body.removeAttribute('arco-theme');
+    if (previous.hasArco) this.document.body.removeAttribute('arco-theme');
   }
 
   /** 宿主回调失败或被取代时恢复已生效的配色，重置后则交由宿主接管。 */
@@ -93,11 +97,13 @@ export class ThemeRuntime {
     signal.throwIfAborted();
     if (assets === this.activeAssets) return;
     try {
-      await this.onNaiveThemeChange?.(assets.naive.default, assets.naive.appearance, signal);
+      if (assets.naive) {
+        await this.onNaiveThemeChange?.(assets.naive.default, assets.naive.appearance, signal);
+      }
       signal.throwIfAborted();
     } catch (error) {
       const previous = this.activeAssets?.naive;
-      if (previous) {
+      if (assets.naive && previous) {
         await this.onNaiveThemeChange?.(previous.default, previous.appearance, new AbortController().signal);
       }
       throw error;
@@ -106,7 +112,7 @@ export class ThemeRuntime {
     // 同步替换全部样式，避免同一帧内出现两套组件配色。
     this.document.head.append(...assets.styles);
     if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
-    this.commitAttributes(assets.manifest);
+    this.commitAttributes(assets);
     this.activeAssets = assets;
     if (this.storageKey) {
       this.document.defaultView?.localStorage.setItem(this.storageKey, assets.manifest.id);
@@ -117,7 +123,7 @@ export class ThemeRuntime {
     const base = `${this.assetBaseUrl}/${encodeURIComponent(themeId)}`;
     const manifestResponse = await fetch(`${base}/manifest.json`, { signal });
     if (!manifestResponse.ok) throw new Error(`主题清单加载失败：${manifestResponse.status}`);
-    const manifest = (await manifestResponse.json()) as ThemeAssetManifest;
+    const manifest = (await manifestResponse.json()) as RuntimeThemeManifest;
     const assetNames = manifest.assets ?? {
       semantic: 'semantic.css',
       arco: 'arco.css',
@@ -127,7 +133,7 @@ export class ThemeRuntime {
       naiveReport: 'naive-token-report.json',
       vxe: 'vxe-colors.css',
     };
-    const naivePromise: Promise<NaiveThemeModule> = assetNames.naiveJson
+    const naivePromise = assetNames.naiveJson
       ? fetch(`${base}/${assetNames.naiveJson}`, { signal }).then(async (response) => {
           if (!response.ok) throw new Error(`Naive 主题加载失败：${response.status}`);
           const payload = (await response.json()) as {
@@ -136,18 +142,19 @@ export class ThemeRuntime {
           };
           return { appearance: payload.appearance, default: payload.overrides };
         })
-      : (import(/* @vite-ignore */ `${base}/${assetNames.naive}`) as Promise<NaiveThemeModule>);
-    const styleUrls = [
-      `${base}/${assetNames.arco}`,
-      `${base}/${assetNames.semantic}`,
-      `${base}/${assetNames.vxe}`,
-    ];
+      : assetNames.naive
+        ? (import(/* @vite-ignore */ `${base}/${assetNames.naive}`) as Promise<NaiveThemeModule>)
+        : undefined;
+    const styleUrls = [assetNames.arco, assetNames.semantic, assetNames.vxe]
+      .filter((file): file is string => Boolean(file))
+      .map((file) => `${base}/${file}`);
+    if (!naivePromise && !styleUrls.length) throw new Error('主题清单缺少可加载的资源。');
 
     const [naive, styles] = await Promise.all([
       naivePromise,
       Promise.all(styleUrls.map((url) => this.loadStyle(url, signal))),
     ]);
-    return { manifest, naive, styles };
+    return { manifest, naive, styles, hasArco: !!assetNames.arco, hasVxe: !!assetNames.vxe };
   }
 
   private async loadStyle(url: string, signal: AbortSignal): Promise<HTMLStyleElement> {
@@ -163,11 +170,13 @@ export class ThemeRuntime {
     styles.forEach((style) => style.remove());
   }
 
-  private commitAttributes(manifest: ThemeAssetManifest): void {
+  private commitAttributes({ manifest, hasArco, hasVxe }: LoadedThemeAssets): void {
     const root = this.document.documentElement;
     root.dataset.jishuyaTheme = manifest.id;
-    root.dataset.vxeUiTheme = manifest.appearance;
+    if (hasVxe) root.dataset.vxeUiTheme = manifest.appearance;
+    else if (this.activeAssets?.hasVxe) root.removeAttribute('data-vxe-ui-theme');
     root.style.colorScheme = manifest.appearance;
-    this.document.body.setAttribute('arco-theme', manifest.appearance === 'dark' ? 'dark' : 'light');
+    if (hasArco) this.document.body.setAttribute('arco-theme', manifest.appearance);
+    else if (this.activeAssets?.hasArco) this.document.body.removeAttribute('arco-theme');
   }
 }

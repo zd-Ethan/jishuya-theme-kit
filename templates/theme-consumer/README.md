@@ -1,6 +1,6 @@
 # Theme Kit 消费模板
 
-这份模板适用于 `@jishuya-ui/theme-kit` 0.2.0。默认模板只导入主题运行时，可直接用于 Arco、VXE 或自有组件项目。使用 Naive UI 时按下文补充配置。可在[接入指南](../../docs/USING-THEMES.md)中查看安装方式和分类配置。
+模板默认使用 Arco，运行 `npm install @jishuya-ui/theme-arco@0.3.0` 即可。只用 Naive UI 或 VXE 时，改装 `@jishuya-ui/theme-naive` 或 `@jishuya-ui/theme-vxe`。混用多个库时安装完整版 `@jishuya-ui/theme-kit`。四选一，并将配置和运行时示例中的包名一起换成所选包名。详见[接入指南](../../docs/USING-THEMES.md)。
 
 1. 将 [theme-kit.config.ts](theme-kit.config.ts) 放到业务项目根目录。默认 `themes: 'all'` 同步全部主题，也可以改为 `themes: ['light', 'dark']`。
 2. 执行 `npx jishuya-theme-kit sync`，将 `public/generated-themes/` 随应用部署。升级包或调整配置后重新同步。
@@ -36,15 +36,12 @@ onNaiveThemeChange(overrides, appearance) {
 
 ## 主题请求
 
-选择器只读取 `catalog.json`。避免从包根入口导入全部配方。即使只用一个库，0.2.0 也会读取所选主题的 `manifest.json`，再并行加载三份 CSS 和 Naive 配色 JSON。
+选择器读取一次 `catalog.json`。每次切换仅加载所选主题清单和启用的适配器文件。以下为默认 Arco 模板的请求。
 
 ```text
 /generated-themes/catalog.json
 /generated-themes/{theme-id}/manifest.json
-/generated-themes/{theme-id}/semantic.[hash].css
 /generated-themes/{theme-id}/arco.[hash].css
-/generated-themes/{theme-id}/naive-overrides.[hash].json
-/generated-themes/{theme-id}/vxe-colors.[hash].css
 ```
 
 同步后的资源文件名带内容哈希，运行时会根据每套主题的 `manifest.json` 读取实际文件名。不要手动改写 manifest 与资源文件的对应关系。
