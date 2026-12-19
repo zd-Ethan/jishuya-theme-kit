@@ -1,5 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
+// 独立于 Vite preview 的默认端口，避免误用旧构建产物。
+const STUDIO_URL = 'http://127.0.0.1:4174';
+
 export default defineConfig({
   testDir: './tests/visual',
   fullyParallel: false,
@@ -11,15 +14,14 @@ export default defineConfig({
   outputDir: 'artifacts/playwright',
   reporter: 'line',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: STUDIO_URL,
     channel: 'chrome',
     reducedMotion: 'reduce',
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run dev --workspace @jishuya/theme-studio -- --port 4173',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: true,
+    command: 'npm run dev --workspace @jishuya/theme-studio -- --port 4174 --strictPort',
+    url: STUDIO_URL,
     timeout: 120_000,
   },
 });

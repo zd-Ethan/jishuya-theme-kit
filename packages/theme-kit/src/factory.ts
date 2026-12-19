@@ -91,6 +91,7 @@ export function createThemeRecipe(patch: ThemeRecipePatch): ThemeRecipe {
 
   return {
     ...patch,
+    tags: [...new Set(patch.tags ?? [])],
     colors: deriveColors(patch),
     typography: { ...archetype.typography, ...patch.typography },
     shape: { ...archetype.shape, ...patch.shape },

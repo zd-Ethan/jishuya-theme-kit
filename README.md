@@ -5,7 +5,11 @@
 
 面向 Vue 3 项目的可复用主题包与 Theme Studio。它用同一份主题定义，为 **Arco Design Vue、Naive UI、VXETable / VXE PC UI 和项目自有组件**生成一致的主题资源，并提供运行时切换、按需同步、失败回退和资源完整性校验。
 
-当前公开版本为 [`@jishuya-ui/theme-kit@0.1.0`](https://www.npmjs.com/package/@jishuya-ui/theme-kit)，包含 **82 套主题**：8 套 Clip 主题与 74 套 Inspired 主题。
+## 0.2.0 版本说明
+
+相较于 [`@jishuya-ui/theme-kit@0.1.1`](https://www.npmjs.com/package/@jishuya-ui/theme-kit)，0.2.0 保留原有 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 **872 套**。其中浅色 452 套、深色 420 套，189 套带有“精选”标签。
+
+Studio 和同步配置共用 40 个分类。已有的主题 ID 列表可以继续使用。要让用户从完整目录中选择，请用 `themes: 'all'` 同步静态资源，选择器读取 `catalog.json`，浏览器只加载选中主题的资源。参见[全量接入模板](templates/theme-consumer/README.md)。
 
 ## 这是什么
 
@@ -43,21 +47,23 @@ Jishuya Theme Kit 将这些差异收敛到一套主题 Recipe：
 
 ### 2. 安装 npm 包
 
+在业务项目中安装指定版本。
+
 ```bash
-npm install @jishuya-ui/theme-kit
+npm install @jishuya-ui/theme-kit@0.2.0
 ```
 
-安装包包含运行时、类型、同步 CLI 和全部 82 套预构建主题。安装全部主题不等于浏览器会加载全部主题：下一步可以通过白名单只同步项目实际启用的主题。
+本地验证时，在仓库根目录运行 `npm run pack:theme-kit`，再从业务项目安装 `artifacts/npm/jishuya-ui-theme-kit-0.2.0.tgz`。0.1.1 不包含 Stringers 主题和分类同步功能。
 
 ### 3. 选择需要的主题
 
-在业务项目根目录创建 `theme-kit.config.ts`：
+在业务项目根目录创建 `theme-kit.config.ts`。要提供全部 872 套主题，请单独使用 `themes: 'all'`。
 
 ```ts
 import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
 
 export default defineThemeKitConfig({
-  themes: ['light', 'dark', 'inspired-linear'],
+  themes: 'all',
   outputDir: 'public/generated-themes',
   publicBaseUrl: '/generated-themes',
 });
@@ -67,17 +73,22 @@ export default defineThemeKitConfig({
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `themes` | `'all' \| readonly string[]` | 必填 | 同步全部主题，或明确列出需要的主题 ID |
+| `themes` | `'all' \| readonly string[]` | 无 | 同步全部主题，或明确列出需要的主题 ID |
+| `categories` | `readonly ThemeCategoryId[]` | 无 | 按外观或标签选择，匹配任一分类即可 |
+| `include` | `readonly string[]` | 无 | 按主题 ID 单独选择或补充主题 |
 | `outputDir` | `string` | `public/generated-themes` | 主题资源写入目录，必须位于当前项目内部 |
 | `publicBaseUrl` | `string` | 从 `public` 下的输出目录推导 | 浏览器访问主题资源的 URL；输出目录不在 `public` 下时必须显式配置 |
 
-需要同步全部主题时：
+只部署部分主题时，可把 `'all'` 换成 ID 列表，例如 `themes: ['light', 'dark', 'inspired-linear']`。也可以改用分类。下例同步“编辑排版”和“大胆图形”两个分类，再加入 Oat Margin 浅色版。Claude 同时属于两个分类，且出现在 `include` 中，最终仅同步一次。
 
 ```ts
 export default defineThemeKitConfig({
-  themes: 'all',
+  categories: ['editorial-print', 'bold-graphic'],
+  include: ['stringers-brand-claude', 'stringers-mobile-oat-margin-light'],
 });
 ```
+
+`categories: ['dark']` 选择全部 420 套深色主题，`themes: ['dark']` 仅选择 ID 为 `dark` 的一套主题。至少选择一个分类或主题。`themes` 数组、`categories` 和 `include` 取并集并去重。`themes: 'all'` 不能与 `categories` 或 `include` 同时使用。
 
 ### 4. 同步静态资源
 
@@ -89,7 +100,7 @@ npx jishuya-theme-kit sync
 
 1. 校验配置和主题 ID。
 2. 校验包内 manifest、资源路径和每个文件的 SHA-256。
-3. 只复制 `themes` 中启用的主题。
+3. 只复制配置选中的主题。
 4. 删除上次由 Theme Kit 管理、但本次已取消启用的主题目录。
 5. 生成业务项目自己的 `catalog.json`。
 
@@ -120,14 +131,15 @@ public/generated-themes/
 │  ├─ naive-overrides.[hash].json
 │  └─ vxe-colors.[hash].css
 ├─ dark/
-└─ inspired-linear/
+├─ inspired-linear/
+└─ …
 ```
 
 不要手动改写 manifest 或内容哈希文件名。运行时会先读取 manifest，再定位该版本的真实资源文件。
 
 ### 5. 创建主题运行时
 
-例如创建 `src/theme/theme-runtime.ts`：
+在浏览器端创建 `src/theme/theme-runtime.ts`。主题选择器只需请求一次同步生成的 `catalog.json`，用其中的 `themes` 列表展示名称和 ID。请从 `/runtime` 子入口引入运行时，避免从包根入口导入 `themeCatalog` 或 `allThemes`，把全量配方带进业务前端。
 
 ```ts
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
@@ -141,8 +153,9 @@ export const naiveTheme = computed(() =>
   themeAppearance.value === 'dark' ? darkTheme : null,
 );
 
+const assetBaseUrl = '/generated-themes';
 export const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/generated-themes',
+  assetBaseUrl,
   storageKey: 'my-project-theme',
   onNaiveThemeChange(overrides, appearance) {
     naiveThemeOverrides.value = overrides as GlobalThemeOverrides;
@@ -155,19 +168,25 @@ export async function applyProjectTheme(themeId: string): Promise<void> {
   await themeRuntime.apply(themeId);
 }
 
-/** 恢复已保存主题，没有记录时使用默认浅色主题。 */
-export async function restoreProjectTheme(): Promise<void> {
-  await applyProjectTheme(themeRuntime.readStoredThemeId() ?? 'light');
+/** 从同步目录恢复主题，并返回选择器所需的列表。 */
+export async function restoreProjectTheme() {
+  const response = await fetch(`${assetBaseUrl}/catalog.json`);
+  if (!response.ok) throw new Error('主题目录加载失败');
+  const { themes }: { themes: { id: string; name: string }[] } = await response.json();
+  const storedId = themeRuntime.readStoredThemeId();
+  const initial = themes.find(({ id }) => id === storedId) ?? themes[0];
+  if (initial) await applyProjectTheme(initial.id);
+  return themes;
 }
 ```
 
 应用启动时调用：
 
 ```ts
-await restoreProjectTheme();
+const themes = await restoreProjectTheme();
 ```
 
-用户在设置页选择主题时，只需要传入主题 ID：
+在设置页用 `themes` 渲染选项，用户选择时传入对应的 ID。以下调用会切换到已同步的 Linear 主题。
 
 ```ts
 await applyProjectTheme('inspired-linear');
@@ -240,18 +259,20 @@ Arco 不需要额外 Provider：运行时会加载编译后的 Arco CSS，并同
 1. 获取目标主题的 `manifest.json`。
 2. 并行预加载 Arco CSS、语义 CSS、VXE 颜色 CSS 和 Naive overrides。
 3. 只有全部资源加载成功后，才一次性提交新主题。
-4. 下一帧移除旧主题资源，避免切换过程出现半套样式。
+4. 按固定顺序插入新样式，同步移除旧样式并更新主题属性。
 5. 配置了 `storageKey` 时保存主题 ID。
 
-加载失败时，运行时会移除未完成的新资源，并保留上一套已经生效的主题。不要在 `apply()` 失败后立即调用 `reset()`；`reset()` 只用于明确退出 Theme Kit、切回宿主项目旧主题实现的场景。
+连续切换会取消尚未完成的请求，选择已生效的主题会复用当前资源。资源加载失败时，运行时保留上一套已生效的主题。`reset()` 只用于明确退出 Theme Kit、切回宿主项目旧主题实现的场景。
 
-已有旧主题系统的项目，推荐先使用默认关闭的功能开关并行试用：
+已有旧主题系统的项目可先通过默认关闭的功能开关试用。处理错误时可忽略连续切换导致的取消。
 
 ```ts
 try {
   await themeRuntime.apply(themeId);
 } catch (error) {
-  console.warn('主题资源加载失败，已保留上一个生效主题。', error);
+  if (!(error instanceof DOMException && error.name === 'AbortError')) {
+    console.warn('主题切换未完成。', error);
+  }
 }
 ```
 
@@ -271,11 +292,22 @@ jishuya-theme-kit --version
 | `-h, --help` | 显示帮助 |
 | `-v, --version` | 显示版本 |
 
-## 全部 82 套主题
+## 主题目录
 
-当前目录包含 55 套浅色主题、27 套深色主题，覆盖 7 类主题母版：中性、柔和、企业、终端、沉浸、精密和复古。
+主题覆盖浅色和深色两种外观，使用中性、柔和、企业、终端、沉浸、精密和复古 7 类主题母版。Studio 与同步配置共用[分类 ID 和名称](packages/theme-kit/src/categories.ts)，每套主题可以有多个标签。
 
-> `Inspired` 表示从公开视觉语言中抽象颜色、排版、形状和密度意图，不代表对应品牌的官方主题或获得品牌授权。包内不包含第三方 Logo、插画、商标素材或无授权字体文件。
+### Stringers 灵感主题（790 套）
+
+| 来源 | 数量 | 主题 ID 示例 |
+|---|---:|---|
+| 品牌规范 | 300 | `stringers-brand-claude` |
+| 移动风格的浅色或深色版本 | 490 | `stringers-mobile-oat-margin-light`、`stringers-mobile-oat-margin-dark` |
+
+可以在 Studio 按来源和分类查找，也可以在 [Stringers 配方输入](sources/stringers-recipe-inputs.json) 中查询完整 ID 和标签。开发主题工具时，包根入口的 `themeCatalog` 提供全部主题，`THEME_CATEGORIES` 提供分类 ID 和名称。
+
+日常构建使用仓库中的配方，无需联网。运行 `npm run validate:stringers` 可离线检查色板解析及 25 套桌面配色样本。运行 `npm run import:stringers -- --check` 会联网重新获取 300 份品牌规范和 301 份移动规范，对比来源哈希、分类和配色。确认需要更新时再用 `npm run import:stringers` 写入配方。
+
+> `Inspired` 和 `Stringers` 主题借鉴公开的视觉语言，不代表对应品牌的官方主题或获得品牌授权。包内不包含第三方 Logo、插画、商标素材或无授权字体文件。
 
 ### Clip 主题（8 套）
 
@@ -376,7 +408,7 @@ jishuya-theme-kit --version
 | `inspired-x-ai` | xAI | 深色 | 精密 | `#ffffff` | 深色黑白精密界面，适合对话、模型状态和技术信息展示。 |
 | `inspired-zapier` | Zapier | 浅色 | 复古 | `#ff4f00` | 暖白自动化工作区与高辨识度橙色，适合流程和连接管理。 |
 
-业务项目配置中的 `themes` 必须使用表格第一列的主题 ID，而不是显示名称。
+`themes` 数组和 `include` 使用主题 ID。Clip 与 Inspired 的 ID 见上表第一列。
 
 ## npm 包入口
 
@@ -415,7 +447,7 @@ jishuya-theme-kit --version
 | `vxe-colors.[hash].css` | VXETable 与 VXE PC UI 颜色变量 |
 | `semantic.[hash].css` | 项目自有组件使用的语义变量 |
 
-当前 npm 包约 4.60MB，解压后约 41.14MB。体积主要来自 82 套预编译 Arco CSS；业务项目同步和浏览器运行时都可以按主题白名单使用，不会一次加载全部 CSS。
+安装包包含全部 872 套主题。按分类或 ID 同步可减少静态目录的体积。全量同步会增加部署体积，但浏览器仍按所选主题请求资源。
 
 ## 支持版本
 
@@ -431,9 +463,9 @@ jishuya-theme-kit --version
 
 ## 常见问题
 
-### 安装包包含 82 套主题，会不会全部进入浏览器？
+### 安装包包含多套主题，会不会全部进入浏览器？
 
-不会。npm 包包含完整主题资源，`sync` 只复制配置白名单，`ThemeRuntime` 只加载当前主题。业务项目的 JavaScript 也不会把全部主题 CSS 打进同一个入口。
+按上述方式接入时，`sync` 只负责写入静态目录。浏览器从 `catalog.json` 读取选项，`ThemeRuntime` 只为选中的主题加载清单和对应资源。请避免在应用入口遍历所有主题并预加载 CSS。
 
 ### 为什么切换后 Naive UI 没变化？
 
@@ -457,7 +489,7 @@ jishuya-theme-kit --version
 
 ## Theme Studio 与仓库开发
 
-如果只是使用 npm 包，不需要克隆本仓库。只有开发主题、检查组件覆盖或发布新版本时才需要运行 Theme Studio。
+使用 npm 包无需克隆本仓库。如需开发主题或检查组件覆盖，有仓库访问权限的开发者可按以下步骤运行 Theme Studio。
 
 ```bash
 git clone https://github.com/zd-Ethan/jishuya-theme-kit.git
@@ -472,13 +504,16 @@ Studio 使用隔离 iframe 预览真实生成产物，覆盖 Arco、Naive UI 和
 
 | 命令 | 用途 |
 |---|---|
-| `npm run check` | Lint、类型检查和 82 套主题源码校验 |
+| `npm run check` | Lint、类型检查和 872 套主题源码校验 |
 | `npm run build` | 完整检查、主题生成、主题包和 Studio 构建 |
-| `npm run check:visual` | 82 套主题在桌面、平板、手机三个视口中的浏览器门禁 |
-| `npm run capture:visual-baselines` | 生成 246 张全页截图和 SHA-256 清单 |
+| `npm run check:visual` | 872 套主题在桌面、平板、手机三个视口中的浏览器门禁 |
+| `npm run capture:visual-baselines` | 生成 2,616 张全页截图和 SHA-256 清单 |
+| `npm run validate:runtime` | 检查异步切换、回调失败回退和重置 |
 | `npm run validate:release` | 校验发布 manifest、路径和资源哈希 |
-| `npm run prepare:theme-package` | 构建并暂存包含 82 套主题的 npm 包内容 |
+| `npm run prepare:theme-package` | 构建并暂存包含 872 套主题的 npm 包内容 |
 | `npm run validate:theme-package` | 验证包元数据、配置 API 和按需同步 |
+| `npm run pack:theme-kit` | 构建并生成本地 npm 安装包 |
+| `npm run validate:packed-theme-package` | 安装本地包，验证 CLI 的全量、按 ID 和分类同步 |
 | `npm run check:phase-three` | 构建、发布导出、哈希校验和浏览器门禁的完整验收 |
 
 ## 构建流程
@@ -499,7 +534,7 @@ flowchart LR
   I --> J
 ```
 
-主题源码只表达设计意图，构建器按照“官方变量基线 → 主题母版 → 单主题 Recipe”的顺序生成组件库实际消费的产物，避免维护 82 份互相复制的巨型变量文件。
+主题源码只表达设计意图，构建器按照“官方变量基线 → 主题母版 → 单主题 Recipe”的顺序生成组件库实际消费的产物，避免为每套主题重复维护完整的变量文件。
 
 ## 仓库结构
 
@@ -525,7 +560,7 @@ jishuya-theme-kit/
 
 ## 进一步阅读
 
-- [npm 包按需主题接入](docs/USING-THEMES.md)
+- [npm 包全量与按需主题接入](docs/USING-THEMES.md)
 - [架构与产物边界](docs/ARCHITECTURE.md)
 - [Clip 兼容与试点接入](docs/CLIP-COMPATIBILITY.md)
 - [三阶段路线图](docs/ROADMAP.md)

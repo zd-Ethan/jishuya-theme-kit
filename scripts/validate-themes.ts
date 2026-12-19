@@ -13,7 +13,16 @@ import {
 } from '../packages/theme-kit/src/adapters/vxe';
 import { allThemes } from '../packages/theme-kit/src/presets';
 import type { ThemeRecipe } from '../packages/theme-kit/src/types';
+import stringersRecipeInputsJson from '../sources/stringers-recipe-inputs.json';
 import { sha256, WORKSPACE_ROOT } from './shared';
+
+interface StringersSourceEntry {
+  id: string;
+  sourcePath: string;
+  sourceHash: string;
+  tags: string[];
+  sourceType: 'mobile-style' | 'brand-system';
+}
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -78,7 +87,34 @@ async function validateSources(): Promise<void> {
   assert(manifest.schemaVersion === 2, '来源清单版本必须为 2。');
   assert(manifest.entries.length === 82, `来源清单应包含 82 条，当前为 ${manifest.entries.length}。`);
   const manifestById = new Map(manifest.entries.map((entry) => [entry.id, entry]));
+  const stringersInputs = stringersRecipeInputsJson as {
+    schemaVersion: number;
+    mobileStyleCount: number;
+    mobileThemeCount: number;
+    brandStyleCount: number;
+    styles: StringersSourceEntry[];
+  };
+  assert(stringersInputs.schemaVersion === 2, 'Stringers 配方输入版本必须为 2。');
+  assert(stringersInputs.mobileStyleCount === 301, 'Stringers 移动风格数应为 301。');
+  assert(stringersInputs.mobileThemeCount === 490, 'Stringers 移动外观版本数应为 490。');
+  assert(stringersInputs.brandStyleCount === 300, 'Stringers 品牌规范数应为 300。');
+  assert(stringersInputs.styles.length === 790, `Stringers 配方应包含 790 条，当前为 ${stringersInputs.styles.length}。`);
+  assert(new Set(allThemes.map((theme) => theme.name)).size === allThemes.length, '主题全名应能区分所有外观。');
+  const stringersById = new Map(stringersInputs.styles.map((entry) => [entry.id, entry]));
+  assert(stringersById.size === stringersInputs.styles.length, 'Stringers 配方输入存在重复主题 ID。');
+  assert(stringersInputs.styles.filter((entry) => entry.sourceType === 'mobile-style').length === 490, 'Stringers 移动主题数量应为 490。');
+  assert(stringersInputs.styles.filter((entry) => entry.sourceType === 'brand-system').length === 300, 'Stringers 品牌主题数量应为 300。');
   for (const theme of allThemes) {
+    if (theme.source === 'stringers') {
+      const sourceEntry = stringersById.get(theme.id);
+      assert(sourceEntry, `${theme.id}: Stringers 配方输入缺少主题记录。`);
+      assert(sourceEntry.sourcePath === theme.compatibility.sourcePath, `${theme.id}: Stringers 来源路径不一致。`);
+      assert(sourceEntry.sourceHash === theme.compatibility.sourceHash, `${theme.id}: Stringers 来源哈希不一致。`);
+      assert(/^[a-f0-9]{64}$/.test(sourceEntry.sourceHash), `${theme.id}: Stringers 来源哈希格式无效。`);
+      assert(JSON.stringify(sourceEntry.tags) === JSON.stringify(theme.tags), `${theme.id}: Stringers 标签与输入记录不一致。`);
+      stringersById.delete(theme.id);
+      continue;
+    }
     const entry = manifestById.get(theme.id);
     assert(entry, `${theme.id}: 来源清单缺少主题记录。`);
     assert(entry.sourcePath === theme.compatibility.sourcePath, `${theme.id}: 来源路径与 Recipe 不一致。`);
@@ -86,6 +122,7 @@ async function validateSources(): Promise<void> {
     assert(Boolean(entry.importedAt), `${theme.id}: 来源清单缺少导入时间。`);
     await access(path.join(WORKSPACE_ROOT, 'sources', entry.normalizedFile));
   }
+  assert(!stringersById.size, `Stringers 配方存在未构建主题：${[...stringersById.keys()].slice(0, 5).join(', ')}。`);
 }
 
 function validateAdapters(theme: ThemeRecipe): void {
@@ -126,18 +163,18 @@ function validateAdapters(theme: ThemeRecipe): void {
   assert(Object.keys(naive).length >= 6, `${theme.id}: Naive 组件覆盖不足。`);
   const segmentBackground = naive.Tabs?.colorSegment;
   const segmentActiveBackground = naive.Tabs?.tabColorSegment;
-  assert(segmentBackground, `${theme.id}: Naive 分段页签缺少背景色。`);
-  assert(segmentActiveBackground, `${theme.id}: Naive 分段页签缺少激活背景色。`);
+  assert(typeof segmentBackground === 'string' && segmentBackground, `${theme.id}: Naive 分段页签缺少背景色。`);
+  assert(typeof segmentActiveBackground === 'string' && segmentActiveBackground, `${theme.id}: Naive 分段页签缺少激活背景色。`);
   for (const [label, textColor] of [
     ['默认', naive.Tabs?.tabTextColorSegment],
     ['悬停', naive.Tabs?.tabTextColorHoverSegment],
     ['禁用', naive.Tabs?.tabTextColorDisabledSegment],
   ] as const) {
-    assert(textColor, `${theme.id}: Naive 分段页签缺少${label}文字色。`);
+    assert(typeof textColor === 'string' && textColor, `${theme.id}: Naive 分段页签缺少${label}文字色。`);
     validateColorPair(theme.id, `Naive 分段页签${label}文字`, textColor, segmentBackground);
   }
   const segmentActiveTextColor = naive.Tabs?.tabTextColorActiveSegment;
-  assert(segmentActiveTextColor, `${theme.id}: Naive 分段页签缺少激活文字色。`);
+  assert(typeof segmentActiveTextColor === 'string' && segmentActiveTextColor, `${theme.id}: Naive 分段页签缺少激活文字色。`);
   validateColorPair(
     theme.id,
     'Naive 分段页签激活文字',
@@ -153,7 +190,7 @@ function validateAdapters(theme: ThemeRecipe): void {
     ['警告按钮', naive.Button?.textColorWarning, theme.colors.warning],
     ['错误按钮', naive.Button?.textColorError, theme.colors.error],
   ] as const) {
-    assert(textColor, `${theme.id}: Naive ${label}缺少文字色。`);
+    assert(typeof textColor === 'string' && textColor, `${theme.id}: Naive ${label}缺少文字色。`);
     validateColorPair(theme.id, `Naive ${label}文字`, textColor, background);
   }
 
@@ -227,11 +264,15 @@ async function validateArtifacts(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  assert(allThemes.length === 82, `第二阶段主题数量应为 82，当前为 ${allThemes.length}。`);
+  assert(allThemes.length === 872, `主题数量应为 872，当前为 ${allThemes.length}。`);
   assert(allThemes.filter((theme) => theme.source === 'clip').length === 8, 'Clip 主题数量应为 8。');
   assert(allThemes.filter((theme) => theme.source === 'inspired').length === 74, '外部主题数量应为 74。');
+  assert(allThemes.filter((theme) => theme.source === 'stringers').length === 790, 'Stringers 主题数量应为 790。');
   const ids = allThemes.map((theme) => theme.id);
   assert(new Set(ids).size === ids.length, '主题 ID 存在重复。');
+  for (const theme of allThemes) {
+    assert(new Set(theme.tags).size === theme.tags.length, `${theme.id}: 标签存在重复。`);
+  }
 
   for (const theme of allThemes) {
     assert(theme.compatibility.sourceHash !== 'pending-import', `${theme.id}: 缺少来源哈希。`);

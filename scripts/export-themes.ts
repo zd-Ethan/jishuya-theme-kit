@@ -8,6 +8,7 @@ import { sha256, WORKSPACE_ROOT } from './shared';
 
 const SOURCE_ROOT = path.join(WORKSPACE_ROOT, 'public/generated-themes');
 const DEFAULT_OUTPUT_ROOT = path.join(WORKSPACE_ROOT, 'generated/release');
+const EXPORT_BATCH_SIZE = 16;
 const ASSET_KEYS = [
   'semantic',
   'arco',
@@ -103,6 +104,7 @@ async function exportTheme(theme: ThemeCatalogItem, outputRoot: string): Promise
     source: theme.source,
     appearance: theme.appearance,
     archetype: theme.archetype,
+    tags: theme.tags,
     swatches: theme.swatches,
     resourceVersion: manifest.resourceVersion,
     path: `themes/${theme.id}`,
@@ -112,7 +114,12 @@ async function exportTheme(theme: ThemeCatalogItem, outputRoot: string): Promise
 async function main(): Promise<void> {
   const selectedThemes = resolveSelectedThemes();
   const outputRoot = resolveWorkspacePath(process.env.THEME_EXPORT_DIR, DEFAULT_OUTPUT_ROOT);
-  const entries = await Promise.all(selectedThemes.map((theme) => exportTheme(theme, outputRoot)));
+  // 分批导出以限制同时打开的文件数量，并保留目录顺序。
+  const entries: ReleaseThemeEntry[] = [];
+  for (let offset = 0; offset < selectedThemes.length; offset += EXPORT_BATCH_SIZE) {
+    const batch = selectedThemes.slice(offset, offset + EXPORT_BATCH_SIZE);
+    entries.push(...await Promise.all(batch.map((theme) => exportTheme(theme, outputRoot))));
+  }
   const packageJson = JSON.parse(
     await readFile(path.join(WORKSPACE_ROOT, 'packages/theme-kit/package.json'), 'utf8'),
   ) as { version: string };

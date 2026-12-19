@@ -3,6 +3,8 @@ import { spawn } from 'node:child_process';
 import { access, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import type { ThemeKitConfig } from '../packages/theme-kit/src/config';
+import { themeCatalog } from '../packages/theme-kit/src/presets';
 import { WORKSPACE_ROOT } from './shared';
 
 const PACKAGE_ARTIFACT_ROOT = path.join(WORKSPACE_ROOT, 'artifacts/npm');
@@ -34,7 +36,25 @@ async function resolveLatestTarball(): Promise<string> {
   return candidates[0]!.filePath;
 }
 
-/** 在隔离项目安装真实 tarball，并验证包内 CLI 与主题白名单。 */
+/** 使用已安装的 CLI 同步配置，核对目录顺序、标签及磁盘上实际保留的主题。 */
+async function checkSyncedThemes(binPath: string, config: ThemeKitConfig, expectedIds: string[]): Promise<void> {
+  const configPath = 'selection.config.json';
+  await writeFile(path.join(SMOKE_ROOT, configPath), JSON.stringify(config), 'utf8');
+  await runCommand(process.execPath, [binPath, 'sync', '--config', configPath], SMOKE_ROOT);
+  const outputRoot = path.join(SMOKE_ROOT, 'public/generated-themes');
+  const catalog = JSON.parse(await readFile(path.join(outputRoot, 'catalog.json'), 'utf8')) as {
+    themes: Array<{ id: string; tags: string[] }>;
+  };
+  assert.deepEqual(catalog.themes.map(({ id }) => id), expectedIds);
+  assert.deepEqual((await readdir(outputRoot)).sort(), ['catalog.json', ...expectedIds].sort());
+  const tagsById = new Map(themeCatalog.map(({ id, tags }) => [id, tags]));
+  for (const theme of catalog.themes) {
+    assert.deepEqual(theme.tags, tagsById.get(theme.id), `${theme.id}: 同步后标签与源码不一致。`);
+    await access(path.join(outputRoot, theme.id, 'manifest.json'));
+  }
+}
+
+/** 在隔离项目安装真实 tarball，验证旧版白名单、全量和按分类同步。 */
 async function main(): Promise<void> {
   const tarballPath = await resolveLatestTarball();
   const npmCliPath = process.env.npm_execpath;
@@ -84,6 +104,23 @@ export default defineThemeKitConfig({
     assert.deepEqual(
       catalog.themes.map((theme) => theme.id),
       ['light', 'dark', 'inspired-linear'],
+    );
+    await checkSyncedThemes(binPath, { themes: 'all' }, themeCatalog.map(({ id }) => id));
+    await checkSyncedThemes(
+      binPath,
+      { categories: ['editorial-print'] },
+      themeCatalog.filter(({ tags }) => tags.includes('editorial-print')).map(({ id }) => id),
+    );
+    await checkSyncedThemes(
+      binPath,
+      {
+        categories: ['editorial-print', 'bold-graphic'],
+        include: ['stringers-brand-claude', 'stringers-mobile-oat-margin-light', 'inspired-linear', 'inspired-linear'],
+      },
+      themeCatalog.filter(({ id, tags }) =>
+        tags.includes('editorial-print') || tags.includes('bold-graphic') ||
+        id === 'inspired-linear' || id === 'stringers-mobile-oat-margin-light',
+      ).map(({ id }) => id),
     );
   } finally {
     await rm(SMOKE_ROOT, { recursive: true, force: true });

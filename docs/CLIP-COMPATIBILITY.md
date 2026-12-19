@@ -1,6 +1,8 @@
 # Clip 兼容与试点接入
 
-## 1. 当前结论
+## 1. 试点范围
+
+本文记录 Clip 的 8 套主题试点。0.2.0 的 872 套主题不会自动加入 Clip 的设置页。新项目请参阅 [npm 包接入指南](USING-THEMES.md)。
 
 第二阶段已在 `D:\project\clip` 完成默认关闭的 Theme Kit 试点接入，但没有删除或替换旧主题实现。以下旧文件仍是强制兼容边界：
 
@@ -22,7 +24,7 @@ Clip 使用两个构建环境变量：
 | `VITE_CLIP_THEME_KIT_ENABLED` | 非 `true`，即关闭 | 仅显式设置为 `true` 时启用新运行时 |
 | `VITE_CLIP_THEME_KIT_ASSET_BASE_URL` | `/generated-themes` | 生成主题资源根地址 |
 
-本地试用示例：
+本地试用前，先在 Theme Kit 仓库执行 `npm run generate:themes`，然后用 `npm run dev --workspace @jishuya/theme-studio -- --port 5180 --strictPort` 在指定端口运行 Studio。以下命令在 Clip 仓库执行。
 
 ```powershell
 $env:VITE_CLIP_THEME_KIT_ENABLED='true'
@@ -30,7 +32,7 @@ $env:VITE_CLIP_THEME_KIT_ASSET_BASE_URL='http://127.0.0.1:5180/generated-themes'
 npm run dev:editor
 ```
 
-试点依赖使用 `@jishuya/theme-kit: file:../jishuya-theme-kit/packages/theme-kit`。这是本地联调方式，不代表第三阶段的正式包发布策略。
+试点曾通过 `@jishuya/theme-kit: file:../jishuya-theme-kit/packages/theme-kit` 本地联调。正式包名为 `@jishuya-ui/theme-kit`。
 
 ## 3. 切换与失败回退
 
@@ -64,7 +66,7 @@ Clip 继续使用 `clip-theme-preference` 保存主题 ID，并支持 `?theme={i
 
 这是一条源码契约检查，不能代替浏览器视觉回归。第二阶段浏览器验收已覆盖开关关闭、开启、明暗切换和资源地址不可用四条路径。
 
-## 6. 第三阶段仍不修改 Clip
+## 6. 升级边界
 
 第三阶段只在 Theme Kit 仓库内完成正式包、静态资源、复制模板、视觉基线和依赖变量 diff。Clip 的默认开关、旧 CSS、旧 Naive 主题职责和设置页不会自动改变。
 

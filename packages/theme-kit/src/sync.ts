@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 import { tsImport } from 'tsx/esm/api';
 
+import { getThemeCategories, isThemeCategoryId, isThemeTagId } from './categories';
 import type { ThemeKitConfig } from './config';
 import type { ThemeAssetManifest, ThemeCatalogItem } from './types';
 
@@ -19,6 +20,7 @@ const CONFIG_FILE_NAMES = [
 ] as const;
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, '..');
 const PACKAGED_THEME_ROOT = path.join(PACKAGE_ROOT, 'themes');
+const VALIDATION_BATCH_SIZE = 16;
 const THEME_ID_PATTERN = /^[a-z0-9-]+$/;
 const THEME_ASSET_KEYS = [
   'semantic',
@@ -77,19 +79,28 @@ function ensureSafeRelativePath(value: string, label: string): void {
   }
 }
 
+/** 校验独立主题、分类与全量模式的组合，避免无效选择改写已有资源。 */
 function validateConfig(value: unknown): asserts value is ThemeKitConfig {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error('Theme Kit 配置必须是对象。');
   }
 
   const config = value as Partial<ThemeKitConfig>;
-  if (
-    config.themes !== 'all' &&
-    (!Array.isArray(config.themes) ||
-      config.themes.length === 0 ||
-      config.themes.some((themeId) => typeof themeId !== 'string' || !themeId))
-  ) {
-    throw new Error('themes 必须是 all 或至少包含一个有效主题 ID。');
+  if (config.themes === 'all' && (config.categories !== undefined || config.include !== undefined)) {
+    throw new Error("themes: 'all' 不能与 categories 或 include 同时使用。");
+  }
+  for (const key of ['themes', 'categories', 'include'] as const) {
+    const ids = config[key];
+    if (ids === undefined || (key === 'themes' && ids === 'all')) continue;
+    if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim())) {
+      throw new Error(`${key} 必须是由非空 ID 组成的数组。`);
+    }
+  }
+  if (!config.themes?.length && !config.categories?.length && !config.include?.length) {
+    throw new Error('主题选择需提供有效的 themes、categories 或 include。');
+  }
+  for (const category of config.categories ?? []) {
+    if (!isThemeCategoryId(category)) throw new Error(`配置包含未知分类：${category}`);
   }
   if (
     config.outputDir !== undefined &&
@@ -140,6 +151,7 @@ async function loadConfig(configPath: string): Promise<ThemeKitConfig> {
   return config;
 }
 
+/** 在选择资源前检查包内目录，确保外观与标签可用于分类。 */
 async function readPackagedCatalog(): Promise<PackagedThemeCatalog> {
   const catalog = JSON.parse(
     await readFile(path.join(PACKAGED_THEME_ROOT, 'catalog.json'), 'utf8'),
@@ -153,8 +165,14 @@ async function readPackagedCatalog(): Promise<PackagedThemeCatalog> {
     throw new Error('npm 包中的主题目录格式无效。');
   }
   for (const theme of catalog.themes) {
-    if (!THEME_ID_PATTERN.test(theme.id) || typeof theme.resourceVersion !== 'string') {
+    if (typeof theme.id !== 'string' || !THEME_ID_PATTERN.test(theme.id) || typeof theme.resourceVersion !== 'string') {
       throw new Error(`npm 包中的主题目录项无效：${theme.id ?? 'unknown'}`);
+    }
+    if (theme.appearance !== 'light' && theme.appearance !== 'dark') {
+      throw new Error(`${theme.id}: npm 包中的主题外观无效。`);
+    }
+    if (!Array.isArray(theme.tags) || theme.tags.some((tag) => typeof tag !== 'string' || !isThemeTagId(tag))) {
+      throw new Error(`${theme.id}: npm 包中的主题标签无效。`);
     }
   }
   if (new Set(catalog.themes.map((theme) => theme.id)).size !== catalog.themes.length) {
@@ -163,22 +181,23 @@ async function readPackagedCatalog(): Promise<PackagedThemeCatalog> {
   return catalog as PackagedThemeCatalog;
 }
 
+/** 仅按 ID 时保留配置顺序。按分类时取分类与显式 ID 的并集，按目录顺序输出。 */
 function resolveSelectedThemes(
-  selection: ThemeKitConfig['themes'],
+  config: ThemeKitConfig,
   catalog: PackagedThemeCatalog,
 ): PackagedThemeCatalogEntry[] {
-  if (selection === 'all') return catalog.themes;
-  if (!Array.isArray(selection) || selection.length === 0) {
-    throw new Error('themes 必须是 all 或至少包含一个主题 ID。');
-  }
-
-  const uniqueIds = [...new Set(selection)];
+  if (config.themes === 'all') return catalog.themes;
+  const categories = new Set(config.categories);
+  const explicitIds = new Set([...(config.themes ?? []), ...(config.include ?? [])]);
   const themeMap = new Map(catalog.themes.map((theme) => [theme.id, theme]));
-  const unknownIds = uniqueIds.filter((themeId) => !themeMap.has(themeId));
+  const unknownIds = [...explicitIds].filter((themeId) => !themeMap.has(themeId));
   if (unknownIds.length > 0) {
     throw new Error(`配置包含未知主题：${unknownIds.join(', ')}`);
   }
-  return uniqueIds.map((themeId) => themeMap.get(themeId)!);
+  if (!categories.size) return [...explicitIds].map((themeId) => themeMap.get(themeId)!);
+  return catalog.themes.filter(({ id, appearance, tags }) =>
+    explicitIds.has(id) || getThemeCategories(appearance, tags).some((category) => categories.has(category)),
+  );
 }
 
 function resolveAssetBaseUrl(config: ThemeKitConfig, projectRoot: string, outputRoot: string): string {
@@ -255,16 +274,18 @@ export async function syncThemes(options: SyncThemeOptions = {}): Promise<SyncTh
   const configPath = await resolveConfigPath(projectRoot, options.configPath);
   const config = await loadConfig(configPath);
   const catalog = await readPackagedCatalog();
-  const selectedThemes = resolveSelectedThemes(config.themes, catalog);
+  const selectedThemes = resolveSelectedThemes(config, catalog);
   const outputRoot = path.resolve(projectRoot, config.outputDir?.trim() || 'public/generated-themes');
   if (!isPathInside(projectRoot, outputRoot)) {
     throw new Error('outputDir 必须是业务项目内部的子目录。');
   }
   const assetBaseUrl = resolveAssetBaseUrl(config, projectRoot, outputRoot);
 
-  await Promise.all(
-    selectedThemes.map((theme) => validateThemeAssets(theme, catalog.packageVersion)),
-  );
+  // 全量同步时限制并发读取的样式文件数量，所有批次通过后才触碰目标目录。
+  for (let offset = 0; offset < selectedThemes.length; offset += VALIDATION_BATCH_SIZE) {
+    const batch = selectedThemes.slice(offset, offset + VALIDATION_BATCH_SIZE);
+    await Promise.all(batch.map((theme) => validateThemeAssets(theme, catalog.packageVersion)));
+  }
   const result: SyncThemeResult = {
     assetBaseUrl,
     outputDirectory: outputRoot,

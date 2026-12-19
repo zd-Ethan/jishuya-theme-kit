@@ -12,6 +12,7 @@ export interface ThemeRuntimeOptions {
   onNaiveThemeChange?: (
     overrides: Record<string, unknown>,
     appearance: ThemeAppearance,
+    signal: AbortSignal,
   ) => void | Promise<void>;
 }
 
@@ -28,7 +29,8 @@ export class ThemeRuntime {
   private readonly storageKey?: string;
   private readonly onNaiveThemeChange?: ThemeRuntimeOptions['onNaiveThemeChange'];
   private activeAssets?: LoadedThemeAssets;
-  private requestId = 0;
+  private pending?: AbortController;
+  private committing: Promise<void> = Promise.resolve();
 
   constructor(options: ThemeRuntimeOptions) {
     this.document = options.document ?? document;
@@ -44,30 +46,27 @@ export class ThemeRuntime {
 
   /** 加载并一次性提交目标主题，加载失败时保留旧主题。 */
   async apply(themeId: string): Promise<ThemeAssetManifest> {
-    const currentRequestId = ++this.requestId;
-    const assets = await this.loadAssets(themeId);
+    // A → B → A 时也要取消 B，避免较慢的请求覆盖最后一次选择。
+    this.pending?.abort();
 
-    if (currentRequestId !== this.requestId) {
-      this.removeStyles(assets.styles);
-      throw new Error(`主题 ${themeId} 的加载请求已被更新请求替代。`);
+    const request = new AbortController();
+    this.pending = request;
+    try {
+      const assets = this.activeAssets?.manifest.id === themeId
+        ? this.activeAssets
+        : await this.loadAssets(themeId, request.signal);
+      request.signal.throwIfAborted();
+      // 资源并行下载，宿主回调串行提交，避免过期的异步回调覆盖后续主题。
+      const commit = this.committing.then(() => this.commit(assets, request.signal));
+      this.committing = commit.catch(() => undefined);
+      await commit;
+      return assets.manifest;
+    } catch (error) {
+      request.abort();
+      throw error;
+    } finally {
+      if (this.pending === request) this.pending = undefined;
     }
-
-    await this.onNaiveThemeChange?.(assets.naive.default, assets.naive.appearance);
-    const previousAssets = this.activeAssets;
-    this.commitAttributes(assets.manifest);
-    assets.styles.forEach((style) => {
-      style.media = 'all';
-    });
-    this.activeAssets = assets;
-
-    this.document.defaultView?.requestAnimationFrame(() => {
-      if (previousAssets) this.removeStyles(previousAssets.styles);
-    });
-
-    if (this.storageKey) {
-      this.document.defaultView?.localStorage.setItem(this.storageKey, themeId);
-    }
-    return assets.manifest;
   }
 
   /** 读取持久化主题 ID，不负责验证其是否存在。 */
@@ -78,7 +77,7 @@ export class ThemeRuntime {
 
   /** 卸载已提交资源并取消未完成请求，供宿主项目切回旧主题实现。 */
   reset(): void {
-    this.requestId += 1;
+    this.pending?.abort();
     if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
     this.activeAssets = undefined;
 
@@ -89,9 +88,34 @@ export class ThemeRuntime {
     this.document.body.removeAttribute('arco-theme');
   }
 
-  private async loadAssets(themeId: string): Promise<LoadedThemeAssets> {
+  /** 宿主回调失败或被取代时恢复已生效的配色，重置后则交由宿主接管。 */
+  private async commit(assets: LoadedThemeAssets, signal: AbortSignal): Promise<void> {
+    signal.throwIfAborted();
+    if (assets === this.activeAssets) return;
+    try {
+      await this.onNaiveThemeChange?.(assets.naive.default, assets.naive.appearance, signal);
+      signal.throwIfAborted();
+    } catch (error) {
+      const previous = this.activeAssets?.naive;
+      if (previous) {
+        await this.onNaiveThemeChange?.(previous.default, previous.appearance, new AbortController().signal);
+      }
+      throw error;
+    }
+
+    // 同步替换全部样式，避免同一帧内出现两套组件配色。
+    this.document.head.append(...assets.styles);
+    if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
+    this.commitAttributes(assets.manifest);
+    this.activeAssets = assets;
+    if (this.storageKey) {
+      this.document.defaultView?.localStorage.setItem(this.storageKey, assets.manifest.id);
+    }
+  }
+
+  private async loadAssets(themeId: string, signal: AbortSignal): Promise<LoadedThemeAssets> {
     const base = `${this.assetBaseUrl}/${encodeURIComponent(themeId)}`;
-    const manifestResponse = await fetch(`${base}/manifest.json`);
+    const manifestResponse = await fetch(`${base}/manifest.json`, { signal });
     if (!manifestResponse.ok) throw new Error(`主题清单加载失败：${manifestResponse.status}`);
     const manifest = (await manifestResponse.json()) as ThemeAssetManifest;
     const assetNames = manifest.assets ?? {
@@ -104,7 +128,7 @@ export class ThemeRuntime {
       vxe: 'vxe-colors.css',
     };
     const naivePromise: Promise<NaiveThemeModule> = assetNames.naiveJson
-      ? fetch(`${base}/${assetNames.naiveJson}`).then(async (response) => {
+      ? fetch(`${base}/${assetNames.naiveJson}`, { signal }).then(async (response) => {
           if (!response.ok) throw new Error(`Naive 主题加载失败：${response.status}`);
           const payload = (await response.json()) as {
             appearance: ThemeAppearance;
@@ -119,25 +143,19 @@ export class ThemeRuntime {
       `${base}/${assetNames.vxe}`,
     ];
 
-    const styles: HTMLStyleElement[] = [];
-    try {
-      const naive = await naivePromise;
-      for (const url of styleUrls) styles.push(await this.loadStyle(url));
-      return { manifest, naive, styles };
-    } catch (error) {
-      this.removeStyles(styles);
-      throw error;
-    }
+    const [naive, styles] = await Promise.all([
+      naivePromise,
+      Promise.all(styleUrls.map((url) => this.loadStyle(url, signal))),
+    ]);
+    return { manifest, naive, styles };
   }
 
-  private async loadStyle(url: string): Promise<HTMLStyleElement> {
-    const response = await fetch(url);
+  private async loadStyle(url: string, signal: AbortSignal): Promise<HTMLStyleElement> {
+    const response = await fetch(url, { signal });
     if (!response.ok) throw new Error(`主题样式加载失败：${response.status} ${url}`);
     const style = this.document.createElement('style');
-    style.media = 'not all';
     style.dataset.jishuyaThemeAsset = 'true';
     style.textContent = await response.text();
-    this.document.head.append(style);
     return style;
   }
 

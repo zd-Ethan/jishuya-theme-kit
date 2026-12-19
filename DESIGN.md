@@ -21,13 +21,13 @@ components:
 
 ## Layout
 
-- 桌面端使用 280px 左侧目录、固定顶部摘要和可滚动 iframe 预览区。
+- 桌面端使用 292px 左侧目录、固定顶部摘要和可滚动 iframe 预览区。
 - 窄屏下主题目录变为顶部区域，预览 iframe 占满剩余宽度。
-- iframe 内部并排展示 Arco、Naive UI、VXETable；第二阶段支持两个 iframe 对比不同主题。
+- iframe 内部展示 Arco、Naive UI 和 VXETable。对比模式使用两个 iframe 分别展示 A、B 主题。
 
 ## Interaction
 
-- 主题搜索和来源筛选始终可见。
+- 主题目录支持搜索、来源、母版和分类筛选。多选分类取并集，可一键清空。长目录需支持键盘导航和滚动定位。
 - 预览 iframe 只加载真实构建产物，不使用 Studio 专属主题映射。
-- 完整 Arco CSS 加载成功后，再在同一提交点更新语义变量、Naive Provider 和 VXE 明暗模式。
+- 并行加载所选主题的 Arco、语义和 VXE 样式及 Naive overrides，全部就绪后统一切换。
 - 加载失败时保留上一主题并显示错误，不展示半套主题。

@@ -30,6 +30,8 @@ import {
 } from 'naive-ui';
 import { ref } from 'vue';
 
+import { themeCatalog } from '@jishuya-ui/theme-kit';
+
 const inputValue = ref('主题变量预览');
 const selectedValue = ref('medium');
 const numberValue = ref(82);
@@ -191,7 +193,7 @@ const densityOptions = [
         <NCard title="公共变量" size="small">
           <template #header-extra>
             <NTag size="small">
-              82 套
+              {{ themeCatalog.length }} 套
             </NTag>
           </template>
           <NSpace align="center">

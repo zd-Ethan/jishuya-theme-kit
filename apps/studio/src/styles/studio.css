@@ -69,6 +69,10 @@ select:focus-visible {
   background: var(--shell-surface);
 }
 
+.theme-sidebar:has(.selection-target) {
+  grid-template-rows: auto auto auto auto auto auto minmax(0, 1fr);
+}
+
 .sidebar-header {
   display: flex;
   align-items: flex-start;
@@ -162,6 +166,40 @@ select:focus-visible {
   margin: 0 10px 7px;
 }
 
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  /* 按按钮高度和行距取整，避免首屏只露出半行分类。 */
+  max-height: 146px;
+  max-height: calc(round(down, clamp(58px, 18vh, 174px), 29px) + 1px);
+  margin: 0 10px 7px;
+  padding: 3px;
+  overflow-y: auto;
+}
+
+.category-filters button {
+  min-height: 24px;
+  padding: 2px 7px;
+  border: 1px solid var(--shell-border);
+  border-radius: 9999px;
+  color: var(--shell-muted);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.category-filters button.active {
+  border-color: var(--shell-accent);
+  color: var(--shell-accent);
+  background: var(--shell-accent-soft);
+  font-weight: 600;
+}
+
+.category-filters button:focus-visible {
+  outline-offset: 1px;
+}
+
 .source-filter button,
 .selection-target button,
 .mode-control button,
@@ -174,7 +212,7 @@ select:focus-visible {
 
 .source-filter button,
 .selection-target button {
-  flex: 1;
+  flex: 1 1 auto;
   height: 27px;
   min-width: 0;
   padding: 0 7px;
@@ -215,7 +253,7 @@ select:focus-visible {
 
 .advanced-filters {
   display: grid;
-  grid-template-columns: auto minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px;
   margin: 0 10px 7px;
@@ -234,6 +272,20 @@ select:focus-visible {
   font-size: 12px;
 }
 
+.clear-categories {
+  padding: 4px;
+  border: 0;
+  color: var(--shell-accent);
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.clear-categories:disabled {
+  color: var(--shell-muted);
+  cursor: default;
+}
+
 .theme-list {
   min-height: 0;
   padding: 3px 7px 12px;
@@ -241,6 +293,9 @@ select:focus-visible {
 }
 
 .theme-option {
+  /* 长目录中仅布局视口附近的内容，保留全部选项的键盘导航。 */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -284,6 +339,14 @@ select:focus-visible {
   color: var(--shell-muted);
   font-size: 11px;
   text-transform: capitalize;
+}
+
+.theme-tags {
+  overflow: hidden;
+  color: var(--shell-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .theme-option-tail,
@@ -613,17 +676,23 @@ select:focus-visible {
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .theme-sidebar {
-    grid-template-columns: minmax(180px, 0.75fr) minmax(260px, 1.25fr);
-    grid-template-rows: 62px 42px 40px 40px;
-    max-height: 184px;
+  .theme-sidebar,
+  .theme-sidebar:has(.selection-target) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
     border-right: 0;
     border-bottom: 1px solid var(--shell-border);
   }
 
   .sidebar-header {
-    min-height: 62px;
-    padding: 10px 12px;
+    align-items: center;
+    min-height: 42px;
+    padding: 4px 10px;
+    border-bottom: 0;
+  }
+
+  .sidebar-header p {
+    display: none;
   }
 
   .search-field {
@@ -636,12 +705,27 @@ select:focus-visible {
     margin: 3px 10px;
   }
 
+  .category-filters,
+  .selection-target,
   .theme-list {
-    grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-column: 1 / -1;
+  }
+
+  .category-filters {
+    flex-wrap: nowrap;
+    margin: 2px 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .category-filters button {
+    flex-shrink: 0;
+  }
+
+  .theme-list {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(172px, 1fr);
+    grid-auto-columns: minmax(192px, 1fr);
     gap: 4px;
     padding: 7px;
     overflow-x: auto;
@@ -649,8 +733,14 @@ select:focus-visible {
   }
 
   .theme-option {
-    height: 52px;
+    height: 72px;
     margin: 0;
+  }
+
+  .empty-result {
+    align-self: center;
+    margin: 0;
+    line-height: 72px;
   }
 
   .workspace-toolbar {
@@ -678,20 +768,17 @@ select:focus-visible {
 }
 
 @media (max-width: 540px) {
-  .theme-sidebar {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 54px 40px 38px 68px;
-    max-height: 200px;
+  .theme-sidebar,
+  .theme-sidebar:has(.selection-target) {
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
   .sidebar-header {
-    min-height: 54px;
-    padding: 8px 10px;
+    gap: 6px;
   }
 
-  .sidebar-header p,
-  .theme-count {
-    display: none;
+  .sidebar-header h1 {
+    font-size: 14px;
   }
 
   .search-field {
@@ -699,31 +786,15 @@ select:focus-visible {
     margin: 4px 8px;
   }
 
-  .source-filter {
-    position: absolute;
-    top: 10px;
-    right: 8px;
-    width: 196px;
-    margin: 0;
-  }
-
+  .source-filter,
   .advanced-filters {
+    grid-column: 1 / -1;
     margin: 3px 8px;
   }
 
-  .selection-target {
-    display: none;
-  }
-
   .theme-list {
-    grid-column: 1;
-    grid-row: 4;
-    grid-auto-columns: minmax(158px, 52vw);
+    grid-auto-columns: minmax(184px, 52vw);
     padding: 5px 7px 7px;
-  }
-
-  .theme-option {
-    min-height: 56px;
   }
 
   .workspace-toolbar {
@@ -746,6 +817,7 @@ select:focus-visible {
 
   .toolbar-actions {
     justify-content: space-between;
+    gap: 4px;
   }
 
   .difference-summary {

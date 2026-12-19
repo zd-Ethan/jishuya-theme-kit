@@ -8,11 +8,15 @@ import {
   IconSearch,
   IconSwap,
 } from '@arco-design/web-vue/es/icon';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 import {
+  getThemeCategories,
+  getThemeCategoryLabel,
   getThemeRecipe,
+  THEME_CATEGORIES,
   themeCatalog,
+  type ThemeCategoryId,
   type ThemeArchetypeId,
   type ThemeCatalogItem,
   type ThemeRecipe,
@@ -20,8 +24,7 @@ import {
 
 import ThemePreviewFrame from './components/ThemePreviewFrame.vue';
 
-type SourceFilter = 'all' | 'clip' | 'inspired';
-type AppearanceFilter = 'all' | 'light' | 'dark';
+type SourceFilter = 'all' | 'clip' | 'inspired' | 'stringers';
 type ArchetypeFilter = 'all' | ThemeArchetypeId;
 type PreviewViewport = 'desktop' | 'tablet' | 'mobile';
 type PreviewMode = 'single' | 'compare';
@@ -31,6 +34,7 @@ const SOURCE_FILTERS: Array<{ id: SourceFilter; label: string }> = [
   { id: 'all', label: '全部' },
   { id: 'clip', label: 'Clip' },
   { id: 'inspired', label: 'Inspired' },
+  { id: 'stringers', label: 'Stringers' },
 ];
 
 const ARCHETYPE_OPTIONS: Array<{ id: ArchetypeFilter; label: string }> = [
@@ -55,9 +59,21 @@ const VIEWPORTS: Array<{
   { id: 'mobile', label: '手机', width: 390, icon: IconMobile },
 ];
 
+// 目录在运行时不变，标签翻译和搜索索引只需计算一次。
+const THEME_OPTIONS = themeCatalog.map((theme) => ({
+  ...theme,
+  categories: getThemeCategories(theme.appearance, theme.tags),
+  tagLabels: theme.tags.map(getThemeCategoryLabel).join(' · '),
+  searchText: [theme.name, theme.shortName, theme.description, theme.id, theme.archetype]
+    .join('\n').toLowerCase(),
+}));
+
+const THEME_BATCH_SIZE = 40;
+const themeList = ref<HTMLElement>();
+const visibleCount = ref(THEME_BATCH_SIZE);
 const searchQuery = ref('');
 const sourceFilter = ref<SourceFilter>('all');
-const appearanceFilter = ref<AppearanceFilter>('all');
+const selectedCategories = ref<ThemeCategoryId[]>([]);
 const archetypeFilter = ref<ArchetypeFilter>('all');
 const primaryThemeId = ref(readThemeId('theme', 'jishuya-theme-studio.active', 'light'));
 const secondaryThemeId = ref(
@@ -70,21 +86,41 @@ const primaryFrame = ref<InstanceType<typeof ThemePreviewFrame>>();
 const secondaryFrame = ref<InstanceType<typeof ThemePreviewFrame>>();
 
 const filteredThemes = computed(() => {
-  const query = searchQuery.value.trim().toLocaleLowerCase();
-  return themeCatalog.filter((theme) => {
-    const matchesSource = sourceFilter.value === 'all' || theme.source === sourceFilter.value;
-    const matchesAppearance =
-      appearanceFilter.value === 'all' || theme.appearance === appearanceFilter.value;
-    const matchesArchetype =
-      archetypeFilter.value === 'all' || theme.archetype === archetypeFilter.value;
-    const matchesQuery =
-      !query ||
-      [theme.name, theme.shortName, theme.description, theme.id, theme.archetype].some((value) =>
-        value.toLocaleLowerCase().includes(query),
-      );
-    return matchesSource && matchesAppearance && matchesArchetype && matchesQuery;
-  });
+  const query = searchQuery.value.trim().toLowerCase();
+  const categories = selectedCategories.value;
+  return THEME_OPTIONS.filter((theme) =>
+    (sourceFilter.value === 'all' || theme.source === sourceFilter.value) &&
+    (archetypeFilter.value === 'all' || theme.archetype === archetypeFilter.value) &&
+    (!query || theme.searchText.includes(query)) &&
+    (!categories.length || categories.some((category) => theme.categories.includes(category))),
+  );
 });
+
+const visibleThemes = computed(() => filteredThemes.value.slice(0, visibleCount.value));
+
+// 筛选从首项开始，选择主题时保留目录位置。
+watch(filteredThemes, () => {
+  visibleCount.value = THEME_BATCH_SIZE;
+  themeList.value?.scrollTo(0, 0);
+});
+
+/** 纵向或横向滚动接近末尾时追加一批，Tab 导航也会触发滚动。 */
+function extendThemeList(): void {
+  const list = themeList.value;
+  if (!list || visibleCount.value >= filteredThemes.value.length) return;
+  const remaining = Math.max(
+    list.scrollHeight - list.clientHeight - list.scrollTop,
+    list.scrollWidth - list.clientWidth - list.scrollLeft,
+  );
+  if (remaining < 480) visibleCount.value += THEME_BATCH_SIZE;
+}
+
+/** 允许键盘直接跳到完整目录的末项。 */
+async function focusLastTheme(): Promise<void> {
+  visibleCount.value = filteredThemes.value.length;
+  await nextTick();
+  themeList.value?.querySelector<HTMLButtonElement>('.theme-option:last-child')?.focus();
+}
 
 const primaryTheme = computed(() => findCatalogTheme(primaryThemeId.value));
 const secondaryTheme = computed(() => findCatalogTheme(secondaryThemeId.value));
@@ -146,6 +182,13 @@ function selectTheme(theme: ThemeCatalogItem): void {
   primaryThemeId.value = theme.id;
 }
 
+/** 切换目录中的多选风格分类。 */
+function toggleCategory(category: ThemeCategoryId): void {
+  selectedCategories.value = selectedCategories.value.includes(category)
+    ? selectedCategories.value.filter((item) => item !== category)
+    : [...selectedCategories.value, category];
+}
+
 function setPreviewMode(mode: PreviewMode): void {
   previewMode.value = mode;
   if (mode === 'single') selectionTarget.value = 'primary';
@@ -186,20 +229,23 @@ watch(
           <h1>Theme Studio</h1>
           <p>Arco · Naive UI · VXETable</p>
         </div>
-        <span class="theme-count">{{ themeCatalog.length }}</span>
+        <span class="theme-count" aria-live="polite">
+          {{ filteredThemes.length }}<template v-if="filteredThemes.length !== themeCatalog.length"> / {{ themeCatalog.length }}</template>
+        </span>
       </header>
 
       <label class="search-field">
         <IconSearch aria-hidden="true" />
-        <input v-model="searchQuery" type="search" placeholder="搜索主题" />
+        <input v-model="searchQuery" type="search" maxlength="100" aria-label="搜索主题" placeholder="搜索主题" />
       </label>
 
-      <div class="source-filter" aria-label="主题来源">
+      <div class="source-filter" role="group" aria-label="主题来源">
         <button
           v-for="filter in SOURCE_FILTERS"
           :key="filter.id"
           type="button"
           :class="{ active: sourceFilter === filter.id }"
+          :aria-pressed="sourceFilter === filter.id"
           @click="sourceFilter = filter.id"
         >
           {{ filter.label }}
@@ -208,28 +254,39 @@ watch(
 
       <div class="advanced-filters">
         <IconFilter aria-hidden="true" />
-        <select v-model="appearanceFilter" aria-label="按明暗筛选">
-          <option value="all">
-            全部明暗
-          </option>
-          <option value="light">
-            浅色
-          </option>
-          <option value="dark">
-            深色
-          </option>
-        </select>
         <select v-model="archetypeFilter" aria-label="按母版筛选">
           <option v-for="option in ARCHETYPE_OPTIONS" :key="option.id" :value="option.id">
             {{ option.label }}
           </option>
         </select>
+        <button
+          type="button"
+          class="clear-categories"
+          aria-label="清空分类"
+          :disabled="!selectedCategories.length"
+          @click="selectedCategories = []"
+        >
+          清空分类<span v-if="selectedCategories.length"> ({{ selectedCategories.length }})</span>
+        </button>
+      </div>
+      <div class="category-filters" role="group" aria-label="按分类筛选">
+        <button
+          v-for="category in THEME_CATEGORIES"
+          :key="category.id"
+          type="button"
+          :class="{ active: selectedCategories.includes(category.id) }"
+          :aria-pressed="selectedCategories.includes(category.id)"
+          @click="toggleCategory(category.id)"
+        >
+          {{ category.label }}
+        </button>
       </div>
 
-      <div v-if="previewMode === 'compare'" class="selection-target" aria-label="目录选择目标">
+      <div v-if="previewMode === 'compare'" class="selection-target" role="group" aria-label="目录选择目标">
         <button
           type="button"
           :class="{ active: selectionTarget === 'primary' }"
+          :aria-pressed="selectionTarget === 'primary'"
           @click="selectionTarget = 'primary'"
         >
           <span>A</span>{{ primaryTheme.shortName }}
@@ -237,18 +294,27 @@ watch(
         <button
           type="button"
           :class="{ active: selectionTarget === 'secondary' }"
+          :aria-pressed="selectionTarget === 'secondary'"
           @click="selectionTarget = 'secondary'"
         >
           <span>B</span>{{ secondaryTheme.shortName }}
         </button>
       </div>
 
-      <nav class="theme-list" aria-label="可用主题">
+      <nav
+        ref="themeList"
+        class="theme-list"
+        aria-label="可用主题"
+        @scroll.passive="extendThemeList"
+        @keydown.end.prevent="focusLastTheme"
+      >
         <button
-          v-for="theme in filteredThemes"
+          v-for="theme in visibleThemes"
           :key="theme.id"
+          v-memo="[theme.id === primaryThemeId, previewMode === 'compare' && theme.id === secondaryThemeId]"
           type="button"
           class="theme-option"
+          :title="theme.tagLabels ? theme.name + ' · ' + theme.tagLabels : theme.name"
           :class="{
             active: theme.id === primaryThemeId ||
               (previewMode === 'compare' && theme.id === secondaryThemeId),
@@ -258,6 +324,7 @@ watch(
           <span class="theme-option-copy">
             <strong>{{ theme.shortName }}</strong>
             <small>{{ theme.appearance === 'dark' ? '深色' : '浅色' }} · {{ theme.archetype }}</small>
+            <span v-if="theme.tagLabels" class="theme-tags">{{ theme.tagLabels }}</span>
           </span>
           <span class="theme-option-tail">
             <span v-if="theme.id === primaryThemeId" class="selection-mark">A</span>
@@ -267,8 +334,8 @@ watch(
             >B</span>
             <span class="theme-swatches" aria-hidden="true">
               <i
-                v-for="swatch in theme.swatches"
-                :key="swatch"
+                v-for="(swatch, index) in theme.swatches"
+                :key="index"
                 :style="{ backgroundColor: swatch }"
               ></i>
             </span>
@@ -288,7 +355,7 @@ watch(
             <span v-if="previewMode === 'compare'" class="comparison-title">
               / {{ secondaryTheme.shortName }}
             </span>
-            <span class="source-tag">{{ primaryTheme.source === 'clip' ? 'Clip' : 'Inspired' }}</span>
+            <span class="source-tag">{{ primaryTheme.source === 'clip' ? 'Clip' : primaryTheme.source === 'stringers' ? 'Stringers' : 'Inspired' }}</span>
           </div>
           <p>{{ primaryTheme.description }}</p>
         </div>

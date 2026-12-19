@@ -3,12 +3,20 @@ import { computed, ref } from 'vue';
 
 import { ThemeRuntime } from '@jishuya-ui/theme-kit/runtime';
 
+interface ThemeOption {
+  id: string;
+  name: string;
+  appearance: 'light' | 'dark';
+  tags: string[];
+}
+
+const ASSET_BASE_URL = '/generated-themes';
 const appearance = ref<'light' | 'dark'>('light');
 const naiveOverrides = ref<GlobalThemeOverrides>({});
 const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
 
 export const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/generated-themes',
+  assetBaseUrl: ASSET_BASE_URL,
   storageKey: 'project-theme-preference',
   onNaiveThemeChange(overrides, nextAppearance) {
     naiveOverrides.value = overrides as GlobalThemeOverrides;
@@ -18,11 +26,23 @@ export const themeRuntime = new ThemeRuntime({
 
 export { appearance, naiveOverrides, naiveTheme };
 
+/** 启动时读取已部署的主题目录，恢复有效偏好并返回选择器选项。 */
+export async function initializeProjectThemes(): Promise<ThemeOption[]> {
+  const response = await fetch(`${ASSET_BASE_URL}/catalog.json`);
+  if (!response.ok) throw new Error(`主题目录加载失败：${response.status}`);
+  const { themes }: { themes: ThemeOption[] } = await response.json();
+  const storedId = themeRuntime.readStoredThemeId();
+  const initial = themes.find(({ id }) => id === storedId) ?? themes[0];
+  if (initial) await applyProjectTheme(initial.id);
+  return themes;
+}
+
+/** 只加载用户选中的主题，加载失败时保留上一个已生效的主题。 */
 export async function applyProjectTheme(themeId: string): Promise<void> {
   try {
     await themeRuntime.apply(themeId);
   } catch (error) {
-    // apply 失败不会提交半套资源，当前已生效主题会保持不变。
-    console.warn('主题资源加载失败，已保留上一个生效主题。', error);
+    if (error instanceof DOMException && error.name === 'AbortError') return;
+    console.warn('主题切换未完成。', error);
   }
 }

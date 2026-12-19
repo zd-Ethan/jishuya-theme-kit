@@ -10,7 +10,7 @@ export async function readText(filePath: string): Promise<string> {
 }
 
 /** 计算可用于构建缓存和来源审计的 SHA-256。 */
-export function sha256(content: string): string {
+export function sha256(content: string | Buffer): string {
   return createHash('sha256').update(content).digest('hex');
 }
 

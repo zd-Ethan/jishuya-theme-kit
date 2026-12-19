@@ -11,7 +11,10 @@ import {
   THEME_CATALOG,
 } from './theme-helpers';
 
-test('生成 82 套主题的三视口截图基线', async ({ page }) => {
+// 已逐项输出基线图，避免追踪文件再重复收集整套样式和截图。
+test.use({ trace: 'off' });
+
+test(`生成 ${THEME_CATALOG.length} 套主题的三视口截图基线`, async ({ page }) => {
   test.setTimeout(30 * 60 * 1000);
   const outputRoot = path.resolve('artifacts/theme-baselines');
   const manifest: Array<{
@@ -28,7 +31,7 @@ test('生成 82 套主题的三视口截图基线', async ({ page }) => {
     await mkdir(viewportDirectory, { recursive: true });
 
     for (const theme of THEME_CATALOG) {
-      await applyTheme(page, theme.id);
+      if (theme.id !== THEME_CATALOG[0]!.id) await applyTheme(page, theme.id);
       const fileName = `${theme.id}.png`;
       const screenshot = await page.screenshot({
         animations: 'disabled',

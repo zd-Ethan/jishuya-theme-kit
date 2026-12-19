@@ -1,22 +1,24 @@
-# npm 包按需主题接入
+# npm 包全量与按需主题接入
 
 ## 1. 推荐分发方式
 
-`@jishuya-ui/theme-kit` npm 包携带运行时、类型、轻量目录和全部 82 套预构建主题。业务项目安装同一个包，但通过配置只把实际启用主题同步到自己的静态目录；浏览器切换时仍只加载当前主题。
+本文适用于 `@jishuya-ui/theme-kit` 0.2.0。相较 0.1.1 的 82 套主题，新增 300 套 Stringers 品牌灵感主题和 490 套由移动风格适配的 PC 主题，共 872 套。可以让用户选择全部主题，也可以只部署部分主题。
 
-安装包：
+发布前可在仓库根目录执行 `npm run pack:theme-kit`，再从业务项目安装生成的 `artifacts/npm/jishuya-ui-theme-kit-0.2.0.tgz`。也可以直接安装指定版本。
 
 ```powershell
-npm install @jishuya-ui/theme-kit
+npm install @jishuya-ui/theme-kit@0.2.0
 ```
 
-在业务项目根目录创建 `theme-kit.config.ts`：
+### 全量同步
+
+在业务项目根目录创建 `theme-kit.config.ts`，或复制[消费模板](../templates/theme-consumer/README.md)。`themes: 'all'` 会将全部主题写入静态目录，增加同步和部署的文件量。浏览器按主题 ID 加载资源。
 
 ```ts
 import { defineThemeKitConfig } from '@jishuya-ui/theme-kit/config';
 
 export default defineThemeKitConfig({
-  themes: ['light', 'dark', 'inspired-linear'],
+  themes: 'all',
   outputDir: 'public/generated-themes',
   publicBaseUrl: '/generated-themes',
 });
@@ -28,7 +30,28 @@ export default defineThemeKitConfig({
 npx jishuya-theme-kit sync
 ```
 
-`themes` 也可以设置为 `'all'`。同步命令会验证包内 manifest 和 SHA-256，删除上次由 Theme Kit 管理但本次不再启用的主题，再生成所选目录和 `catalog.json`：
+### 只同步部分主题
+
+若已使用 `themes: ['light', 'dark', 'inspired-linear']` 等 ID 列表，升级后可保留配置。要按分类选择，请用 `categories` 指定[分类 ID](../packages/theme-kit/src/categories.ts)。40 个分类中，`light` 和 `dark` 分别匹配 452 套浅色主题和 420 套深色主题，其余分类匹配标签，例如 `featured` 匹配 189 套精选主题。
+
+```ts
+export default defineThemeKitConfig({
+  categories: ['dark', 'featured'],
+  include: ['light', 'stringers-brand-claude', 'stringers-mobile-oat-margin-light'],
+  outputDir: 'public/generated-themes',
+  publicBaseUrl: '/generated-themes',
+});
+```
+
+该配置会同步全部深色主题、全部精选主题和指定的三套主题。`include` 中的 `light` 仅选择 ID 为 `light` 的一套主题。
+
+- 使用分类时，`themes` 数组、`categories` 和 `include` 取并集，按包内目录顺序输出。重复命中同一主题只同步一次。
+- 仅指定 ID 时，先按 `themes` 数组顺序，再按 `include` 顺序，保留每个 ID 首次出现的位置。三个选择字段中至少一个非空。
+- 同步全部主题时单独使用 `themes: 'all'`，不能同时指定 `categories` 或 `include`。
+
+### 校验与部署
+
+可先用 `npx jishuya-theme-kit sync --dry-run` 校验选择和资源，不写入文件。正式同步会验证包内 manifest 和 SHA-256，删除上次由 Theme Kit 管理但本次不再启用的主题，再生成所选目录和 `catalog.json`。
 
 ```text
 /generated-themes/catalog.json
@@ -53,7 +76,9 @@ npx jishuya-theme-kit sync
 
 ## 2. 动态切换
 
-在使用 Naive UI 的 Vue 根组件保留响应式 overrides 和明暗主题：
+选择器只需读取同步后的 `catalog.json`，用 `themes` 中的 `id` 和 `name` 生成选项，按 `appearance` 和 `tags` 筛选。避免从包根入口导入 `themeCatalog` 或 `allThemes`，以免打包全量配方。
+
+以下代码在浏览器中初始化一次。使用 Naive UI 时保留响应式 overrides 和明暗主题。
 
 ```ts
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
@@ -65,8 +90,9 @@ const appearance = ref<'light' | 'dark'>('light');
 const naiveOverrides = ref<GlobalThemeOverrides>({});
 const naiveTheme = computed(() => (appearance.value === 'dark' ? darkTheme : null));
 
+const assetBaseUrl = '/generated-themes';
 const themeRuntime = new ThemeRuntime({
-  assetBaseUrl: '/generated-themes',
+  assetBaseUrl,
   storageKey: 'my-project-theme',
   onNaiveThemeChange(overrides, nextAppearance) {
     naiveOverrides.value = overrides as GlobalThemeOverrides;
@@ -74,10 +100,17 @@ const themeRuntime = new ThemeRuntime({
   },
 });
 
-await themeRuntime.apply('light');
+const response = await fetch(`${assetBaseUrl}/catalog.json`);
+if (!response.ok) throw new Error('主题目录加载失败');
+const { themes }: { themes: { id: string; name: string }[] } = await response.json();
+const storedId = themeRuntime.readStoredThemeId();
+const initial = themes.find(({ id }) => id === storedId) ?? themes[0];
+if (initial) await themeRuntime.apply(initial.id);
 ```
 
-模板中的 `NConfigProvider` 使用这两个值：
+用户切换时调用 `await themeRuntime.apply(themeId)`。运行时读取所选主题的 `manifest.json` 后，并行请求 Arco、语义和 VXE 三份 CSS 及 Naive overrides JSON，全部就绪后再应用。切换无需重复请求目录。
+
+在 Vue 模板中绑定 `NConfigProvider` 的两个属性。
 
 ```vue
 <NConfigProvider :theme="naiveTheme" :theme-overrides="naiveOverrides">
@@ -95,11 +128,15 @@ await themeRuntime.apply('light');
 try {
   await themeRuntime.apply(themeId);
 } catch (error) {
-  console.warn('新主题资源加载失败，已保留上一个生效主题。', error);
+  if (!(error instanceof DOMException && error.name === 'AbortError')) {
+    console.warn('主题切换未完成。', error);
+  }
 }
 ```
 
-`apply()` 加载失败时不会提交半套资源，也不需要调用 `reset()`。如果产品策略要求明确退出 Theme Kit 并切回旧实现，再调用 `reset()`，由宿主清空 Naive overrides，然后让旧实现恢复自身的 CSS 变量、Arco 明暗属性、VXE 明暗和桌面窗口主题。
+如果 `onNaiveThemeChange` 需要等待异步操作，可接收第三个参数 `signal`，在写入状态前调用 `signal.throwIfAborted()`，防止重置后回写旧状态。回调应允许重复应用同一配色，切换中断或失败时可能需要用上一套配色恢复。
+
+连续切换时，新请求会取消上一次未完成的加载。重复选择当前主题会复用已生效的资源。`apply()` 加载失败时会保留原主题。如果产品策略要求明确退出 Theme Kit 并切回旧实现，再调用 `reset()`，由宿主清空 Naive overrides，然后让旧实现恢复自身的 CSS 变量、Arco 明暗属性、VXE 明暗和桌面窗口主题。
 
 灰度期至少验证：启动恢复、URL 与本地存储优先级、浅深切换、连续快速切换、资源 404、Naive Provider、Arco 弹层和 VXE 表格状态。
 
@@ -113,32 +150,32 @@ await themeRuntime.apply('light');
 
 ## 5. 项目组件约定
 
-项目自有组件只使用 `semantic.css` 中的 `--theme-*` 变量，不直接依赖 Arco、Naive 或 VXE 的私有变量。组件库变量分别由适配器负责，避免组件库升级时业务 CSS 跟着大面积修改。
+项目自有组件只使用 `semantic.[hash].css` 中的 `--theme-*` 变量，不直接依赖 Arco、Naive 或 VXE 的私有变量。组件库变量分别由适配器负责，避免组件库升级时业务 CSS 跟着大面积修改。
 
-VXETable 只消费 `vxe-colors.css` 中的颜色变量。业务项目不要从主题 Recipe 派生 VXE 圆角、边框宽度、行高、间距、尺寸或阴影。
+VXETable 只消费 `vxe-colors.[hash].css` 中的颜色变量。业务项目不要从主题 Recipe 派生 VXE 圆角、边框宽度、行高、间距、尺寸或阴影。
 
 ## 6. 上线与回退
 
-1. 先部署新主题静态目录，再发布引用这些资源的应用版本。
+1. 在构建前执行 `npx jishuya-theme-kit sync`。先部署静态目录，再发布引用这些资源的应用版本。
 2. 保留旧主题入口开关，至少经过一个稳定版本后再删除。
 3. 本地存储和 URL 保存稳定主题 ID，不保存资源路径或版本化文件名。
 4. 监控资源加载失败，并确保失败后页面仍有完整旧主题。
-5. 组件库升级后先提取变量目录、审查 diff，再运行 `npm run check:phase-two`。
-6. 正式发布前执行 `theme:sync`，只让配置白名单进入业务项目构建目录。
 
 Clip 的具体边界见 [CLIP-COMPATIBILITY.md](CLIP-COMPATIBILITY.md)。
 
 ## 7. 维护者视觉验收
 
-日常修改先执行源码、类型和产物检查。发布前执行完整浏览器门禁：
+以下命令在 Theme Kit 仓库根目录运行。组件库升级后先提取变量目录并审查差异。单独运行视觉检查或直接执行包含它的完整验收。
 
 ```powershell
-# 生成主题，并在三个视口切换全部 82 套主题。
+# 生成主题，并在三个视口切换全部 872 套主题。
 npm run check:visual
 
 # 构建、发布导出、哈希校验和浏览器门禁的完整聚合命令。
 npm run check:phase-three
 ```
+
+每个视口的逐主题报告位于 `artifacts/playwright/` 下对应测试目录的 `desktop-themes.json`、`tablet-themes.json` 或 `mobile-themes.json`。再次测试会刷新输出目录。
 
 需要形成可归档截图时再执行：
 
@@ -146,4 +183,4 @@ npm run check:phase-three
 npm run capture:visual-baselines
 ```
 
-该命令生成桌面、平板和手机共 246 张全页 PNG，并在 `artifacts/theme-baselines/manifest.json` 记录文件路径和 SHA-256。`artifacts/` 默认不提交 Git；发布流水线应将它作为独立构建产物保存。浏览器检查默认使用本机 Chrome。
+该命令生成桌面、平板和手机共 2,616 张全页 PNG，并在 `artifacts/theme-baselines/manifest.json` 记录文件路径和 SHA-256。`artifacts/` 默认不提交 Git，发布流水线应将它作为独立构建产物保存。浏览器检查默认使用本机 Chrome。

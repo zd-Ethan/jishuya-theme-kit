@@ -197,6 +197,7 @@ async function buildTheme(
     source: theme.source,
     appearance: theme.appearance,
     archetype: theme.archetype,
+    tags: theme.tags,
     swatches: theme.swatches,
     assets: {
       semantic: 'semantic.css',

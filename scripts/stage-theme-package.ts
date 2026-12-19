@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { themeCatalog } from '../packages/theme-kit/src/presets';
 import type { ThemeCatalogItem } from '../packages/theme-kit/src/types';
 import { WORKSPACE_ROOT } from './shared';
 
@@ -37,11 +38,10 @@ async function main(): Promise<void> {
   assert.equal(releaseManifest.schemaVersion, 1, 'release 清单版本无效。');
   assert.equal(releaseManifest.packageName, packageJson.name, 'release 包名不一致。');
   assert.equal(releaseManifest.packageVersion, packageJson.version, 'release 包版本不一致。');
-  assert.equal(releaseManifest.themes.length, 82, 'npm 包必须暂存全部 82 套主题。');
-  assert.equal(
-    new Set(releaseManifest.themes.map((theme) => theme.id)).size,
-    releaseManifest.themes.length,
-    'release 清单包含重复主题 ID。',
+  assert.deepEqual(
+    releaseManifest.themes.map(({ id }) => id),
+    themeCatalog.map(({ id }) => id),
+    'npm 包必须按源码目录顺序暂存全部主题。',
   );
 
   await rm(PACKAGE_THEME_ROOT, { recursive: true, force: true });
@@ -68,6 +68,7 @@ async function main(): Promise<void> {
       source: theme.source,
       appearance: theme.appearance,
       archetype: theme.archetype,
+      tags: theme.tags,
       swatches: theme.swatches,
       resourceVersion: theme.resourceVersion,
     })),

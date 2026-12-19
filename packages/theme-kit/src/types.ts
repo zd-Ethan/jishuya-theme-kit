@@ -1,6 +1,48 @@
 export type ThemeAppearance = 'light' | 'dark';
 
-export type ThemeSource = 'clip' | 'inspired';
+export type ThemeSource = 'clip' | 'inspired' | 'stringers';
+
+export type ThemeTagId =
+  | 'featured'
+  | 'minimal-modern'
+  | 'editorial-print'
+  | 'dark-instrument'
+  | 'playful-illustrated'
+  | 'retro-tactile'
+  | 'bold-graphic'
+  | 'hero-metric'
+  | 'editorial-list'
+  | 'visual-grid'
+  | 'tactile-tool'
+  | 'atmosphere-media'
+  | 'timeline-tracker'
+  | 'playful-guide'
+  | 'data-console'
+  | 'luxurious'
+  | 'technical'
+  | 'calm'
+  | 'warm'
+  | 'crisp'
+  | 'nostalgic'
+  | 'tactile'
+  | 'paper'
+  | 'glass'
+  | 'flat'
+  | 'illustrated'
+  | 'photo-poster'
+  | 'neon'
+  | 'condensed'
+  | 'mono'
+  | 'serif'
+  | 'rounded'
+  | 'editorial'
+  | 'bold'
+  | 'playful'
+  | 'sans'
+  | 'display'
+  | 'neon-glow';
+
+export type ThemeCategoryId = ThemeAppearance | ThemeTagId;
 
 export type ThemeArchetypeId =
   | 'neutral'
@@ -97,6 +139,7 @@ export interface ThemeRecipe {
   source: ThemeSource;
   appearance: ThemeAppearance;
   archetype: ThemeArchetypeId;
+  tags: ThemeTagId[];
   swatches: [string, string, string];
   colors: ThemeColors;
   typography: ThemeTypography;
@@ -113,8 +156,9 @@ export type DeepPartial<T> = {
 
 export type ThemeRecipePatch = Omit<
   ThemeRecipe,
-  'colors' | 'typography' | 'shape' | 'density' | 'elevation' | 'components' | 'compatibility'
+  'colors' | 'typography' | 'shape' | 'density' | 'elevation' | 'components' | 'compatibility' | 'tags'
 > & {
+  tags?: ThemeTagId[];
   colors: Partial<ThemeColors> & Pick<ThemeColors, 'primary' | 'canvas' | 'textPrimary'>;
   typography?: Partial<ThemeTypography>;
   shape?: Partial<ThemeShape>;
@@ -133,6 +177,7 @@ export interface ThemeCatalogItem {
   source: ThemeSource;
   appearance: ThemeAppearance;
   archetype: ThemeArchetypeId;
+  tags: ThemeTagId[];
   swatches: [string, string, string];
 }
 

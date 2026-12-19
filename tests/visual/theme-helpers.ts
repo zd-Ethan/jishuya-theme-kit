@@ -1,11 +1,8 @@
-import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-interface ThemeCatalogEntry {
-  id: string;
-  name: string;
-}
+import type { Page } from '@playwright/test';
+import type { ThemeCatalogItem } from '@jishuya-ui/theme-kit';
 
 export interface PreviewViewport {
   id: 'desktop' | 'tablet' | 'mobile';
@@ -21,27 +18,27 @@ export const PREVIEW_VIEWPORTS: PreviewViewport[] = [
 
 const themeCatalogFile = JSON.parse(
   readFileSync(path.resolve('public/generated-themes/catalog.json'), 'utf8'),
-) as { schemaVersion: number; themes: ThemeCatalogEntry[] };
+) as { schemaVersion: number; themes: ThemeCatalogItem[] };
 
 export const THEME_CATALOG = themeCatalogFile.themes;
 
 /** 等待主题运行时完成全部资源的原子切换。 */
 export async function waitForTheme(page: Page, themeId: string): Promise<void> {
-  await expect
-    .poll(
-      () =>
-        page.evaluate(() =>
-          getComputedStyle(document.documentElement).getPropertyValue('--theme-id').trim(),
-        ),
-      { message: `等待主题 ${themeId} 完成切换` },
-    )
-    .toBe(`'${themeId}'`);
-  await page.waitForTimeout(350);
+  await page.waitForFunction((id) => {
+    const root = document.documentElement;
+    return root.dataset.jishuyaTheme === id &&
+      document.querySelector('.preview-shell')?.getAttribute('aria-busy') === 'false' &&
+      getComputedStyle(root).getPropertyValue('--theme-id').trim() === `'${id}'`;
+  }, themeId, { timeout: 15_000 });
+  // 等待新主题绘制后再审计组件和截图。
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
 }
 
 /** 打开独立预览页并等待首个主题加载完成。 */
 export async function openThemePreview(page: Page, themeId: string): Promise<void> {
   await page.goto(`/preview.html?theme=${encodeURIComponent(themeId)}`);
+  // 只在测试页禁用组件库的颜色过渡，避免采样到切换中的过渡色。
+  await page.addStyleTag({ content: '#app *, #app *::before, #app *::after { transition: none !important; }' });
   await waitForTheme(page, themeId);
 }
 
@@ -55,6 +52,10 @@ export async function applyTheme(page: Page, themeId: string): Promise<void> {
 
 /** 检查组件矩阵结构、页面溢出和实色按钮文字对比度。 */
 export async function readPreviewAudit(page: Page): Promise<{
+  appearance: string[];
+  activeStyles: number;
+  tableRows: number;
+  checkedControls: number;
   horizontalOverflow: number;
   missingSections: string[];
   contrastFailures: Array<{
@@ -142,11 +143,12 @@ export async function readPreviewAudit(page: Page): Promise<{
       const element = document.querySelector<HTMLElement>(`[data-testid="${testId}"]`);
       return !element || element.getBoundingClientRect().height < 200;
     });
-    const contrastFailures = [
+    const controls = [
       ...document.querySelectorAll<HTMLElement>(
         '[data-contrast-check], [data-surface-contrast-check]',
       ),
-    ]
+    ];
+    const contrastFailures = controls
       .map((element) => {
         const style = getComputedStyle(element);
         const background = resolveBackground(element);
@@ -160,7 +162,17 @@ export async function readPreviewAudit(page: Page): Promise<{
       })
       .filter((result) => result.ratio < 4.5);
 
+    const root = document.documentElement;
     return {
+      appearance: [
+        root.style.colorScheme,
+        root.dataset.vxeUiTheme ?? '',
+        document.body.getAttribute('arco-theme') ?? '',
+        document.querySelector('.theme-facts dd')?.textContent === '深色' ? 'dark' : 'light',
+      ],
+      activeStyles: document.querySelectorAll('style[data-jishuya-theme-asset]').length,
+      tableRows: document.querySelectorAll('[data-testid="vxe-preview-section"] .vxe-body--row').length,
+      checkedControls: controls.length,
       horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
       missingSections,
       contrastFailures,

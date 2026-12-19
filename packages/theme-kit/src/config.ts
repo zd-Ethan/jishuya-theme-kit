@@ -1,16 +1,23 @@
-/** 业务项目可启用全部主题，或明确列出需要同步的主题 ID。 */
+import type { ThemeCategoryId } from './types';
+
+/** 业务项目可按分类与独立主题 ID 组合选择资源。 */
 export type ThemeKitThemeSelection = 'all' | readonly string[];
 
 /** 业务项目的主题资源同步配置。 */
 export interface ThemeKitConfig {
-  themes: ThemeKitThemeSelection;
+  /** 指定主题 ID 或同步全部主题。'all' 不能与 categories、include 一起使用。 */
+  themes?: ThemeKitThemeSelection;
+  /** 匹配任意一个外观或风格标签，按包内目录顺序输出。 */
+  categories?: readonly ThemeCategoryId[];
+  /** 按主题 ID 补充选择，与分类和 themes 数组合并去重。 */
+  include?: readonly string[];
   outputDir?: string;
   publicBaseUrl?: string;
 }
 
 /**
  * 定义业务项目的 Theme Kit 配置并保留完整类型提示。
- * @param config 主题选择、输出目录和公开访问路径。
+ * @param config 主题分类、独立主题、输出目录和公开访问路径。
  */
 export function defineThemeKitConfig(config: ThemeKitConfig): ThemeKitConfig {
   return config;

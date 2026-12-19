@@ -9,6 +9,8 @@ import {
 } from '@arco-design/web-vue/es/icon';
 import { ref } from 'vue';
 
+import { themeCatalog } from '@jishuya-ui/theme-kit';
+
 const inputValue = ref('主题变量预览');
 const selectedValue = ref('medium');
 const numberValue = ref(82);
@@ -177,7 +179,7 @@ function showMessage(): void {
           <a-space align="center">
             <a-avatar><IconUser /></a-avatar>
             <div class="sample-copy">
-              <strong>82 套主题已同步</strong>
+              <strong>{{ themeCatalog.length }} 套主题已同步</strong>
               <span>Recipe、产物与目录保持同源</span>
             </div>
           </a-space>

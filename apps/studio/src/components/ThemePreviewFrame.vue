@@ -22,7 +22,7 @@ const errorMessage = ref('');
 
 /** 向当前 iframe 请求原子切换主题。 */
 function applyTheme(themeId: string): void {
-  if (themeId === activeThemeId.value) return;
+  if (themeId === activeThemeId.value && !isLoading.value && !errorMessage.value) return;
   isLoading.value = true;
   errorMessage.value = '';
   previewFrame.value?.contentWindow?.postMessage({ type: 'theme:apply', themeId }, '*');
@@ -47,6 +47,7 @@ function handlePreviewMessage(event: MessageEvent<PreviewMessage>): void {
     applyTheme(props.themeId);
     return;
   }
+  if (message.themeId !== props.themeId) return;
   if (message.type === 'theme:applied' && message.themeId) {
     activeThemeId.value = message.themeId;
     isLoading.value = false;

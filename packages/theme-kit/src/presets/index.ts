@@ -1,8 +1,9 @@
 import { clipThemes } from './clip';
 import { inspiredThemes } from './inspired';
+import { stringersThemes } from './stringers';
 import type { ThemeCatalogItem, ThemeRecipe } from '../types';
 
-export const allThemes: ThemeRecipe[] = [...clipThemes, ...inspiredThemes];
+export const allThemes: ThemeRecipe[] = [...clipThemes, ...inspiredThemes, ...stringersThemes];
 
 export const themeCatalog: ThemeCatalogItem[] = allThemes.map((theme) => ({
   id: theme.id,
@@ -12,6 +13,7 @@ export const themeCatalog: ThemeCatalogItem[] = allThemes.map((theme) => ({
   source: theme.source,
   appearance: theme.appearance,
   archetype: theme.archetype,
+  tags: theme.tags,
   swatches: theme.swatches,
 }));
 
