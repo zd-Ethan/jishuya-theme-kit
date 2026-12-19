@@ -1,48 +1,61 @@
-# Theme Kit 消费模板
+# Vue 主题选择器
 
-模板默认使用 Arco，运行 `npm install @jishuya-ui/theme-arco@0.4.0` 即可。只用 Naive UI 或 VXE 时，改装 `@jishuya-ui/theme-naive` 或 `@jishuya-ui/theme-vxe`。混用多个库时安装完整版 `@jishuya-ui/theme-kit`。四选一，并将配置和运行时示例中的包名一起换成所选包名。详见[接入指南](../../docs/USING-THEMES.md)。
+这个下拉框会列出已同步的主题，记住用户的选择，并在下次打开页面时恢复。示例适用于在浏览器中运行的 Vue 3 应用。
 
-1. 将 [theme-kit.config.ts](theme-kit.config.ts) 放到业务项目根目录。默认 `themes: 'all'` 同步全部主题，也可以改为 `themes: ['light', 'dark']`。
-2. 执行 `npx jishuya-theme-kit sync`，将 `public/generated-themes/` 随应用部署。升级包或调整配置后重新同步。
-3. 把 [运行时示例](theme-runtime.example.ts.txt) 复制为 `src/theme-runtime.ts`。部署到子路径时，让 `ASSET_BASE_URL` 和配置中的 `publicBaseUrl` 指向同一静态目录。
-4. 在浏览器端调用 `const themes = await initializeProjectThemes()`。用 `themes` 渲染选项，用 `name` 展示名称，用 `id` 作为值。已保存的 ID 不在目录时使用首项。目录请求失败时由应用捕获错误，保留原有界面。
-5. 选中后调用 `await applyProjectTheme(themeId)`。以 `themeRuntime.activeThemeId` 为准展示实际生效的主题。
+## 准备文件
 
-## 组件库配置
+1. 根据项目使用的组件库[安装一个主题包](../../docs/USING-THEMES.md#选择一个包)。
+2. 将 [theme-kit.config.ts](theme-kit.config.ts) 放到项目根目录，将 [运行时示例](theme-runtime.example.ts.txt) 保存为 `src/theme-runtime.ts`。
+3. 两个文件默认使用 Arco。使用其他包时，将两处 `@jishuya-ui/theme-arco` 换成已安装的包名，保留 `/config` 和 `/runtime` 后缀。
+4. 在项目根目录运行 `npx jishuya-theme-kit sync`。默认提供全部主题，想先试两套可把配置改为 `themes: ['light', 'dark']` 后重新同步。
 
-Arco 的共享样式与当前主题变量由运行时加载。升级后重新同步资源并与运行时一起部署。VXE 项目保留原有基础样式，主题只覆盖颜色。两者都无需引入 Naive UI。
+## 添加选择器
 
-项目使用 Naive UI 时，在 `src/theme-runtime.ts` 顶部补充以下导入和状态。
+将以下代码保存为 `src/ThemePicker.vue`。
 
-```ts
-import { computed, shallowRef } from 'vue';
-import { darkTheme, type GlobalThemeOverrides } from 'naive-ui';
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { applyProjectTheme, initializeProjectThemes, themeRuntime } from './theme-runtime';
 
-const isDark = shallowRef(false);
-export const naiveOverrides = shallowRef<GlobalThemeOverrides>({});
-export const naiveTheme = computed(() => (isDark.value ? darkTheme : null));
+const themes = ref<{ id: string; name: string }[]>([]);
+const selected = ref('');
+const message = ref('');
+
+onMounted(async () => {
+  try {
+    themes.value = await initializeProjectThemes();
+    selected.value = themeRuntime.activeThemeId ?? '';
+  } catch {
+    message.value = '主题列表加载失败，请刷新重试。';
+  }
+});
+
+/** 切换失败时，让下拉框继续显示当前生效的主题。 */
+async function changeTheme() {
+  const requested = selected.value;
+  await applyProjectTheme(requested);
+  if (selected.value !== requested) return;
+  selected.value = themeRuntime.activeThemeId ?? '';
+  message.value = selected.value === requested ? '' : '主题切换失败，请重试。';
+}
+</script>
+
+<template>
+  <label>
+    主题
+    <select v-model="selected" :disabled="!themes.length" @change="changeTheme">
+      <option disabled value="">请选择主题</option>
+      <option v-for="item in themes" :key="item.id" :value="item.id">{{ item.name }}</option>
+    </select>
+  </label>
+  <span role="status">{{ message }}</span>
+</template>
 ```
 
-在已有的 `new ThemeRuntime({ ... })` 配置中，紧跟 `storageKey` 添加回调。
+在 `src/App.vue` 的 `<script setup>` 中加入 `import ThemePicker from './ThemePicker.vue'`，在模板中放入 `<ThemePicker />`。选择器会在挂载时应用主题，无需再调用首页示例中的初始化代码。
 
-```ts
-onNaiveThemeChange(overrides, appearance) {
-  naiveOverrides.value = overrides as GlobalThemeOverrides;
-  isDark.value = appearance === 'dark';
-},
-```
+- **Naive UI** 项目还需[连接 NConfigProvider](../../docs/USING-THEMES.md#naive-ui)。选择器和页面共用 `src/theme-runtime.ts` 中的实例。
+- **VXE** 项目请保留已引入的组件基础样式。
 
-在根组件中导入 `naiveTheme` 和 `naiveOverrides`，分别绑定到 `NConfigProvider` 的 `theme` 和 `theme-overrides`。混用多个库时共用同一个运行时。
-
-## 主题请求
-
-选择器读取一次 `catalog.json`。每次切换仅加载所选主题清单和启用的适配器文件。以下为默认 Arco 模板的请求。
-
-```text
-/generated-themes/catalog.json
-/generated-themes/{theme-id}/manifest.json
-/generated-themes/arco-base.[hash].css    # 同一运行时复用
-/generated-themes/{theme-id}/arco.[hash].css
-```
-
-同步后的资源文件名带内容哈希，运行时会根据每套主题的 `manifest.json` 读取实际文件名。不要手动改写 manifest 与资源文件的对应关系。
+切换一次主题后刷新页面，确认下拉框仍显示上次的选择。如果移除了已保存的主题，页面会改用列表中的第一套。

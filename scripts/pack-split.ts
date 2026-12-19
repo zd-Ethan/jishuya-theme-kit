@@ -73,15 +73,29 @@ async function pack(name: Library): Promise<void> {
     bin: pkg.bin, dependencies: pkg.dependencies, engines: pkg.engines,
     exports: { './runtime': pkg.exports['./runtime'], './config': pkg.exports['./config'] },
   };
-  const readme = ['# ' + meta.name, '', meta.description, '',
-    '在已安装 ' + label + ' 的项目中执行', '', '```sh',
-    'npm install ' + meta.name, '```', '', '创建 `theme-kit.config.ts`。', '', '```ts',
-    `import { defineThemeKitConfig } from '${meta.name}/config';`, '',
-    "export default defineThemeKitConfig({ themes: 'all' });", '```', '',
-    '执行 `npx jishuya-theme-kit sync`，从 `' + meta.name + '/runtime` 引入 `ThemeRuntime`。', '',
-    '默认仅同步 ' + label + ' 主题。多个组件库共用主题时请选用完整版 `@jishuya-ui/theme-kit`。', '',
-    ...(name === 'arco' ? ['首次加载共享 CSS 和当前主题变量，切换时复用共享样式。升级后重新执行同步并同时部署运行时和静态资源。', ''] : []),
-    '[接入指南](https://github.com/zd-Ethan/jishuya-theme-kit/blob/main/docs/USING-THEMES.md)', ''];
+  const guide = 'https://github.com/zd-Ethan/jishuya-theme-kit/blob/main/docs/USING-THEMES.md';
+  const usage = {
+    arco: '保留已有的 Arco 组件注册。',
+    naive: '请先按[Naive UI 示例](' + guide + '#naive-ui)创建 `src/theme-runtime.ts` 并绑定 `NConfigProvider`。',
+    vxe: '保留 VXETable / VXE PC UI 的基础样式。主题只调整颜色，表格尺寸和间距不变。',
+  }[name];
+  const readme = [
+    '# ' + meta.name, '',
+    `为 ${label} 项目提供 ${catalog.themes.length} 套主题，不包含其他组件库的主题文件。`, '',
+    '```sh', 'npm install ' + meta.name, '```', '',
+    '在项目根目录创建 `theme-kit.config.ts`，先选浅色和深色两套主题。', '',
+    '```ts', `import { defineThemeKitConfig } from '${meta.name}/config';`, '',
+    "export default defineThemeKitConfig({ themes: ['light', 'dark'] });", '```', '',
+    '在同一目录同步主题。', '', '```sh', 'npx jishuya-theme-kit sync', '```', '',
+    usage, '', '在浏览器端切换到深色主题。', '', '```ts',
+    ...(name === 'naive'
+      ? ["import { themeRuntime } from './theme-runtime';", '']
+      : [`import { ThemeRuntime } from '${meta.name}/runtime';`, '',
+        "const themeRuntime = new ThemeRuntime({ assetBaseUrl: '/generated-themes' });"]),
+    "await themeRuntime.apply('dark');", '```', '',
+    "要开放全部主题，将配置改为 `themes: 'all'`。升级或更改配置后，请重新同步并将 `public/generated-themes/` 随应用部署。", '',
+    '[接入指南](' + guide + ') · [Vue 主题选择器](https://github.com/zd-Ethan/jishuya-theme-kit/tree/main/templates/theme-consumer)', '',
+  ];
   await writeFile(path.join(root, 'README.md'), readme.join('\n'));
   await writeFile(path.join(root, 'package.json'), JSON.stringify(meta, null, 2) + '\n');
   execFileSync(process.execPath, [npmCli, 'pack', '--silent', '--ignore-scripts', '--pack-destination', OUTPUT],
