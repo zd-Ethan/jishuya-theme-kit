@@ -125,7 +125,8 @@ export function createVxeColorsCss(theme: ThemeRecipe): string {
   const declarations = Object.entries(variables)
     .map(([name, value]) => `  ${name}: ${value};`)
     .join('\n');
-  const rules = [`${selector} {\n${declarations}\n}`];
+  // 根节点的主题变量要优先于懒加载的 VXE 默认色，局部主题容器仍沿用原选择器。
+  const rules = [`:root${selector},\n${selector} {\n${declarations}\n}`];
   for (const status of ['primary', ...Object.keys(STATUS_COLORS)]) {
     const prefix = status === 'primary' ? '--vxe-ui-font-primary' : `--vxe-ui-status-${status}`;
     const button = `.vxe-button.type--button.theme--${status}:not(.is--disabled)`;

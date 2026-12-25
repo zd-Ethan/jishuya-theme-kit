@@ -32,6 +32,7 @@ export class ThemeRuntime {
   private readonly storageKey?: string;
   private readonly onNaiveThemeChange?: ThemeRuntimeOptions['onNaiveThemeChange'];
   private activeAssets?: LoadedThemeAssets;
+  private arcoSelectors?: Set<string>;
   private pending?: AbortController;
   private committing: Promise<void> = Promise.resolve();
 
@@ -84,6 +85,7 @@ export class ThemeRuntime {
     const previous = this.activeAssets;
     if (!previous) return;
     previous.arcoBase?.remove();
+    this.arcoSelectors = undefined;
     this.removeStyles(previous.styles);
     this.activeAssets = undefined;
 
@@ -129,17 +131,13 @@ export class ThemeRuntime {
   /** 仅在遇到后加载的 Arco 样式时移动共享基底，保留其后业务样式的优先级。 */
   private mountStyles(assets: LoadedThemeAssets): void {
     const { arcoBase, styles } = assets;
-    if (arcoBase && arcoBase !== this.activeAssets?.arcoBase) {
-      this.document.head.append(arcoBase, ...styles);
-      return;
+    if (arcoBase !== this.activeAssets?.arcoBase) {
+      this.arcoSelectors = undefined;
+      if (arcoBase) this.document.head.append(arcoBase);
+    } else if (arcoBase) {
+      this.findLaterArcoStylesheet(arcoBase)?.after(arcoBase);
     }
-    if (arcoBase) {
-      const laterArco = this.findLaterArcoStylesheet(arcoBase);
-      if (laterArco) {
-        laterArco.after(arcoBase, ...styles);
-        return;
-      }
-    }
+    // Arco 基底的位置不应决定其他组件库和语义变量的优先级。
     if (assets !== this.activeAssets) this.document.head.append(...styles);
   }
 
@@ -153,7 +151,17 @@ export class ThemeRuntime {
       if (!sheet || sheet.disabled) continue;
       try {
         for (const rule of sheet.cssRules) {
-          if ('selectorText' in rule && arcoSelector.test(String(rule.selectorText))) return node;
+          if (!('selectorText' in rule)) continue;
+          const selector = String(rule.selectorText);
+          if (!arcoSelector.test(selector)) continue;
+          // 业务样式也可能以 .arco- 开头。仅在有候选规则时为当前共享基底建一次索引。
+          if (!this.arcoSelectors) {
+            this.arcoSelectors = new Set<string>();
+            for (const original of base.sheet?.cssRules ?? []) {
+              if ('selectorText' in original) this.arcoSelectors.add(String(original.selectorText));
+            }
+          }
+          if (this.arcoSelectors.has(selector)) return node;
         }
       } catch {
         // 跨域样式表可能禁止读取规则，此时只识别路径明确标注 Arco 的资源。
