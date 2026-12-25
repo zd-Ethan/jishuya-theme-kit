@@ -97,7 +97,11 @@ export class ThemeRuntime {
   /** 宿主回调失败或被取代时恢复已生效的配色，重置后则交由宿主接管。 */
   private async commit(assets: LoadedThemeAssets, signal: AbortSignal): Promise<void> {
     signal.throwIfAborted();
-    if (assets === this.activeAssets) return;
+    if (assets === this.activeAssets) {
+      // 路由懒加载可能在首次应用后插入默认样式，重复选择时只恢复层叠顺序。
+      this.mountStyles(assets);
+      return;
+    }
     try {
       if (assets.naive) {
         await this.onNaiveThemeChange?.(assets.naive.default, assets.naive.appearance, signal);
@@ -112,17 +116,49 @@ export class ThemeRuntime {
     }
 
     // 同步替换全部样式，避免同一帧内出现两套组件配色。
-    // 复用已提交的节点，避免移动节点触发整份组件 CSS 重解析。
-    if (assets.arcoBase !== this.activeAssets?.arcoBase) {
-      if (assets.arcoBase) this.document.head.append(assets.arcoBase);
-      this.activeAssets?.arcoBase?.remove();
-    }
-    this.document.head.append(...assets.styles);
+    this.mountStyles(assets);
+    if (assets.arcoBase !== this.activeAssets?.arcoBase) this.activeAssets?.arcoBase?.remove();
     if (this.activeAssets) this.removeStyles(this.activeAssets.styles);
     this.commitAttributes(assets);
     this.activeAssets = assets;
     if (this.storageKey) {
       this.document.defaultView?.localStorage.setItem(this.storageKey, assets.manifest.id);
+    }
+  }
+
+  /** 仅在遇到后加载的 Arco 样式时移动共享基底，保留其后业务样式的优先级。 */
+  private mountStyles(assets: LoadedThemeAssets): void {
+    const { arcoBase, styles } = assets;
+    if (arcoBase && arcoBase !== this.activeAssets?.arcoBase) {
+      this.document.head.append(arcoBase, ...styles);
+      return;
+    }
+    if (arcoBase) {
+      const laterArco = this.findLaterArcoStylesheet(arcoBase);
+      if (laterArco) {
+        laterArco.after(arcoBase, ...styles);
+        return;
+      }
+    }
+    if (assets !== this.activeAssets) this.document.head.append(...styles);
+  }
+
+  private findLaterArcoStylesheet(base: HTMLStyleElement): Element | undefined {
+    // 只匹配直接声明的组件样式，排除 .toolbar .arco-btn 等业务容器内的局部覆盖。
+    const arcoSelector = /^(?:\.arco-|(?:body)?\[arco-theme\b)/;
+    for (let node = this.document.head.lastElementChild; node && node !== base; node = node.previousElementSibling) {
+      if (node.hasAttribute('data-jishuya-theme-asset')) continue;
+      if (!node.matches('style, link[rel~="stylesheet" i]')) continue;
+      const sheet = (node as HTMLStyleElement | HTMLLinkElement).sheet;
+      if (!sheet || sheet.disabled) continue;
+      try {
+        for (const rule of sheet.cssRules) {
+          if ('selectorText' in rule && arcoSelector.test(String(rule.selectorText))) return node;
+        }
+      } catch {
+        // 跨域样式表可能禁止读取规则，此时只识别路径明确标注 Arco 的资源。
+        if (sheet.href && /[/.-]arco[.-]/i.test(sheet.href)) return node;
+      }
     }
   }
 

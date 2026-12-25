@@ -50,7 +50,7 @@ export async function applyTheme(page: Page, themeId: string): Promise<void> {
   await waitForTheme(page, themeId);
 }
 
-/** 检查组件矩阵结构、页面溢出和实色按钮文字对比度。 */
+/** 核对矩阵结构、页面溢出和组件最终渲染的文字对比度。 */
 export async function readPreviewAudit(page: Page): Promise<{
   appearance: string[];
   activeStyles: number;
@@ -145,16 +145,30 @@ export async function readPreviewAudit(page: Page): Promise<{
     });
     const controls = [
       ...document.querySelectorAll<HTMLElement>(
-        '[data-contrast-check], [data-surface-contrast-check]',
+        [
+          '[data-contrast-check]', '[data-surface-contrast-check]',
+          '.preview-path', '.theme-facts dt', '.theme-facts dd',
+          '.arco-section .arco-btn-outline', '.arco-section .arco-btn-text',
+          '.arco-section .arco-link', '.arco-section .arco-tag',
+          '.arco-alert-title', '.arco-alert-content',
+          '.n-tag__content', '.n-form-item-feedback__line',
+          '.n-alert-body__title', '.n-alert-body__content',
+          '.vxe-button.theme--primary', '.vxe-button.theme--danger',
+        ].join(','),
       ),
     ];
-    const contrastFailures = controls
-      .map((element) => {
-        const style = getComputedStyle(element);
+    const placeholders = [...document.querySelectorAll<HTMLElement>(
+      '.arco-section .arco-input[placeholder], .arco-section .arco-textarea[placeholder]',
+    )];
+    if (!placeholders.length) throw new Error('缺少 Arco 占位文字样例');
+    const contrastFailures = [...controls, ...placeholders]
+      .map((element, index) => {
+        const pseudo = index >= controls.length ? '::placeholder' : '';
+        const style = getComputedStyle(element, pseudo || null);
         const background = resolveBackground(element);
         const foreground = compositeColor(parseColor(style.color), background);
         return {
-          label: element.textContent?.trim() || element.className,
+          label: `${element.className}${pseudo} ${element.textContent?.trim()}`,
           ratio: contrastRatio(foreground, background),
           foreground: style.color,
           background: `rgb(${background.red}, ${background.green}, ${background.blue})`,
@@ -172,7 +186,7 @@ export async function readPreviewAudit(page: Page): Promise<{
       ],
       activeStyles: document.querySelectorAll('style[data-jishuya-theme-asset]').length,
       tableRows: document.querySelectorAll('[data-testid="vxe-preview-section"] .vxe-body--row').length,
-      checkedControls: controls.length,
+      checkedControls: controls.length + placeholders.length,
       horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
       missingSections,
       contrastFailures,

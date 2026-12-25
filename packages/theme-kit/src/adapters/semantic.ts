@@ -1,4 +1,4 @@
-import { withAlpha } from '../color';
+import { readableTextColor, withAlpha } from '../color';
 import type { ThemeRecipe } from '../types';
 
 /** 生成业务组件可直接使用的语义 CSS 变量。 */
@@ -14,6 +14,9 @@ export function createSemanticCss(theme: ThemeRecipe): string {
   --theme-text-primary: ${colors.textPrimary};
   --theme-text-secondary: ${colors.textSecondary};
   --theme-text-muted: ${colors.textMuted};
+  --theme-text-accent: ${readableTextColor(colors.primary, colors.surface)};
+  --theme-text-on-muted: ${readableTextColor(colors.textPrimary, colors.surfaceMuted)};
+  --theme-caption-on-muted: ${readableTextColor(colors.textMuted, colors.surfaceMuted)};
   --theme-border: ${colors.border};
   --theme-border-strong: ${colors.borderStrong};
   --theme-primary: ${colors.primary};

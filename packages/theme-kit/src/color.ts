@@ -108,3 +108,20 @@ export function chooseReadableColor(
     ? '#000000'
     : '#ffffff';
 }
+
+/** 保留可读的原色，否则逐步向黑白混色，兼顾同一文字所在的多个相近底色。 */
+export function readableTextColor(preferred: string, ...backgrounds: string[]): string {
+  const minimumContrast = (color: string) =>
+    Math.min(...backgrounds.map((background) => contrastRatio(color, background)));
+  if (minimumContrast(preferred) >= 4.5) return preferred;
+
+  const target = minimumContrast('#000000') > minimumContrast('#ffffff') ? '#000000' : '#ffffff';
+  let low = 0;
+  let high = 100;
+  while (high - low > 1) {
+    const step = Math.floor((low + high) / 2);
+    if (minimumContrast(mixColors(preferred, target, step / 100)) >= 4.5) high = step;
+    else low = step;
+  }
+  return mixColors(preferred, target, high / 100);
+}

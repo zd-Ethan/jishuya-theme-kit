@@ -91,7 +91,7 @@ for (const viewport of PREVIEW_VIEWPORTS) {
       expect(audit.appearance, `${theme.id} 深浅色状态不一致`).toEqual(Array(4).fill(theme.appearance));
       expect(audit.activeStyles, `${theme.id} 样式缺失或残留`).toBe(4);
       expect(audit.tableRows, `${theme.id} 表格渲染异常`).toBe(6);
-      expect(audit.checkedControls, `${theme.id} 对比度检查控件缺失`).toBeGreaterThanOrEqual(22);
+      expect(audit.checkedControls, `${theme.id} 对比度检查控件缺失`).toBeGreaterThanOrEqual(55);
       expect(audit.missingSections, `${theme.id} 缺少组件预览区`).toEqual([]);
       expect(audit.horizontalOverflow, `${theme.id} 在 ${viewport.id} 出现页面级横向溢出`).toBe(0);
       expect(audit.contrastFailures, `${theme.id} 存在对比度不足的控件`).toEqual([]);
@@ -105,6 +105,69 @@ for (const viewport of PREVIEW_VIEWPORTS) {
     expect(requestFailures, '预览过程中不应出现资源加载失败').toEqual([]);
   });
 }
+
+test('亮色主按钮和状态按钮在悬停和按下时保持可读', async ({ page }) => {
+  await openThemePreview(page, 'inspired-bugatti');
+  for (const id of ['inspired-bugatti', 'inspired-warp', 'inspired-apple']) {
+    await applyTheme(page, id);
+    for (const selector of ['.vxe-button.theme--primary', '.vxe-button.theme--danger', '.arco-btn-text', '.arco-btn-outline', '.arco-section .arco-link']) {
+      const control = page.locator(selector).first();
+      await control.hover();
+      expect((await readPreviewAudit(page)).contrastFailures, `${id} ${selector} 悬停`).toEqual([]);
+      await page.mouse.down();
+      expect((await readPreviewAudit(page)).contrastFailures, `${id} ${selector} 按下`).toEqual([]);
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+  }
+});
+
+test('错误占位文字、可选标签和展开的下拉按钮使用各自状态的底色', async ({ page }) => {
+  await openThemePreview(page, 'dark');
+  // 复用组件库真实样式，在测试页补齐预览矩阵未展示的状态。
+  const errorInput = page.locator('.arco-input-error .arco-input');
+  await errorInput.evaluate((input: HTMLInputElement) => {
+    input.value = '';
+    input.placeholder = '输入主题名称';
+  });
+  await errorInput.hover();
+  expect.soft((await readPreviewAudit(page)).contrastFailures).toEqual([]);
+
+  await applyTheme(page, 'light');
+  const tag = page.locator('.arco-tag-arcoblue');
+  await tag.evaluate((element) => element.classList.add('arco-tag-checkable'));
+  await tag.hover();
+  expect.soft((await readPreviewAudit(page)).contrastFailures).toEqual([]);
+
+  await applyTheme(page, 'inspired-apple');
+  await page.mouse.move(0, 0);
+  await page.locator('.vxe-button.theme--danger').evaluate((button) => {
+    const dropdown = document.createElement('div');
+    dropdown.className = 'vxe-button--dropdown is--active';
+    button.replaceWith(dropdown);
+    dropdown.append(button);
+  });
+  expect((await readPreviewAudit(page)).contrastFailures).toEqual([]);
+});
+
+test('同名 Apple 在筛选、对比和交换后仍标明来源', async ({ page }) => {
+  await page.goto('/?theme=inspired-apple&compare=stringers-brand-apple');
+  await page.getByRole('searchbox').fill('Apple');
+  const labels = page.locator('.theme-option-copy strong');
+  const targets = page.locator('.selection-target button');
+  const headings = page.locator('.pane-heading strong');
+  const inspired = /Inspired.*Apple/;
+  const stringers = /Stringers.*Apple/;
+  await expect(labels).toHaveText([inspired, stringers]);
+  await expect(targets).toHaveText([inspired, stringers]);
+  await expect(headings).toHaveText([inspired, stringers]);
+  await page.getByRole('button', { name: 'Stringers', exact: true }).click();
+  await expect(labels).toHaveText([stringers]);
+  await page.getByRole('button', { name: '交换对比主题' }).click();
+  await expect(headings).toHaveText([stringers, inspired]);
+  await expect(targets).toHaveText([stringers, inspired]);
+  await expect(page).toHaveURL(/theme=stringers-brand-apple&compare=inspired-apple/);
+});
 
 test('关键浮层和表格交互保留在主题预览中', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

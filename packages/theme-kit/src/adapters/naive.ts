@@ -1,6 +1,6 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
 
-import { chooseReadableColor, withAlpha } from '../color';
+import { chooseReadableColor, mixColors, readableTextColor, withAlpha } from '../color';
 import type { ThemeRecipe } from '../types';
 
 export interface NaiveTokenReport {
@@ -11,12 +11,64 @@ export interface NaiveTokenReport {
   overrides: GlobalThemeOverrides;
 }
 
+/** 标签的两种描边状态共用文字色，按 Naive 的着色比例预混合后一起校验。 */
+function createTagColors({ colors, appearance }: ThemeRecipe): GlobalThemeOverrides['Tag'] {
+  const tag: NonNullable<GlobalThemeOverrides['Tag']> = {
+    color: colors.surfaceMuted,
+    colorBordered: colors.surfaceMuted,
+    textColor: readableTextColor(colors.textSecondary, colors.surfaceMuted),
+  };
+  const variants = [
+    ['Primary', colors.primary, 0.12, 0.1],
+    ['Info', colors.info, 0.12, 0.1],
+    ['Success', colors.success, 0.12, 0.1],
+    ['Warning', colors.warning, 0.15, 0.12],
+    ['Error', colors.error, 0.1, 0.08],
+  ] as const;
+  for (const [type, accent, alpha, borderedAlpha] of variants) {
+    const background = mixColors(colors.canvas, accent, appearance === 'dark' ? 0.16 : alpha);
+    const bordered = appearance === 'dark'
+      ? colors.canvas
+      : mixColors(colors.canvas, accent, borderedAlpha);
+    tag[`color${type}`] = background;
+    tag[`colorBordered${type}`] = bordered;
+    tag[`textColor${type}`] = readableTextColor(accent, background, bordered);
+  }
+  return tag;
+}
+
+/** 浅色告警使用白色基底，深色告警按页面底色合成，避免宿主叠色改变对比度。 */
+function createAlertColors({ colors, appearance }: ThemeRecipe): GlobalThemeOverrides['Alert'] {
+  const isDark = appearance === 'dark';
+  const alert: NonNullable<GlobalThemeOverrides['Alert']> = {};
+  const variants = [
+    ['', isDark ? colors.surface : colors.surfaceMuted],
+    ['Info', colors.info],
+    ['Success', colors.success],
+    ['Warning', colors.warning],
+    ['Error', colors.error],
+  ] as const;
+  for (const [type, color] of variants) {
+    const background = type
+      ? mixColors(isDark ? colors.canvas : '#ffffff', color, isDark ? 0.25 : 0.08)
+      : color;
+    alert[`color${type}`] = background;
+    alert[`titleTextColor${type}`] = readableTextColor(colors.textPrimary, background);
+    alert[`contentTextColor${type}`] = readableTextColor(colors.textSecondary, background);
+  }
+  return alert;
+}
+
 /** 将 Theme Recipe 映射为 Naive UI GlobalThemeOverrides。 */
 export function createNaiveThemeOverrides(theme: ThemeRecipe): GlobalThemeOverrides {
   const { colors, components, density, elevation, shape, typography } = theme;
   const border = `${shape.borderWidth}px solid ${colors.border}`;
   const borderHover = `${shape.borderWidth}px solid ${colors.borderStrong}`;
   const borderFocus = `${shape.borderWidth}px solid ${colors.focus}`;
+  const feedbackBackgrounds = [colors.canvas, colors.surface, colors.surfaceRaised];
+  const menuActiveText = readableTextColor(colors.primary, colors.primarySoft);
+  // 横向菜单不绘制选中底色，纵向父项在子项选中时也仍使用菜单底色。
+  const menuAccentText = readableTextColor(colors.primary, colors.surface);
   const segmentTextColor = chooseReadableColor(colors.surfaceMuted, colors.textSecondary, [
     colors.textPrimary,
   ]);
@@ -155,6 +207,12 @@ export function createNaiveThemeOverrides(theme: ThemeRecipe): GlobalThemeOverri
       fontWeight: `${typography.strongWeight}`,
       fontWeightStrong: `${typography.strongWeight}`,
     },
+    Tag: createTagColors(theme),
+    Alert: createAlertColors(theme),
+    Form: {
+      feedbackTextColorError: readableTextColor(colors.error, ...feedbackBackgrounds),
+      feedbackTextColorWarning: readableTextColor(colors.warning, ...feedbackBackgrounds),
+    },
     Input: {
       borderRadius: `${components.inputRadius}px`,
       heightTiny: `${density.controlHeightMini}px`,
@@ -196,9 +254,16 @@ export function createNaiveThemeOverrides(theme: ThemeRecipe): GlobalThemeOverri
       itemColorActive: colors.primarySoft,
       itemColorActiveHover: colors.primarySoft,
       itemTextColor: colors.textSecondary,
-      itemTextColorHover: colors.textPrimary,
-      itemTextColorActive: colors.primary,
-      itemTextColorActiveHover: colors.primary,
+      itemTextColorHover: readableTextColor(colors.textPrimary, colors.surfaceMuted),
+      itemTextColorActive: menuActiveText,
+      itemTextColorActiveHover: menuActiveText,
+      itemTextColorChildActive: menuAccentText,
+      itemTextColorChildActiveHover: readableTextColor(colors.primary, colors.surfaceMuted),
+      itemTextColorHoverHorizontal: readableTextColor(colors.primaryHover, colors.surface),
+      itemTextColorActiveHorizontal: menuAccentText,
+      itemTextColorActiveHoverHorizontal: menuAccentText,
+      itemTextColorChildActiveHorizontal: menuAccentText,
+      itemTextColorChildActiveHoverHorizontal: menuAccentText,
       itemIconColor: colors.textMuted,
       itemIconColorHover: colors.textPrimary,
       itemIconColorActive: colors.primary,

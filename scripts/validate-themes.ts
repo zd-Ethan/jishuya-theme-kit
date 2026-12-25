@@ -5,9 +5,10 @@ import {
   createArcoComponentCss,
   createArcoLessVariables,
 } from '../packages/theme-kit/src/adapters/arco';
-import { contrastRatio } from '../packages/theme-kit/src/color';
+import { contrastRatio, readableTextColor } from '../packages/theme-kit/src/color';
 import { createNaiveThemeOverrides } from '../packages/theme-kit/src/adapters/naive';
 import {
+  createVxeColorsCss,
   createVxeColorVariables,
   VXE_COLOR_VARIABLE_ALLOWLIST,
 } from '../packages/theme-kit/src/adapters/vxe';
@@ -196,7 +197,31 @@ function validateAdapters(theme: ThemeRecipe): void {
     validateColorPair(theme.id, `Naive ${label}文字`, textColor, background);
   }
 
+  for (const [label, text, background] of [
+    ['菜单选中', naive.Menu?.itemTextColorActive, naive.Menu?.itemColorActive],
+    ['菜单悬停', naive.Menu?.itemTextColorHover, naive.Menu?.itemColorHover],
+    ['选中菜单悬停', naive.Menu?.itemTextColorActiveHover, naive.Menu?.itemColorActiveHover],
+    ['横向菜单选中', naive.Menu?.itemTextColorActiveHorizontal, naive.Menu?.color],
+    ['表单错误', naive.Form?.feedbackTextColorError, theme.colors.canvas],
+    ['表单警告', naive.Form?.feedbackTextColorWarning, theme.colors.canvas],
+  ] as const) {
+    assert(typeof text === 'string' && typeof background === 'string', `${theme.id}: Naive ${label}缺少配色。`);
+    validateColorPair(theme.id, `Naive ${label}`, text, background);
+  }
+
   const vxe = createVxeColorVariables(theme);
+  const buttonRules = createVxeColorsCss(theme).matchAll(
+    /\.theme--(\w+):not\(\.is--disabled\)(:hover|:active)? \{ color: (#[\da-f]{6}); \}/gi,
+  );
+  const states = new Set<string>();
+  for (const [, status, state, text] of buttonRules) {
+    const prefix = status === 'primary' ? '--vxe-ui-font-primary' : `--vxe-ui-status-${status}`;
+    const suffix = state === ':hover' ? '-lighten' : state === ':active' ? '-darken' : '';
+    const key = `${prefix}${suffix}-color`;
+    states.add(key);
+    validateColorPair(theme.id, `VXE ${status}${state ?? ''} 按钮`, text, vxe[key]);
+  }
+  assert(states.size === 18, `${theme.id}: VXE 实色按钮状态覆盖不足。`);
   for (const variableName of Object.keys(vxe)) {
     assert(VXE_COLOR_VARIABLE_ALLOWLIST.has(variableName), `${theme.id}: VXE 变量未进入白名单。`);
     assert(variableName.includes('color'), `${theme.id}: VXE 输出了非颜色变量 ${variableName}。`);
@@ -265,12 +290,16 @@ async function validateArtifacts(): Promise<void> {
     assert(arcoCss.startsWith(':root{') && Buffer.byteLength(arcoCss) < 8192, theme.id + ': Arco 变量文件异常');
     assert(
       restoreArcoCss(base, arcoCss).endsWith(createArcoComponentCss(theme)),
-      `${theme.id}: Arco 多行输入框圆角覆盖缺失。`,
+      `${theme.id}: Arco 组件圆角或文字颜色覆盖缺失。`,
     );
   }
 }
 
 async function main(): Promise<void> {
+  assert(readableTextColor('#0066cc', '#ffffff') === '#0066cc', '应保留已达标的文字色。');
+  const adjusted = readableTextColor('#ffffff', '#ffffff', '#eeeeee');
+  validateColorPair('浅色', '多背景共用文字', adjusted, '#eeeeee');
+  assert(adjusted !== '#000000', '应保留文字层次，避免直接回退到纯黑。');
   assert(allThemes.length === 872, `主题数量应为 872，当前为 ${allThemes.length}。`);
   assert(allThemes.filter((theme) => theme.source === 'clip').length === 8, 'Clip 主题数量应为 8。');
   assert(allThemes.filter((theme) => theme.source === 'inspired').length === 74, '外部主题数量应为 74。');

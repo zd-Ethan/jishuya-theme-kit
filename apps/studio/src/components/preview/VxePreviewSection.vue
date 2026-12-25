@@ -28,7 +28,7 @@ const tableData: AuditRow[] = [
     <header class="section-heading">
       <div>
         <span class="library-index">V</span>
-        <div><h2>VXETable</h2><p>仅覆盖颜色变量</p></div>
+        <div><h2>VXETable</h2><p>仅调整颜色</p></div>
       </div>
       <span class="version-label">4.19.x</span>
     </header>

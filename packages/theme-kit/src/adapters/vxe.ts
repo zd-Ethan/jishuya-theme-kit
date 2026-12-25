@@ -3,6 +3,10 @@ import type { ThemeRecipe } from '../types';
 
 export type VxeColorVariables = Record<string, string>;
 
+const STATUS_COLORS = {
+  success: 'success', info: 'info', warning: 'warning', danger: 'error', error: 'error',
+} as const;
+
 /** VXETable 允许输出的颜色变量集合，不包含任何尺寸或形状变量。 */
 export const VXE_COLOR_VARIABLE_ALLOWLIST = new Set([
   '--vxe-ui-font-color',
@@ -13,11 +17,11 @@ export const VXE_COLOR_VARIABLE_ALLOWLIST = new Set([
   '--vxe-ui-font-primary-lighten-color',
   '--vxe-ui-font-primary-darken-color',
   '--vxe-ui-font-primary-tinge-color',
-  '--vxe-ui-status-success-color',
-  '--vxe-ui-status-info-color',
-  '--vxe-ui-status-warning-color',
-  '--vxe-ui-status-danger-color',
-  '--vxe-ui-status-error-color',
+  ...Object.keys(STATUS_COLORS).flatMap((status) => [
+    `--vxe-ui-status-${status}-color`,
+    `--vxe-ui-status-${status}-lighten-color`,
+    `--vxe-ui-status-${status}-darken-color`,
+  ]),
   '--vxe-ui-base-popup-border-color',
   '--vxe-ui-base-active-background-color',
   '--vxe-ui-base-hover-background-color',
@@ -67,6 +71,13 @@ export function createVxeColorVariables(theme: ThemeRecipe): VxeColorVariables {
     [colors.textPrimary],
   );
   const stripedBackground = createReadableStripedBackground(theme);
+  const statusColors: VxeColorVariables = {};
+  for (const [status, key] of Object.entries(STATUS_COLORS)) {
+    const prefix = `--vxe-ui-status-${status}`;
+    statusColors[`${prefix}-color`] = colors[key];
+    statusColors[`${prefix}-lighten-color`] = mixColors(colors[key], '#ffffff', 0.15);
+    statusColors[`${prefix}-darken-color`] = mixColors(colors[key], '#000000', 0.12);
+  }
 
   return {
     '--vxe-ui-font-color': colors.textPrimary,
@@ -77,11 +88,7 @@ export function createVxeColorVariables(theme: ThemeRecipe): VxeColorVariables {
     '--vxe-ui-font-primary-lighten-color': colors.primaryHover,
     '--vxe-ui-font-primary-darken-color': colors.primaryPressed,
     '--vxe-ui-font-primary-tinge-color': colors.primarySoft,
-    '--vxe-ui-status-success-color': colors.success,
-    '--vxe-ui-status-info-color': colors.info,
-    '--vxe-ui-status-warning-color': colors.warning,
-    '--vxe-ui-status-danger-color': colors.error,
-    '--vxe-ui-status-error-color': colors.error,
+    ...statusColors,
     '--vxe-ui-base-popup-border-color': colors.borderStrong,
     '--vxe-ui-base-active-background-color': active,
     '--vxe-ui-base-hover-background-color': hover,
@@ -111,11 +118,24 @@ export function createVxeColorVariables(theme: ThemeRecipe): VxeColorVariables {
   };
 }
 
-/** 生成只包含 VXE 颜色变量的 CSS。 */
+/** VXE 实色按钮固定白字，没有对应的文字变量。只修正启用状态的文字色。 */
 export function createVxeColorsCss(theme: ThemeRecipe): string {
   const selector = `[data-vxe-ui-theme='${theme.appearance}']`;
-  const declarations = Object.entries(createVxeColorVariables(theme))
+  const variables = createVxeColorVariables(theme);
+  const declarations = Object.entries(variables)
     .map(([name, value]) => `  ${name}: ${value};`)
     .join('\n');
-  return `${selector} {\n${declarations}\n}\n`;
+  const rules = [`${selector} {\n${declarations}\n}`];
+  for (const status of ['primary', ...Object.keys(STATUS_COLORS)]) {
+    const prefix = status === 'primary' ? '--vxe-ui-font-primary' : `--vxe-ui-status-${status}`;
+    const button = `.vxe-button.type--button.theme--${status}:not(.is--disabled)`;
+    for (const [state, suffix] of [['', ''], [':hover', '-lighten'], [':active', '-darken']] as const) {
+      const background = variables[`${prefix}${suffix}-color`]!;
+      const text = chooseReadableColor(background, '#ffffff', [theme.colors.textPrimary]);
+      // 下拉框展开后，即便指针已移入菜单，触发按钮仍显示悬停底色。
+      if (state === ':hover') rules.push(`${selector} .vxe-button--dropdown.is--active > ${button},`);
+      rules.push(`${selector} ${button}${state} { color: ${text}; }`);
+    }
+  }
+  return rules.join('\n') + '\n';
 }

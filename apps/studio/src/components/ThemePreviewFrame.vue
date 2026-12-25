@@ -16,23 +16,25 @@ const props = defineProps<{
 const previewFrame = ref<HTMLIFrameElement>();
 const frameInitialThemeId = ref(props.themeId);
 const frameKey = ref(0);
-const activeThemeId = ref('');
 const isLoading = ref(true);
 const errorMessage = ref('');
 
 /** 向当前 iframe 请求原子切换主题。 */
 function applyTheme(themeId: string): void {
-  if (themeId === activeThemeId.value && !isLoading.value && !errorMessage.value) return;
   isLoading.value = true;
   errorMessage.value = '';
   previewFrame.value?.contentWindow?.postMessage({ type: 'theme:apply', themeId }, '*');
+}
+
+/** 重选时复用当前预览，避免取消尚未完成的同一主题请求。 */
+function reapplyTheme(): void {
+  if (!isLoading.value) applyTheme(props.themeId);
 }
 
 /** 重新创建 iframe，验证首次加载和资源回退路径。 */
 async function reload(): Promise<void> {
   isLoading.value = true;
   errorMessage.value = '';
-  activeThemeId.value = '';
   frameInitialThemeId.value = props.themeId;
   frameKey.value += 1;
   await nextTick();
@@ -48,8 +50,7 @@ function handlePreviewMessage(event: MessageEvent<PreviewMessage>): void {
     return;
   }
   if (message.themeId !== props.themeId) return;
-  if (message.type === 'theme:applied' && message.themeId) {
-    activeThemeId.value = message.themeId;
+  if (message.type === 'theme:applied') {
     isLoading.value = false;
     return;
   }
@@ -63,7 +64,7 @@ watch(() => props.themeId, applyTheme);
 onMounted(() => window.addEventListener('message', handlePreviewMessage));
 onBeforeUnmount(() => window.removeEventListener('message', handlePreviewMessage));
 
-defineExpose({ reload });
+defineExpose({ reload, reapplyTheme });
 </script>
 
 <template>

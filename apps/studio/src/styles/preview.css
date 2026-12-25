@@ -43,7 +43,7 @@ body {
 
 .preview-path {
   margin: 0 0 10px;
-  color: var(--theme-primary);
+  color: var(--theme-text-accent);
   font-family: var(--theme-font-family-mono);
   font-size: 12px;
 }
@@ -85,13 +85,13 @@ body {
 }
 
 .theme-facts dt {
-  color: var(--theme-text-muted);
+  color: var(--theme-caption-on-muted);
   font-size: 11px;
 }
 
 .theme-facts dd {
   margin: 2px 0 0;
-  color: var(--theme-text-primary);
+  color: var(--theme-text-on-muted);
   font-size: 12px;
   font-weight: var(--theme-font-weight-strong);
   text-transform: capitalize;

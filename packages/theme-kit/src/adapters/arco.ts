@@ -1,11 +1,100 @@
-import { chooseReadableColor, createColorScale, withAlpha } from '../color';
+import {
+  chooseReadableColor,
+  createColorScale,
+  hexToRgb,
+  readableTextColor,
+  rgbToHex,
+  withAlpha,
+} from '../color';
 import type { ThemeRecipe } from '../types';
 
 export type ArcoLessVariables = Record<string, string>;
 
+// Arco 预设标签独立于主题色阶。浅色依次为文字、底色、悬停底色，深色使用同一色叠加。
+const TAG_PALETTE = [
+  ['arcoblue', '#165dff', '#e8f3ff', '#bedaff', '#3c7eff'],
+  ['green', '#00b42a', '#e8ffea', '#aff0b5', '#27c346'],
+  ['orange', '#ff7d00', '#fff7e8', '#ffe4ba', '#ff9626'],
+  ['red', '#f53f3f', '#ffece8', '#fdcdc5', '#f76965'],
+] as const;
+
+/** 用合成通道的上下界校验，避免提前四舍五入使临界文字误判达标。 */
+function tintedText(preferred: string, surface: string, tint: string, opacity: number): string {
+  const base = hexToRgb(surface);
+  const overlay = hexToRgb(tint);
+  const channel = (key: keyof typeof base) => base[key] + (overlay[key] - base[key]) * opacity;
+  const background = (round: (value: number) => number) => rgbToHex({
+    red: round(channel('red')),
+    green: round(channel('green')),
+    blue: round(channel('blue')),
+  });
+  return readableTextColor(preferred, background(Math.floor), background(Math.ceil));
+}
+
 /** 生成无法通过 Arco Less 变量独立表达的组件样式。 */
 export function createArcoComponentCss(theme: ThemeRecipe): string {
-  return `.arco-textarea-wrapper { border-radius: ${theme.shape.radiusMedium}px; }\n`;
+  const { appearance, colors } = theme;
+  const { surface, textPrimary } = colors;
+  const isDark = appearance === 'dark';
+  const rules = [`.arco-textarea-wrapper { border-radius: ${theme.shape.radiusMedium}px; }`];
+  const addText = (selector: string, color: string) => {
+    rules.push(`${selector} {\n  color: ${color};\n}`);
+  };
+  const onFill = (preferred: string, alpha: number) =>
+    tintedText(preferred, surface, textPrimary, alpha);
+  // 浅色填充的 0.065 透明度按浏览器的 8 位通道量化。
+  const fill = isDark ? 0.08 : 17 / 255;
+  const strongerFill = isDark ? 0.12 : 0.1;
+  const enabledButton = '.arco-btn-status-normal:not(.arco-btn-disabled, .arco-btn-loading)';
+  const outline = `.arco-btn-outline${enabledButton}`;
+  const primaryScale = createColorScale(colors.primary, appearance);
+  addText(outline, readableTextColor(colors.primary, surface));
+  addText(`${outline}:hover`, readableTextColor(primaryScale[4]!, surface));
+  addText(`${outline}:active`, readableTextColor(primaryScale[6]!, surface));
+  for (const [selector, accent] of [
+    [`.arco-btn-text${enabledButton}`, colors.primary],
+    ['.arco-link-status-normal:not(.arco-link-disabled, .arco-link-loading)', colors.info],
+  ] as const) {
+    addText(selector, readableTextColor(accent, surface));
+    addText(`${selector}:hover`, onFill(accent, fill));
+    addText(`${selector}:active`, onFill(accent, strongerFill));
+  }
+
+  // 普通与错误输入框的底色不同，聚焦后都回到面板色。
+  const dangerScale = createColorScale(colors.error, appearance);
+  for (const [state, opacity, index] of [['', fill, 0], [':hover', strongerFill, 1]] as const) {
+    const placeholders = (isError: boolean) => ['input', 'textarea'].map((type) => {
+      const error = isError ? `.arco-${type}-error` : '';
+      return `.arco-${type}-wrapper${error}${state}:not(:focus-within) .arco-${type}:not(:disabled)::placeholder`;
+    }).join(', ');
+    addText(placeholders(false), onFill(colors.textMuted, opacity));
+    addText(placeholders(true), isDark
+      ? tintedText(colors.textMuted, surface, colors.error, state ? 0.35 : 0.2)
+      : readableTextColor(colors.textMuted, dangerScale[index]!));
+  }
+
+  for (const [name, lightText, lightBackground, lightHover, darkText] of TAG_PALETTE) {
+    const selector = `.arco-tag.arco-tag-checked.arco-tag-${name}`;
+    const text = isDark
+      ? tintedText(darkText, surface, darkText, 0.2)
+      : readableTextColor(lightText, lightBackground);
+    addText(selector, text);
+    addText(`${selector}.arco-tag-checkable:hover`, isDark
+      ? tintedText(darkText, surface, darkText, 0.35)
+      : readableTextColor(lightText, lightHover));
+  }
+  for (const [type, accent] of [
+    ['info', colors.primary], ['success', colors.success],
+    ['warning', colors.warning], ['error', colors.error],
+  ] as const) {
+    const alert = `.arco-alert-${type}`;
+    const onAlert = (text: string) => isDark
+      ? tintedText(text, surface, accent, 0.2)
+      : readableTextColor(text, createColorScale(accent, appearance)[0]!);
+    addText(`${alert} .arco-alert-title, ${alert} .arco-alert-content`, onAlert(textPrimary));
+    addText(`${alert}.arco-alert-with-title .arco-alert-content`, onAlert(colors.textSecondary));
+  }
+  return rules.join('\n') + '\n';
 }
 
 function addScale(

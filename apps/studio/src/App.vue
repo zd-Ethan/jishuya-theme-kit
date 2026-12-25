@@ -59,14 +59,35 @@ const VIEWPORTS: Array<{
   { id: 'mobile', label: '手机', width: 390, icon: IconMobile },
 ];
 
-// 目录在运行时不变，标签翻译和搜索索引只需计算一次。
-const THEME_OPTIONS = themeCatalog.map((theme) => ({
-  ...theme,
-  categories: getThemeCategories(theme.appearance, theme.tags),
-  tagLabels: theme.tags.map(getThemeCategoryLabel).join(' · '),
-  searchText: [theme.name, theme.shortName, theme.description, theme.id, theme.archetype]
-    .join('\n').toLowerCase(),
-}));
+// 根据完整目录判断重名，避免筛选或分批加载改变选项名称。
+const THEMES_BY_SHORT_NAME = new Map<string, ThemeCatalogItem[]>();
+for (const theme of themeCatalog) {
+  const group = THEMES_BY_SHORT_NAME.get(theme.shortName) ?? [];
+  group.push(theme);
+  THEMES_BY_SHORT_NAME.set(theme.shortName, group);
+}
+
+const THEME_OPTIONS = themeCatalog.map((theme) => {
+  const group = THEMES_BY_SHORT_NAME.get(theme.shortName)!;
+  const sourceLabel = SOURCE_FILTERS.find((filter) => filter.id === theme.source)!.label;
+  const appearanceLabel = theme.appearance === 'dark' ? '深色' : '浅色';
+  const displayName = group.some((item) => item.source !== theme.source)
+    ? sourceLabel + ' ' + theme.shortName : theme.shortName;
+  // 目录和预览已有明暗标注，紧凑的对比按钮需要单独区分同一来源的明暗版本。
+  const selectionName = group.some((item) => item.source === theme.source && item.id !== theme.id)
+    ? appearanceLabel + ' · ' + displayName : displayName;
+  return {
+    ...theme,
+    sourceLabel,
+    appearanceLabel,
+    displayName,
+    selectionName,
+    categories: getThemeCategories(theme.appearance, theme.tags),
+    tagLabels: theme.tags.map(getThemeCategoryLabel).join(' · '),
+    searchText: [theme.name, theme.shortName, displayName, theme.description, theme.id, theme.archetype]
+      .join('\n').toLowerCase(),
+  };
+});
 
 const THEME_BATCH_SIZE = 40;
 const themeList = ref<HTMLElement>();
@@ -159,8 +180,8 @@ function readInitialPreviewMode(): PreviewMode {
     : 'single';
 }
 
-function findCatalogTheme(themeId: string): ThemeCatalogItem {
-  return themeCatalog.find((theme) => theme.id === themeId) ?? themeCatalog[0]!;
+function findCatalogTheme(themeId: string) {
+  return THEME_OPTIONS.find((theme) => theme.id === themeId) ?? THEME_OPTIONS[0]!;
 }
 
 function countObjectDifferences(
@@ -175,11 +196,14 @@ function countObjectDifferences(
 
 /** 将目录选择应用到当前 A/B 目标。 */
 function selectTheme(theme: ThemeCatalogItem): void {
-  if (previewMode.value === 'compare' && selectionTarget.value === 'secondary') {
-    secondaryThemeId.value = theme.id;
+  const isSecondary = previewMode.value === 'compare' && selectionTarget.value === 'secondary';
+  const targetId = isSecondary ? secondaryThemeId : primaryThemeId;
+  if (targetId.value === theme.id) {
+    const frame = isSecondary ? secondaryFrame : primaryFrame;
+    frame.value?.reapplyTheme();
     return;
   }
-  primaryThemeId.value = theme.id;
+  targetId.value = theme.id;
 }
 
 /** 切换目录中的多选风格分类。 */
@@ -287,17 +311,19 @@ watch(
           type="button"
           :class="{ active: selectionTarget === 'primary' }"
           :aria-pressed="selectionTarget === 'primary'"
+          :title="primaryTheme.name"
           @click="selectionTarget = 'primary'"
         >
-          <span>A</span>{{ primaryTheme.shortName }}
+          <span>A</span>{{ primaryTheme.selectionName }}
         </button>
         <button
           type="button"
           :class="{ active: selectionTarget === 'secondary' }"
           :aria-pressed="selectionTarget === 'secondary'"
+          :title="secondaryTheme.name"
           @click="selectionTarget = 'secondary'"
         >
-          <span>B</span>{{ secondaryTheme.shortName }}
+          <span>B</span>{{ secondaryTheme.selectionName }}
         </button>
       </div>
 
@@ -322,8 +348,8 @@ watch(
           @click="selectTheme(theme)"
         >
           <span class="theme-option-copy">
-            <strong>{{ theme.shortName }}</strong>
-            <small>{{ theme.appearance === 'dark' ? '深色' : '浅色' }} · {{ theme.archetype }}</small>
+            <strong>{{ theme.displayName }}</strong>
+            <small>{{ theme.appearanceLabel }} · {{ theme.archetype }}</small>
             <span v-if="theme.tagLabels" class="theme-tags">{{ theme.tagLabels }}</span>
           </span>
           <span class="theme-option-tail">
@@ -353,9 +379,9 @@ watch(
           <div class="summary-title-row">
             <h2>{{ primaryTheme.name }}</h2>
             <span v-if="previewMode === 'compare'" class="comparison-title">
-              / {{ secondaryTheme.shortName }}
+              / {{ secondaryTheme.selectionName }}
             </span>
-            <span class="source-tag">{{ primaryTheme.source === 'clip' ? 'Clip' : primaryTheme.source === 'stringers' ? 'Stringers' : 'Inspired' }}</span>
+            <span class="source-tag">{{ primaryTheme.sourceLabel }}</span>
           </div>
           <p>{{ primaryTheme.description }}</p>
         </div>
@@ -424,8 +450,8 @@ watch(
           <section class="preview-pane">
             <header class="pane-heading">
               <span>A</span>
-              <strong>{{ primaryTheme.shortName }}</strong>
-              <small>{{ primaryTheme.appearance === 'dark' ? '深色' : '浅色' }} · {{ primaryTheme.archetype }}</small>
+              <strong>{{ primaryTheme.displayName }}</strong>
+              <small>{{ primaryTheme.appearanceLabel }} · {{ primaryTheme.archetype }}</small>
             </header>
             <ThemePreviewFrame
               ref="primaryFrame"
@@ -438,8 +464,8 @@ watch(
           <section v-if="previewMode === 'compare'" class="preview-pane">
             <header class="pane-heading secondary">
               <span>B</span>
-              <strong>{{ secondaryTheme.shortName }}</strong>
-              <small>{{ secondaryTheme.appearance === 'dark' ? '深色' : '浅色' }} · {{ secondaryTheme.archetype }}</small>
+              <strong>{{ secondaryTheme.displayName }}</strong>
+              <small>{{ secondaryTheme.appearanceLabel }} · {{ secondaryTheme.archetype }}</small>
             </header>
             <ThemePreviewFrame
               ref="secondaryFrame"
